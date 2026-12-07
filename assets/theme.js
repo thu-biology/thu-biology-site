@@ -61,6 +61,10 @@
     var bar = document.createElement("div");
     bar.className = "festive-bar"; bar.setAttribute("role", "note");
     bar.innerHTML = '<div class="wrap"><span class="fb-icon" aria-hidden="true"></span><span class="fb-text"></span><button type="button">關閉</button></div>';
+    if (fest.url && /^https?:\/\//.test(fest.url)) {
+      var a = document.createElement("a"); a.href = fest.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "活動資訊 ↗";
+      bar.querySelector(".fb-text").after(a);
+    }
     bar.querySelector(".fb-icon").textContent = fest.icon || "";
     bar.querySelector(".fb-text").textContent = text;
     bar.querySelector("button").addEventListener("click", function () {

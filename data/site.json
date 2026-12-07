@@ -124,7 +124,7 @@
   ],
   "gallery_note": "首頁「系上風采」相簿：把照片放進 assets/img/gallery/ 即可自動出現，檔名會當作說明文字（例如 2026-暑期田野課程.jpg）。",
   "themes": {
-    "_說明": "網站配色依台灣四季自動切換，節慶期間改用節慶配色並顯示祝賀橫幅。calendar 為 lunar（農曆，瀏覽器自動換算）或 solar（國曆）；start／end 為 [月, 日]，可跨年。網址加 ?theme=<id> 可預覽。；calendar 也可為 date（start／end 寫 YYYY-MM-DD，用於每年日期不同的活動，留空即停用）；decor 為 lights 時頁首會掛上聖誕燈串。",
+    "_說明": "網站配色依台灣四季自動切換，節慶期間改用節慶配色並顯示祝賀橫幅。calendar 為 lunar（農曆，瀏覽器自動換算）或 solar（國曆）；start／end 為 [月, 日]，可跨年。網址加 ?theme=<id> 可預覽。；calendar 也可為 date（start／end 寫 YYYY-MM-DD，用於每年日期不同的活動，留空即停用）；decor 為 lights 時頁首會掛上聖誕燈串。；可加 url，橫幅會出現「活動資訊」連結。",
     "palettes": {
       "winter": {
         "name": "冬・相思林綠",
@@ -237,13 +237,58 @@
       {
         "id": "xmas-lighting",
         "calendar": "date",
-        "start": "",
-        "end": "",
+        "start": "2026-11-23",
+        "end": "2026-11-23",
         "palette": "christmas",
         "icon": "✨",
         "decor": "lights",
-        "banner": "東海聖誕點燈！路思義教堂旁的聖誕樹今晚亮起來",
-        "_核對": "每年點燈日期不同（2021 年為 12/7），請填入當年日期 YYYY-MM-DD，start 與 end 同一天即可"
+        "banner": "今晚 7 點路思義教堂「聖誕啟明，和平初曦」，校園聖誕燈飾亮起來！",
+        "_核對": "東海的點燈稱為「聖誕啟明」，日期每年不同（2021 年 12/7、2026 年 11/23），請依校牧室公告更新 start／end（YYYY-MM-DD）",
+        "url": "https://chaplain.thu.edu.tw/web/news/detail.php?cid=1&id=235"
+      },
+      {
+        "id": "xmas-2026-concert",
+        "calendar": "date",
+        "start": "2026-12-18",
+        "end": "2026-12-18",
+        "palette": "christmas",
+        "icon": "🎻",
+        "decor": "lights",
+        "banner": "今晚 7:30 音樂系管弦樂團暨聖樂團耶誕音樂會（7:00 入場）",
+        "url": "https://chaplain.thu.edu.tw/web/news/detail.php?cid=1&id=235"
+      },
+      {
+        "id": "xmas-2026-sunday",
+        "calendar": "date",
+        "start": "2026-12-20",
+        "end": "2026-12-20",
+        "palette": "christmas",
+        "icon": "⛪",
+        "decor": "lights",
+        "banner": "今天聖誕主日崇拜，9:00 與 11:00 兩場",
+        "url": "https://chaplain.thu.edu.tw/web/news/detail.php?cid=1&id=235"
+      },
+      {
+        "id": "xmas-2026-eve",
+        "calendar": "date",
+        "start": "2026-12-24",
+        "end": "2026-12-24",
+        "palette": "christmas",
+        "icon": "🕯️",
+        "decor": "lights",
+        "banner": "平安夜快樂！路思義教堂子夜禮拜 20:00、22:00、24:00 三場",
+        "url": "https://chaplain.thu.edu.tw/web/news/detail.php?cid=1&id=235"
+      },
+      {
+        "id": "xmas-2026-season",
+        "calendar": "date",
+        "start": "2026-11-23",
+        "end": "2026-12-23",
+        "palette": "christmas",
+        "icon": "🎄",
+        "decor": "lights",
+        "banner": "東海聖誕季「和平的曙光」，平安夜歡迎來路思義教堂走走",
+        "url": "https://chaplain.thu.edu.tw/web/news/detail.php?cid=1&id=235"
       },
       {
         "id": "xmas-eve",
