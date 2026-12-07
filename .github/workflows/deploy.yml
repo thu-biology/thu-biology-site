@@ -5,13 +5,16 @@ on:
   schedule:
     - cron: "17 18 * * 0"   # 每週一 02:17（台灣時間）自動更新論文
   workflow_dispatch:
+
 permissions:
   contents: write
   pages: write
   id-token: write
+
 concurrency:
   group: pages
   cancel-in-progress: true
+
 jobs:
   deploy:
     runs-on: ubuntu-latest
@@ -20,9 +23,14 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.GITHUB_TOKEN }}
+          ref: main
+
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
       - name: Update publications (weekly run only)
         if: github.event_name != 'push'
         run: |
@@ -30,20 +38,27 @@ jobs:
           git config user.name "thu-biology-bot"
           git config user.email "biology@thu.edu.tw"
           git add data/publications.json publications_report.md assets/img assets/files
-          if ! git diff --cached --quiet; then git commit -m "Weekly publication update" && git push; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Weekly publication update [skip ci]"
+            git push origin main
+          fi
+
       - name: Install pdftoppm
         run: sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils
+
       - run: python3 fetch_photos.py
+
       - name: Build site
-        # 測試期間 SITE_STAGING=1（不讓 Google 收錄）。正式上線、改用 biology.thu.edu.tw 時：
-        # 到 repo Settings → Secrets and variables → Actions → Variables 把 SITE_STAGING 設為 0、BASE_PATH 設為 /
         env:
           SITE_STAGING: ${{ vars.SITE_STAGING || '1' }}
           BASE_PATH: ${{ vars.BASE_PATH || github.event.repository.name }}
         run: python3 build.py
+
       - uses: actions/configure-pages@v5
+
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
+
       - id: deployment
         uses: actions/deploy-pages@v4
