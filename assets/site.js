@@ -33,7 +33,7 @@
     var list = box.querySelector(".pub-list"), pauseBtn = box.querySelector(".pub-pause");
     var paused = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches, hover = false, last = [];
     if (paused && pauseBtn) { pauseBtn.setAttribute("aria-pressed", "true"); pauseBtn.textContent = "繼續輪播"; }
-    function esc(s) { var d = document.createElement("div"); d.textContent = s == null ? "" : String(s); return d.innerHTML; }
+    function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
     function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var k = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[k]; a[k] = t; } return a; }
     function pick() {
       // 依實驗室分組，隨機選實驗室，再從每個實驗室隨機挑一篇；盡量避開上一輪出現過的論文

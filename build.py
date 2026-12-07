@@ -788,7 +788,7 @@ def theme_script():
     T = SITE.get("themes")
     if not T:
         return ""
-    data = json.dumps({k: v for k, v in T.items() if not k.startswith("_")}, ensure_ascii=False, separators=(",", ":"))
+    data = json.dumps({k: v for k, v in T.items() if not k.startswith("_")}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     js = (ROOT / "assets/theme.js").read_text(encoding="utf-8")
     return f"<script>window.SITE_THEMES={data};{js}</script>"
 

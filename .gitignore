@@ -1,2 +1,10 @@
 dist/
 __pycache__/
+.env
+.env.*
+# 個資與內部資料不要進 repo（公開網站的附件放 assets/files/ 並以 git add -f 加入）
+drafts/
+*個資*
+*.xlsx
+*.xls
+*.csv
