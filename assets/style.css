@@ -374,3 +374,10 @@ ul.plain{list-style:none;padding:0;margin:0}
 .block-links li a{display:inline-block;padding:.45rem .9rem;border:1px solid var(--line);border-radius:999px;background:#fff;font-weight:700;text-decoration:none}
 .block-links li a:hover{border-color:var(--green)}
 .block-note{background:var(--tint);border-left:4px solid var(--ochre);padding:.7rem 1rem;border-radius:6px;font-weight:700}
+
+/* 手機版首頁輪播：照片獨立成一條橫幅放在標題上方，不再被深色漸層蓋住 */
+@media (max-width:760px){
+  .hero-bg{position:relative;height:60vw;max-height:320px}
+  .hero-bg::after,.hero-bg::after{background:linear-gradient(180deg,transparent 70%,var(--green-dark) 100%)!important}
+  .hero-grid{padding-top:28px}
+}

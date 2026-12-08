@@ -29,14 +29,14 @@
     el.after(s);
   });
 
-  // 首頁輪播（每 6 秒切換；尊重「減少動態效果」設定）
+  // 首頁輪播（每 6 秒切換；開啟「減少動態效果」時改為每 10 秒直接換圖、不淡入淡出）
   document.querySelectorAll(".hero-bg").forEach(function (bg) {
-    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var calm = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
     setInterval(function () {
       var s = bg.querySelectorAll(".slide"); if (s.length < 2) return;
       var i = Array.prototype.findIndex.call(s, function (x) { return x.classList.contains("on"); });
       s[i < 0 ? 0 : i].classList.remove("on"); s[(i + 1) % s.length].classList.add("on");
-    }, 6000);
+    }, calm ? 10000 : 6000);
   });
 
   // 最新研究發表：各實驗室隨機混合、每個實驗室一次最多一篇，自動輪換
