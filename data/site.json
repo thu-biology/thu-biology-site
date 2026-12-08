@@ -46,17 +46,17 @@
     {
       "id": "ql-biomed",
       "label": "生醫組申請入學",
-      "page": "admissions",
-      "anchor": "undergrad",
-      "desc": "生物醫學組招生",
+      "page": "admissions-highschool",
+      "anchor": "biomed-apply",
+      "desc": "生物醫學組書審表格與準備重點",
       "image_source": "https://biology.thu.edu.tw/files/banner_pic/40d85309ebec684bd2908bb72e37e35a.jpg"
     },
     {
       "id": "ql-ecology",
       "label": "生態組申請入學",
-      "page": "admissions",
-      "anchor": "undergrad",
-      "desc": "生態暨生物多樣性組招生",
+      "page": "admissions-highschool",
+      "anchor": "ecology-apply",
+      "desc": "生態暨生物多樣性組申請資料與準備重點",
       "image_source": "https://biology.thu.edu.tw/files/banner_pic/28dc5490d02fb7147e34eaae386689d1.jpg"
     },
     {

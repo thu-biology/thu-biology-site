@@ -108,6 +108,13 @@ ul.plain{list-style:none;padding:0;margin:0}
 .div-biomed{border-color:var(--biomed)}
 .div-ecology{border-color:var(--ecology)}
 .div-card .eyebrow{color:var(--muted)}
+.div-facts{margin:14px 0 18px;display:grid;gap:12px}
+.div-facts div{display:grid;grid-template-columns:4.5em 1fr;gap:10px;align-items:baseline}
+.div-facts dt{font-weight:700;color:var(--green-dark);font-size:1.02em}
+.div-biomed .div-facts dt{color:var(--biomed)}
+.div-ecology .div-facts dt{color:var(--ecology)}
+.div-facts dd{margin:0;line-height:1.75}
+.div-links{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:0}
 
 .chair-teaser{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;padding-top:30px;padding-bottom:60px}
 .chair-teaser h2{margin-top:0}
@@ -120,7 +127,7 @@ ul.plain{list-style:none;padding:0;margin:0}
 .page-head h1{color:#fff;margin:0;font-size:clamp(1.8rem,3vw,2.4rem)}
 .page-head .lead{color:#dfe8e1;margin:.4rem 0 0;font-size:1.1rem}
 .content{padding-bottom:60px}
-.content section{scroll-margin-top:96px}
+.content section{scroll-margin-top:132px}
 .narrow{max-width:820px}
 .byline{color:var(--muted);font-weight:700}
 .toc{list-style:none;display:flex;flex-wrap:wrap;gap:10px;padding:24px 0 0;margin:0}

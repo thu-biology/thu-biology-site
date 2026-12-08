@@ -443,7 +443,8 @@ def page_sub(pid, a):
             fmap = {f["id"]: f for f in a.get("files", [])}
             bfiles = doc_extras({"files": [fmap[i] for i in b["files"] if i in fmap]})
         note = f'<p class="block-note">{e(b["note"])}</p>' if b.get("note") else ""
-        body += f"<section>{h}{doc_extras({'table': b['table']}) if b.get('table') else ''}{paras}{lst}{vids}{bfiles}{note}{blinks}</section>"
+        sid = f' id="{e(b["id"])}"' if b.get("id") else ""  # 區塊錨點，供其他頁直接連到此段
+        body += f"<section{sid}>{h}{doc_extras({'table': b['table']}) if b.get('table') else ''}{paras}{lst}{vids}{bfiles}{note}{blinks}</section>"
     for g in a.get("groups", []):
         body += f'<section><h2>{e(g["h"])}</h2>' + link_list([{"label": n, "url": u} for n, u in g["items"]]) + "</section>"
     if a.get("children"):
@@ -489,8 +490,12 @@ def page_index():
 
     chair = PAGES["about"]["chair"]
     divs = "".join(
-        f'<article class="div-card div-{d["group"]}"><p class="eyebrow">{e(GROUPS[d["group"]]["name_en"])}</p><h3>{e(d["name"])}</h3><p>{e(d["text"])}</p>'
-        f'<a href="{href("faculty", d["group"])}">認識{e(d["name"])}老師</a></article>'
+        f'<article class="div-card div-{d["group"]}"><p class="eyebrow">{e(GROUPS[d["group"]]["name_en"])}</p><h3>{e(d["name"])}</h3>'
+        + (('<dl class="div-facts">' + "".join(f'<div><dt>{e(k)}</dt><dd>{e(d["facts"][k])}</dd></div>' for k in d["facts"]) + "</dl>")
+           if d.get("facts") else f'<p>{e(d["text"])}</p>')
+        + '<p class="div-links">'
+        + (f'<a class="btn" href="{href(d["apply"]["page"], d["apply"].get("anchor", ""))}">{e(d["apply"]["label"])}</a>' if d.get("apply") else "")
+        + f'<a href="{href("faculty", d["group"])}">認識{e(d["name"])}老師</a></p></article>'
         for d in PAGES["about"]["divisions"])
     n_fac = len(PEOPLE["faculty"])
     return f"""
@@ -502,11 +507,11 @@ def page_index():
   <dl class="stats"><div><dt>專任教師</dt><dd>{n_fac}</dd></div><div><dt>專業分組</dt><dd>2</dd></div><div><dt>學制</dt><dd>學・碩・博</dd></div></dl>
 </div></section>
 <section class="wrap"><h2 class="sr">快速入口</h2><ul class="quick-grid">{quick}</ul></section>
+<section class="band"><div class="wrap">
+  <h2 class="section-title">兩組專業，一個生命科學</h2><div class="div-grid">{divs}</div></div></section>
 <section class="wrap news-grid">{box('announce', 6)}{box('course', 5)}{box('seminar', 5)}{box('feature', 3)}</section>
 {latest_pubs_html()}
 {gallery_html()}
-<section class="band"><div class="wrap">
-  <h2 class="section-title">兩組專業，一個生命科學</h2><div class="div-grid">{divs}</div></div></section>
 {highlights_html()}
 <section class="wrap chair-teaser">
   <div><p class="eyebrow">系主任的話</p><h2>{e(chair['name'])} {e(chair['title'])}</h2>
