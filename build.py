@@ -746,7 +746,7 @@ ORG = {
     "url": SITE["site_url"], "logo": SITE["site_url"] + "assets/og.png", "email": SITE["email"],
     "telephone": "+886-4-23590121", "faxNumber": SITE["fax"],
     "address": {"@type": "PostalAddress", "streetAddress": "臺灣大道四段 1727 號", "addressLocality": "西屯區",
-                "addressRegion": "台中市", "postalCode": "407", "addressCountry": "TW"},
+                "addressRegion": "台中市", "postalCode": "407224", "addressCountry": "TW"},
     "parentOrganization": {"@type": "CollegeOrUniversity", "name": "東海大學 Tunghai University", "url": "https://www.thu.edu.tw/"},
     "sameAs": [s["url"] for s in SITE["social"]],
 }
