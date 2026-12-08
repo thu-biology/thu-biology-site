@@ -432,7 +432,13 @@ def page_sub(pid, a):
         h = f'<h2>{e(b["h"])}</h2>' if b.get("h") else ""
         paras = "".join(f"<p>{e(x)}</p>" for x in b.get("paragraphs", []))
         lst = ('<ul class="rule-list">' + "".join(f"<li>{e(x)}</li>" for x in b["list"]) + "</ul>") if b.get("list") else ""
-        body += f"<section>{h}{doc_extras({'table': b['table']}) if b.get('table') else ''}{paras}{lst}</section>"
+        vids = ""
+        if b.get("videos"):  # YouTube 影片：使用 youtube-nocookie，延遲載入
+            vids = '<div class="video-grid">' + "".join(
+                f'<figure class="video"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/{e(v["youtube"])}" title="{e(v["title"])}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div><figcaption>{e(v["title"])}</figcaption></figure>'
+                for v in b["videos"]) + "</div>"
+        blinks = ('<ul class="block-links">' + "".join(f"<li>{ext_link(l['url'], l['label'])}</li>" for l in b["links"]) + "</ul>") if b.get("links") else ""
+        body += f"<section>{h}{doc_extras({'table': b['table']}) if b.get('table') else ''}{paras}{lst}{vids}{blinks}</section>"
     for g in a.get("groups", []):
         body += f'<section><h2>{e(g["h"])}</h2>' + link_list([{"label": n, "url": u} for n, u in g["items"]]) + "</section>"
     if a.get("children"):
