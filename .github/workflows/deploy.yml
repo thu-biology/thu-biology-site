@@ -37,7 +37,8 @@ jobs:
           python3 update_publications.py
           git config user.name "thu-biology-bot"
           git config user.email "biology@thu.edu.tw"
-          git add data/publications.json publications_report.md assets/img assets/files
+          # 只提交論文資料；照片與附件每次建置時由 fetch_photos.py 重新下載，不需提交
+          git add data/publications.json publications_report.md
           if ! git diff --cached --quiet; then
             git commit -m "Weekly publication update [skip ci]"
             git push origin main
