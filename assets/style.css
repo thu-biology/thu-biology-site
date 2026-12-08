@@ -381,3 +381,20 @@ ul.plain{list-style:none;padding:0;margin:0}
   .hero-bg::after,.hero-bg::after{background:linear-gradient(180deg,transparent 70%,var(--green-dark) 100%)!important}
   .hero-grid{padding-top:28px}
 }
+
+/* 招生獎學金數字卡：金額大字，條件以文字寫明 */
+.money-grid{list-style:none;padding:0;margin:18px 0;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.money-card a{display:flex;flex-direction:column;gap:6px;height:100%;padding:22px 22px 20px;background:var(--card);border:1px solid var(--line);border-top:6px solid var(--ochre);border-radius:var(--radius);color:var(--ink);text-decoration:none}
+.money-card a:hover,.money-card a:focus-visible{border-color:var(--ochre);box-shadow:0 4px 14px rgba(0,0,0,.08)}
+.m-amt{font-size:2rem;font-weight:800;line-height:1.2;color:var(--green-dark)}
+.m-label{font-size:1.1rem;font-weight:700}
+.m-who{font-size:1rem;line-height:1.65;color:var(--muted)}
+.money-sub{margin:26px 0 8px;font-size:1.2rem}
+.money-list{margin:0;display:grid;gap:0;border-top:1px solid var(--line)}
+.money-list div{display:grid;grid-template-columns:11em 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.money-list dt{font-weight:700}
+.money-list dd{margin:0}
+.money-home{padding-top:34px;padding-bottom:10px}
+.money-lead{font-size:1.1rem;margin:4px 0 0}
+@media (max-width:760px){.money-grid{grid-template-columns:1fr}.money-list div{grid-template-columns:1fr;gap:2px}.m-amt{font-size:1.8rem}}
+

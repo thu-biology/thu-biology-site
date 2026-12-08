@@ -144,6 +144,18 @@
         ]
       },
       {
+        "id": "scholarship",
+        "title": "新生與在學獎學金",
+        "paragraphs": [
+          "除學校獎學金外，系上另有多項系友與各界捐贈的冠名獎學金與助學金。第一學年普通生物學成績前 30 名者，可獲「生命科學創新獎學金」學業優良獎。"
+        ],
+        "pages": [
+          "admissions-scholarships",
+          "about-giving-methods"
+        ],
+        "builtin": "money"
+      },
+      {
         "id": "graduate",
         "title": "碩士班與博士班",
         "paragraphs": [
@@ -190,17 +202,6 @@
           "admissions-highschool",
           "admissions-student-association"
         ]
-      },
-      {
-        "id": "scholarship",
-        "title": "獎學金",
-        "paragraphs": [
-          "除學校獎學金外，系上另有多項系友與各界捐贈的冠名獎學金與助學金。第一學年普通生物學成績前 30 名者，可獲「生命科學創新獎學金」學業優良獎。"
-        ],
-        "pages": [
-          "admissions-scholarships",
-          "about-giving-methods"
-        ]
       }
     ],
     "faq": [
@@ -224,7 +225,71 @@
         "q": "東海大學生命科學系在哪裡？",
         "a": "位於台中市西屯區臺灣大道四段 1727 號東海大學校園內，系辦電話 04-2359-0121 轉 32400。"
       }
-    ]
+    ],
+    "money": {
+      "_說明": "招生用獎學金數字卡，出現在首頁、招生資訊頁與高中生專區。金額與條件取自 subpages.json 的獎學金頁，改辦法時兩處一起改。",
+      "title": "新生獎學金",
+      "lead": "考上東海生科，第一年就有機會拿到獎學金。",
+      "cards": [
+        {
+          "amount": "學雜費全免",
+          "label": "第一學年",
+          "who": "經繁星推薦或申請入學，學測自然科達頂標",
+          "link": "admissions-sch-newstudent"
+        },
+        {
+          "amount": "6 萬元",
+          "label": "東海優秀新生獎學金",
+          "who": "申請入學各組前兩名，共 4 名",
+          "link": "admissions-scholarships"
+        },
+        {
+          "amount": "1 萬元",
+          "label": "每位新生",
+          "who": "繁星推薦、特殊選才、申請入學正取新生，不限名額",
+          "link": "admissions-scholarships"
+        }
+      ],
+      "after": {
+        "title": "入學後還有",
+        "items": [
+          [
+            "班級第一名",
+            "每學期 1.5 萬元"
+          ],
+          [
+            "全方位優秀（大一至大三）",
+            "4 萬元"
+          ],
+          [
+            "出國交換",
+            "補助來回機票，另給生活費 5 萬至 18 萬元"
+          ],
+          [
+            "經濟需要",
+            "系友捐設的多項助學金，每人 1 萬元起"
+          ]
+        ]
+      },
+      "grad": {
+        "title": "研究所入學獎學金",
+        "items": [
+          [
+            "博士班",
+            "10 萬元"
+          ],
+          [
+            "碩士班逕修讀",
+            "8 萬元"
+          ],
+          [
+            "碩士班一般入學",
+            "3 萬元"
+          ]
+        ]
+      },
+      "note": "金額與資格以學校及系上最新辦法為準。"
+    }
   },
   "research": {
     "title": "研究成果",

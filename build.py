@@ -442,7 +442,8 @@ def page_sub(pid, a):
             bfiles = doc_extras({"files": [fmap[i] for i in b["files"] if i in fmap]})
         note = f'<p class="block-note">{e(b["note"])}</p>' if b.get("note") else ""
         sid = f' id="{e(b["id"])}"' if b.get("id") else ""  # 區塊錨點，供其他頁直接連到此段
-        body += f"<section{sid}>{h}{doc_extras({'table': b['table']}) if b.get('table') else ''}{paras}{lst}{vids}{bfiles}{note}{blinks}</section>"
+        money = money_html() if b.get("builtin") == "money" else ""
+        body += f"<section{sid}>{h}{money}{doc_extras({'table': b['table']}) if b.get('table') else ''}{paras}{lst}{vids}{bfiles}{note}{blinks}</section>"
     for g in a.get("groups", []):
         body += f'<section><h2>{e(g["h"])}</h2>' + link_list([{"label": n, "url": u} for n, u in g["items"]]) + "</section>"
     if a.get("children"):
@@ -507,6 +508,9 @@ def page_index():
 <section class="wrap"><h2 class="sr">快速入口</h2><ul class="quick-grid">{quick}</ul></section>
 <section class="band"><div class="wrap">
   <h2 class="section-title">兩組專業，一個生命科學</h2><div class="div-grid">{divs}</div></div></section>
+<section class="wrap money-home"><div class="box-head"><h2>{e(PAGES['admissions']['money']['title'])}</h2>
+<a class="more" href="{href('admissions', 'scholarship')}">所有獎學金與資格</a></div>
+<p class="money-lead">{e(PAGES['admissions']['money']['lead'])}</p>{money_html(compact=True)}</section>
 <section class="wrap news-grid">{box('announce', 6)}{box('course', 5)}{box('seminar', 5)}{box('feature', 3)}</section>
 {latest_pubs_html()}
 {gallery_html()}
@@ -580,6 +584,28 @@ def page_news():
 </div>"""
 
 
+def money_html(compact=False):
+    """招生用獎學金數字卡：大字金額＋文字條件（不只靠顏色）。compact=True 給首頁用，只放三張卡。"""
+    m = PAGES["admissions"].get("money")
+    if not m:
+        return ""
+    cards = "".join(
+        f'<li class="money-card"><a href="{href(c["link"])}"><span class="m-amt">{e(c["amount"])}</span>'
+        f'<span class="m-label">{e(c["label"])}</span><span class="m-who">{e(c["who"])}</span></a></li>'
+        for c in m["cards"])
+    out = f'<ul class="money-grid">{cards}</ul>'
+    if compact:
+        return out
+    for key in ("after", "grad"):
+        g = m.get(key)
+        if g:
+            out += (f'<h3 class="money-sub">{e(g["title"])}</h3><dl class="money-list">'
+                    + "".join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in g["items"]) + "</dl>")
+    if m.get("note"):
+        out += f'<p class="block-note">{e(m["note"])}</p>'
+    return out
+
+
 def page_sections(key):
     p = PAGES[key]
     toc = "".join(f'<li><a href="{href(key, s["id"])}">{e(s["title"])}</a></li>' for s in p["sections"]) if len(p["sections"]) > 1 else ""
@@ -592,7 +618,8 @@ def page_sections(key):
         links = link_list(s["links"]) if s.get("links") else ""
         if s.get("pages"):
             links += page_cards([x if "-" in x or "#" in x else "academics-" + x for x in s["pages"]])
-        secs += f'<section id="{s["id"]}"><h2>{e(s["title"])}</h2>{paras}{links}</section>'
+        money = money_html() if s.get("builtin") == "money" else ""
+        secs += f'<section id="{s["id"]}"><h2>{e(s["title"])}</h2>{paras}{money}{links}</section>'
     if p.get("faq"):
         qa = "".join(f'<details class="faq"><summary>{e(f["q"])}</summary><p>{e(f["a"])}</p></details>' for f in p["faq"])
         secs += f'<section id="faq"><h2>常見問題</h2>{qa}</section>'
