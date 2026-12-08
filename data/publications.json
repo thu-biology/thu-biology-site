@@ -1,6 +1,6 @@
 {
   "_說明": "由 update_publications.py 自動產生（每週一次）。請勿手動編輯；要排除或補論文請改 people.json 的 scholar.exclude_doi / scholar.extra。",
-  "updated": "2026-12-05",
+  "updated": "2026-12-08",
   "source_note": "以各老師 ORCID 為主，無 ORCID 時使用 OpenAlex。",
   "by_teacher": {
     "yu-chen-tsai": [
@@ -212,6 +212,13 @@
         "title": "Machine learning prediction on wetland succession and the impact of artificial structures from a decade of field data",
         "journal": "The Science of The Total Environment",
         "doi": "10.1016/j.scitotenv.2024.173426"
+      },
+      {
+        "year": 2023,
+        "date": "2023-10-04",
+        "title": "Respiration: An introduction",
+        "journal": "Elsevier eBooks",
+        "doi": "10.1016/b978-0-323-90801-6.00100-2"
       },
       {
         "year": 2023,
