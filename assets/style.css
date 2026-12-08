@@ -397,4 +397,8 @@ ul.plain{list-style:none;padding:0;margin:0}
 .money-home{padding-top:34px;padding-bottom:10px}
 .money-lead{font-size:1.1rem;margin:4px 0 0}
 @media (max-width:760px){.money-grid{grid-template-columns:1fr}.money-list div{grid-template-columns:1fr;gap:2px}.m-amt{font-size:1.8rem}}
+.money-record{list-style:none;padding:0;margin:10px 0 6px;display:grid;grid-template-columns:repeat(2,minmax(0,280px));gap:14px}
+.money-record li{display:flex;flex-direction:column;gap:4px;padding:16px 20px;background:var(--tint);border-radius:var(--radius);border-left:6px solid var(--green)}
+.m-source{font-size:.95rem;color:var(--muted);margin:6px 0 0}
+@media (max-width:760px){.money-record{grid-template-columns:1fr}}
 

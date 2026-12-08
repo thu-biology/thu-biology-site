@@ -510,7 +510,7 @@ def page_index():
   <h2 class="section-title">兩組專業，一個生命科學</h2><div class="div-grid">{divs}</div></div></section>
 <section class="wrap money-home"><div class="box-head"><h2>{e(PAGES['admissions']['money']['title'])}</h2>
 <a class="more" href="{href('admissions', 'scholarship')}">所有獎學金與資格</a></div>
-<p class="money-lead">{e(PAGES['admissions']['money']['lead'])}</p>{money_html(compact=True)}</section>
+<p class="money-lead">{e(PAGES['admissions']['money']['lead'])}{(' <strong>' + e(PAGES['admissions']['money']['proof']) + '</strong>') if PAGES['admissions']['money'].get('proof') else ''}</p>{money_html(compact=True)}</section>
 <section class="wrap news-grid">{box('announce', 6)}{box('course', 5)}{box('seminar', 5)}{box('feature', 3)}</section>
 {latest_pubs_html()}
 {gallery_html()}
@@ -596,6 +596,12 @@ def money_html(compact=False):
     out = f'<ul class="money-grid">{cards}</ul>'
     if compact:
         return out
+    r = m.get("record")
+    if r:  # 實際發放紀錄：比辦法更有說服力
+        out += (f'<h3 class="money-sub">{e(r["title"])}</h3><ul class="money-record">'
+                + "".join(f'<li><span class="m-amt">{e(f["value"])}</span><span class="m-label">{e(f["label"])}</span>'
+                          f'<span class="m-who">{e(f["sub"])}</span></li>' for f in r["figures"])
+                + f'</ul><p class="m-source">{e(r["source"])}</p>')
     for key in ("after", "grad"):
         g = m.get(key)
         if g:
