@@ -3,6 +3,11 @@
 這是靜態網站。**內容全部在 `data/` 的 JSON 檔**，版面在 `build.py`，樣式在 `assets/style.css`。
 改完內容一律執行 `python3 build.py`，輸出在 `dist/`（正式網站）與 `dist/preview.html`（單檔預覽）。
 
+## Repo 位置
+
+- GitHub：`thu-biology/thu-biology-site`（2026-12-08 由 shaolunliu 轉移到組織）；測試站 https://thu-biology.github.io/thu-biology-site/
+- Claude 對話請以 `thu-biology/thu-biology-site` 為來源開啟。
+
 ## 常見工作對照
 
 | 使用者說 | 要改的檔案 |
