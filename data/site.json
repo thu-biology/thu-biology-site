@@ -117,6 +117,11 @@
       "image_source": "https://biology.thu.edu.tw/files/banner_pic/2f011000d503598228075059a137cf99.jpg"
     },
     {
+      "id": "slide-ecology",
+      "caption": "生態組學生在潮間帶進行野外調查",
+      "position": "70% 80%"
+    },
+    {
       "id": "slide-lab",
       "caption": "完整細胞及分子生物實驗操作訓練",
       "image_source": "https://biology.thu.edu.tw/files/banner_pic/ec025d486c2387271f5cda3102c43150.jpg"

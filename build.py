@@ -274,8 +274,9 @@ def hero_slides():
     sl = [x for x in SITE.get("hero_slides", []) if img_src(x["id"], x.get("image_source"))]
     if not sl:
         return ""
-    imgs = "".join(f'<img class="slide{" on" if i == 0 else ""}" src="{e(img_src(x["id"], x.get("image_source")))}" alt="{e(x["caption"])}" '
-                   f'referrerpolicy="no-referrer" onerror="this.remove()">' for i, x in enumerate(sl))
+    imgs = "".join(f'<img class="slide{" on" if i == 0 else ""}" src="{e(img_src(x["id"], x.get("image_source")))}" alt="{e(x["caption"])}"'
+                   + (f' style="object-position:{e(x["position"])}"' if x.get("position") else "")  # 照片主體位置，避免被裁掉
+                   + f' referrerpolicy="no-referrer" onerror="this.remove()">' for i, x in enumerate(sl))
     return f'<div class="hero-bg" aria-hidden="false">{imgs}</div>'
 
 
