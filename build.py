@@ -189,19 +189,30 @@ def news_row(item, show_cat=False):
         meta.append(f'<time class="when" datetime="{e(item["date"])}">{fmt_date(item["date"])}</time>')
     if item.get("deadline"):
         meta.append(f'<span class="deadline" data-deadline="{e(item["deadline"])}">截止 {fmt_date(item["deadline"])}</span>')
+    dl = f' data-dl="{e(item.get("deadline", ""))}" data-date="{e(item.get("date", ""))}"' + (' data-pin="1"' if item.get("pinned") else "")
     speaker = f'<span class="speaker">{e(item["speaker"])}</span>' if item.get("speaker") else ""
     src = img_src("news-" + item["id"], item.get("image_source"))
     if src:
         thumb = f'<img class="n-thumb" src="{e(src)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">'
-        return (f'<li class="news-row has-thumb">{thumb}<div><div class="meta">{"".join(meta)}</div>'
+        return (f'<li class="news-row has-thumb"{dl}>{thumb}<div><div class="meta">{"".join(meta)}</div>'
                 f'<div class="news-title">{speaker}{item_link(item)}</div></div></li>')
-    return f'<li class="news-row"><div class="meta">{"".join(meta)}</div><div class="news-title">{speaker}{item_link(item)}</div></li>'
+    return f'<li class="news-row"{dl}><div class="meta">{"".join(meta)}</div><div class="news-title">{speaker}{item_link(item)}</div></li>'
 
 
 def items_of(cat):
     its = [i for i in NEWS["items"] if i["category"] == cat]
     if cat == "seminar":
         its.sort(key=lambda i: i.get("event_date", ""), reverse=True)
+    if cat == "course":  # 課務／實習：尚未截止的依截止日由近到遠，其次無截止日（新的在前），已截止的放最後
+        today = date.today().isoformat()
+        def dl_key(i):
+            d = i.get("deadline")
+            if d and d >= today:
+                return (0, d)
+            if not d:
+                return (1, "".join(chr(0x10FFFF - ord(c)) for c in i.get("date", "")))
+            return (2, "".join(chr(0x10FFFF - ord(c)) for c in d))
+        its.sort(key=dl_key)
     its.sort(key=lambda i: not i.get("pinned"))
     return its
 
@@ -446,7 +457,12 @@ def page_index():
         for h in SITE["highlights"])
 
     def box(cat, n):
-        rows = "".join(news_row(i) for i in items_of(cat)[:n])
+        its = items_of(cat)
+        if cat == "course":  # 全部輸出，由瀏覽器依當天日期重新排序後只顯示前 n 則
+            rows = "".join(news_row(i).replace("<li ", "<li hidden " if k >= n else "<li ", 1) for k, i in enumerate(its))
+            return f"""<section class="news-box"><div class="box-head"><h2>{e(CATS[cat]['name'])}</h2>
+<a class="more" href="{href('news', cat)}">更多{e(CATS[cat]['name'])}</a></div><ul class="news-list" data-sort="deadline" data-show="{n}">{rows}</ul></section>"""
+        rows = "".join(news_row(i) for i in its[:n])
         return f"""<section class="news-box"><div class="box-head"><h2>{e(CATS[cat]['name'])}</h2>
 <a class="more" href="{href('news', cat)}">更多{e(CATS[cat]['name'])}</a></div><ul class="news-list">{rows}</ul></section>"""
 
@@ -532,7 +548,7 @@ def page_faculty():
 
 def page_news():
     secs = "".join(
-        f'<section id="{c["id"]}"><h2>{e(c["name"])}</h2><ul class="news-list">{"".join(news_row(i) for i in items_of(c["id"]))}</ul></section>'
+        f'<section id="{c["id"]}"><h2>{e(c["name"])}</h2><ul class="news-list"{' data-sort="deadline"' if c["id"] == "course" else ""}>{"".join(news_row(i) for i in items_of(c["id"]))}</ul></section>'
         for c in NEWS["categories"])
     toc = "".join(f'<li><a href="{href("news", c["id"])}">{e(c["name"])}</a></li>' for c in NEWS["categories"])
     return page_head("最新消息", "公告、課務實習、專題演講與專題報導。") + f"""

@@ -4,6 +4,19 @@
   function parse(d) { var p = d.split("-"); return new Date(+p[0], +p[1] - 1, +p[2]); }
 
   // 截止日：過期自動標示
+  // 課務／實習：依當天日期重新排序（未截止依截止日由近到遠 → 無截止日 → 已截止），置頂優先
+  document.querySelectorAll('ul[data-sort="deadline"]').forEach(function (ul) {
+    var lis = Array.prototype.slice.call(ul.children), t = today.getTime();
+    function key(li) {
+      var d = li.dataset.dl, pin = li.dataset.pin ? 0 : 1;
+      if (d && parse(d) >= t) return [pin, 0, parse(d)];
+      if (!d) return [pin, 1, -(li.dataset.date ? parse(li.dataset.date) : 0)];
+      return [pin, 2, -parse(d)];
+    }
+    lis.sort(function (a, b) { var x = key(a), y = key(b); return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; });
+    var show = +ul.dataset.show || 0;
+    lis.forEach(function (li, k) { ul.appendChild(li); if (show) li.hidden = k >= show; });
+  });
   document.querySelectorAll("[data-deadline]").forEach(function (el) {
     if (parse(el.dataset.deadline) < today) { el.classList.add("closed"); el.textContent += "（已截止）"; }
   });
