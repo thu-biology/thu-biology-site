@@ -442,7 +442,7 @@ def page_sub(pid, a):
             bfiles = doc_extras({"files": [fmap[i] for i in b["files"] if i in fmap]})
         note = f'<p class="block-note">{e(b["note"])}</p>' if b.get("note") else ""
         sid = f' id="{e(b["id"])}"' if b.get("id") else ""  # 區塊錨點，供其他頁直接連到此段
-        money = money_html() if b.get("builtin") == "money" else ""
+        money = money_html() if b.get("builtin") == "money" else (outcomes_html() if b.get("builtin") == "outcomes" else "")
         body += f"<section{sid}>{h}{money}{doc_extras({'table': b['table']}) if b.get('table') else ''}{paras}{lst}{vids}{bfiles}{note}{blinks}</section>"
     for g in a.get("groups", []):
         body += f'<section><h2>{e(g["h"])}</h2>' + link_list([{"label": n, "url": u} for n, u in g["items"]]) + "</section>"
@@ -602,14 +602,27 @@ def money_html(compact=False):
                 + "".join(f'<li><span class="m-amt">{e(f["value"])}</span><span class="m-label">{e(f["label"])}</span>'
                           f'<span class="m-who">{e(f["sub"])}</span></li>' for f in r["figures"])
                 + f'</ul><p class="m-source">{e(r["source"])}</p>')
+    more = ""
     for key in ("after", "grad"):
         g = m.get(key)
         if g:
-            out += (f'<h3 class="money-sub">{e(g["title"])}</h3><dl class="money-list">'
-                    + "".join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in g["items"]) + "</dl>")
+            more += (f'<h3 class="money-sub">{e(g["title"])}</h3><dl class="money-list">'
+                     + "".join(f'<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>' for k, v in g["items"]) + "</dl>")
+    if more:  # 次要資訊收進可展開區塊，避免頁面太長
+        out += f'<details class="more-box"><summary>入學後與研究所的獎學金</summary>{more}</details>'
     if m.get("note"):
         out += f'<p class="block-note">{e(m["note"])}</p>'
     return out
+
+
+def outcomes_html():
+    """畢業生考取研究所人數（只放人數與學校，不放姓名）"""
+    o = PAGES.get("outcomes")
+    if not o:
+        return ""
+    figs = "".join(f'<li><span class="m-amt">{e(f["value"])}</span><span class="m-label">{e(f["label"])}</span></li>' for f in o["figures"])
+    return (f'<p>{e(o["lead"])}</p><ul class="money-record outcome-record">{figs}</ul>'
+            f'<p>{e(o["schools"])}</p><p class="m-source">{e(o["source"])}</p>')
 
 
 def page_sections(key):
@@ -624,7 +637,7 @@ def page_sections(key):
         links = link_list(s["links"]) if s.get("links") else ""
         if s.get("pages"):
             links += page_cards([x if "-" in x or "#" in x else "academics-" + x for x in s["pages"]])
-        money = money_html() if s.get("builtin") == "money" else ""
+        money = money_html() if s.get("builtin") == "money" else (outcomes_html() if s.get("builtin") == "outcomes" else "")
         secs += f'<section id="{s["id"]}"><h2>{e(s["title"])}</h2>{paras}{money}{links}</section>'
     if p.get("faq"):
         qa = "".join(f'<details class="faq"><summary>{e(f["q"])}</summary><p>{e(f["a"])}</p></details>' for f in p["faq"])
