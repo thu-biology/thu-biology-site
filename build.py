@@ -438,13 +438,24 @@ def page_sub(pid, a):
                 f'<figure class="video"><div class="video-frame"><iframe src="https://www.youtube-nocookie.com/embed/{e(v["youtube"])}" title="{e(v["title"])}" loading="lazy" allow="encrypted-media; picture-in-picture" allowfullscreen></iframe></div><figcaption>{e(v["title"])}</figcaption></figure>'
                 for v in b["videos"]) + "</div>"
         blinks = ('<ul class="block-links">' + "".join(f"<li>{ext_link(l['url'], l['label'])}</li>" for l in b["links"]) + "</ul>") if b.get("links") else ""
-        body += f"<section>{h}{doc_extras({'table': b['table']}) if b.get('table') else ''}{paras}{lst}{vids}{blinks}</section>"
+        bfiles = ""
+        if b.get("files"):  # 區塊內附件：引用頁面 files 的 id，放在該區塊下載
+            fmap = {f["id"]: f for f in a.get("files", [])}
+            bfiles = doc_extras({"files": [fmap[i] for i in b["files"] if i in fmap]})
+        note = f'<p class="block-note">{e(b["note"])}</p>' if b.get("note") else ""
+        body += f"<section>{h}{doc_extras({'table': b['table']}) if b.get('table') else ''}{paras}{lst}{vids}{bfiles}{note}{blinks}</section>"
     for g in a.get("groups", []):
         body += f'<section><h2>{e(g["h"])}</h2>' + link_list([{"label": n, "url": u} for n, u in g["items"]]) + "</section>"
     if a.get("children"):
         body += '<section><h2>' + ("冠名獎助學金" if a["id"] in ("scholarships", "fund-regulations") else "相關頁面") + "</h2>" + page_cards(
             [c if c.split("-")[0] in PARENT_TITLE else f"{parent}-{c}" for c in a["children"]]) + "</section>"
-    body += doc_extras({k: a[k] for k in ("images", "files", "links") if k in a})
+    used = {i for blk in a.get("blocks", []) for i in blk.get("files", [])}
+    rest = dict((k, a[k]) for k in ("images", "files", "links") if k in a)
+    if "files" in rest:
+        rest["files"] = [f for f in rest["files"] if f["id"] not in used]
+        if not rest["files"]:
+            del rest["files"]
+    body += doc_extras(rest)
     if a.get("group"):
         back_t, _, back_h = page_ref(f"{parent}-{a['group']}")
     else:
