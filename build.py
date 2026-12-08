@@ -629,23 +629,31 @@ def outcomes_html():
 
 
 def alumni_html():
-    """系友群像：依出路分區的文字卡片（不放照片，避免肖像權問題）"""
+    """系友群像：院士與傑出校友用卡片，其餘只列任職單位，再配幾段「從東海出發的路」"""
     if not ALUMNI:
         return ""
+    def card(p):
+        return (f'<li class="alumni-card"><p class="al-name">{e(p["name"])}'
+                + (f'<span class="al-class">{e(p["class"])}</span>' if p.get("class") else "")
+                + f'</p><p class="al-role">{e(p["role"])}</p><p class="al-line">{e(p["line"])}</p></li>')
     out = f'<p class="alumni-lead">{e(ALUMNI["lead"])}</p>'
-    out += '<nav class="alumni-jump" aria-label="系友出路">' + "".join(
-        f'<a href="#{e(r["id"])}">{e(r["title"])}</a>' for r in ALUMNI["routes"]) + "</nav>"
-    for r in ALUMNI["routes"]:
-        cards = "".join(
-            f'<li class="alumni-card"><p class="al-name">{e(p["name"])}'
-            + (f'<span class="al-class">{e(p["class"])}</span>' if p.get("class") else "")
-            + f'</p><p class="al-role">{e(p["role"])}</p><p class="al-line">{e(p["line"])}</p></li>'
-            for p in r["people"])
-        out += f'<section id="{e(r["id"])}"><h2>{e(r["title"])}</h2><p>{e(r["desc"])}</p><ul class="alumni-grid">{cards}</ul></section>'
+    for h in ALUMNI.get("highlights", []):
+        out += (f'<section><h2>{e(h["title"])}</h2><p>{e(h["desc"])}</p><ul class="alumni-grid">'
+                + "".join(card(p) for p in h["people"]) + "</ul></section>")
+    w = ALUMNI.get("where")
+    if w:
+        out += f'<section><h2>{e(w["title"])}</h2><p>{e(w["desc"])}</p><dl class="alumni-where">' + "".join(
+            f'<div><dt>{e(g["label"])}</dt><dd>' + "".join(f'<span class="where-chip">{e(x)}</span>' for x in g["items"]) + "</dd></div>"
+            for g in w["groups"]) + "</dl></section>"
+    st = ALUMNI.get("stories")
+    if st:
+        out += f'<section><h2>{e(st["title"])}</h2><p>{e(st["desc"])}</p><ul class="story-list">' + "".join(
+            f'<li class="story"><p class="al-name">{e(x["name"])}</p><ol class="story-path">'
+            + "".join(f"<li>{e(step)}</li>" for step in x["path"]) + f'</ol><p class="al-line">{e(x["line"])}</p></li>'
+            for x in st["items"]) + "</ul></section>"
     if ALUMNI.get("invite"):
         out += f'<p class="alumni-invite">{e(ALUMNI["invite"])}</p>'
     return out
-
 
 def page_sections(key):
     p = PAGES[key]

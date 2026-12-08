@@ -427,3 +427,14 @@ ul.plain{list-style:none;padding:0;margin:0}
 .al-line{margin-top:6px!important;line-height:1.75}
 .alumni-invite{margin-top:28px;padding:16px 20px;background:var(--tint);border-radius:var(--radius);font-size:1.05rem}
 @media (max-width:760px){.alumni-grid{grid-template-columns:1fr}}
+.alumni-where{margin:12px 0 0;display:grid;gap:14px}
+.alumni-where div{display:grid;grid-template-columns:9em 1fr;gap:12px;align-items:start}
+.alumni-where dt{font-weight:700;padding-top:6px}
+.alumni-where dd{margin:0;display:flex;flex-wrap:wrap;gap:8px}
+.where-chip{display:inline-block;padding:6px 12px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-size:1rem}
+.story-list{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:14px}
+.story{padding:18px 20px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+.story-path{list-style:none;padding:0;margin:10px 0 8px;display:flex;flex-wrap:wrap;align-items:center;gap:6px 0}
+.story-path li{font-weight:700;color:var(--green-dark);padding:4px 0}
+.story-path li:not(:last-child)::after{content:"→";margin:0 10px;color:var(--muted);font-weight:400}
+@media (max-width:760px){.alumni-where div{grid-template-columns:1fr;gap:6px}.story-path{flex-direction:column;align-items:flex-start}.story-path li:not(:last-child)::after{content:"↓";display:block;margin:2px 0 0 4px}}
