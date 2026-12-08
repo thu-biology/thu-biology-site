@@ -900,8 +900,8 @@
               "url": "research-honors.html"
             },
             {
-              "label": "傑出系友",
-              "url": "news-1604.html"
+              "label": "系友群像",
+              "url": "careers-alumni.html"
             }
           ]
         },
@@ -1317,6 +1317,14 @@
         }
       ],
       "_核對": "舊站沒有得獎人欄位，2020 年以前的紀錄也未搬；建議補上得獎老師姓名。"
+    },
+    {
+      "id": "alumni",
+      "parent": "careers",
+      "title": "系友群像",
+      "lead": "看看學長姊從東海畢業後，走向哪些地方。",
+      "builtin": "alumni",
+      "blocks": []
     },
     {
       "id": "internship-rules",

@@ -38,6 +38,7 @@ PUBS = load("publications")["by_teacher"]
 COURSES = load("courses") if (DATA / "courses.json").exists() else None
 ACAD = {x["id"]: x for x in load("academic_pages")["pages"]} if (DATA / "academic_pages.json").exists() else {}
 SUB = {f'{x["parent"]}-{x["id"]}': x for x in load("subpages")["pages"]} if (DATA / "subpages.json").exists() else {}
+ALUMNI = load("alumni") if (DATA / "alumni.json").exists() else None
 PARENT_TITLE = {"about": "關於本系", "admissions": "招生資訊", "research": "研究成果", "careers": "實習與就業"}
 
 
@@ -426,6 +427,8 @@ def page_sub(pid, a):
     body = ""
     if a.get("builtin") == "all-pubs":
         body += all_pubs_html()
+    if a.get("builtin") == "alumni":
+        body += alumni_html()
     for b in a.get("blocks", []):
         h = f'<h2>{e(b["h"])}</h2>' if b.get("h") else ""
         paras = "".join(f"<p>{e(x)}</p>" for x in b.get("paragraphs", []))
@@ -623,6 +626,25 @@ def outcomes_html():
     figs = "".join(f'<li><span class="m-amt">{e(f["value"])}</span><span class="m-label">{e(f["label"])}</span></li>' for f in o["figures"])
     return (f'<p>{e(o["lead"])}</p><ul class="money-record outcome-record">{figs}</ul>'
             f'<p>{e(o["schools"])}</p><p class="m-source">{e(o["source"])}</p>')
+
+
+def alumni_html():
+    """系友群像：依出路分區的文字卡片（不放照片，避免肖像權問題）"""
+    if not ALUMNI:
+        return ""
+    out = f'<p class="alumni-lead">{e(ALUMNI["lead"])}</p>'
+    out += '<nav class="alumni-jump" aria-label="系友出路">' + "".join(
+        f'<a href="#{e(r["id"])}">{e(r["title"])}</a>' for r in ALUMNI["routes"]) + "</nav>"
+    for r in ALUMNI["routes"]:
+        cards = "".join(
+            f'<li class="alumni-card"><p class="al-name">{e(p["name"])}'
+            + (f'<span class="al-class">{e(p["class"])}</span>' if p.get("class") else "")
+            + f'</p><p class="al-role">{e(p["role"])}</p><p class="al-line">{e(p["line"])}</p></li>'
+            for p in r["people"])
+        out += f'<section id="{e(r["id"])}"><h2>{e(r["title"])}</h2><p>{e(r["desc"])}</p><ul class="alumni-grid">{cards}</ul></section>'
+    if ALUMNI.get("invite"):
+        out += f'<p class="alumni-invite">{e(ALUMNI["invite"])}</p>'
+    return out
 
 
 def page_sections(key):

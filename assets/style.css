@@ -413,3 +413,17 @@ ul.plain{list-style:none;padding:0;margin:0}
   .money-record .m-amt{font-size:1.45rem}
   .money-record .m-label{font-size:.98rem}
 }
+
+/* 系友群像：文字卡片，依出路分區 */
+.alumni-lead{font-size:1.15rem;line-height:1.8}
+.alumni-jump{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 6px}
+.alumni-jump a{padding:8px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-weight:700;text-decoration:none;color:var(--green-dark)}
+.alumni-grid{list-style:none;padding:0;margin:14px 0 8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.alumni-card{padding:18px 20px;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--ochre);border-radius:var(--radius)}
+.alumni-card p{margin:0}
+.al-name{font-size:1.25rem;font-weight:800;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.al-class{font-size:.95rem;font-weight:400;color:var(--muted)}
+.al-role{margin-top:6px!important;font-weight:700;color:var(--green-dark)}
+.al-line{margin-top:6px!important;line-height:1.75}
+.alumni-invite{margin-top:28px;padding:16px 20px;background:var(--tint);border-radius:var(--radius);font-size:1.05rem}
+@media (max-width:760px){.alumni-grid{grid-template-columns:1fr}}

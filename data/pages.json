@@ -161,6 +161,7 @@
         "builtin": "outcomes",
         "paragraphs": [],
         "pages": [
+          "careers-alumni",
           "careers-internship-sites"
         ]
       },
@@ -344,7 +345,10 @@
         "id": "graduate-school",
         "title": "考取研究所",
         "builtin": "outcomes",
-        "paragraphs": []
+        "paragraphs": [],
+        "pages": [
+          "careers-alumni"
+        ]
       },
       {
         "id": "intern",
