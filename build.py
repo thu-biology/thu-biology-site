@@ -9,6 +9,7 @@
 只用 Python 標準函式庫，不需安裝任何套件。
 """
 import json
+import re
 import os
 import figgen
 import shutil
@@ -67,6 +68,9 @@ GROUPS = {g["id"]: g for g in PEOPLE["groups"]}
 CATS = {c["id"]: c for c in NEWS["categories"]}
 
 e = lambda s: escape(str(s or ""), quote=True)
+# 論文標題裡的學名常帶 <i>…</i>（Crossref／OpenAlex 原樣提供）：先全部跳脫，再只放回幾個無屬性的排版標籤
+_RICH_TAGS = re.compile(r"&lt;(/?)(i|em|sub|sup)&gt;", re.I)
+rich = lambda s: _RICH_TAGS.sub(lambda m: f"<{m.group(1)}{m.group(2).lower()}>", e(s))
 
 # ---------------------------------------------------------------- links
 MODE = {"preview": False}
@@ -313,7 +317,7 @@ def highlights_html(home=True):
 <h4>{e(it['headline'])}</h4>
 <p class="hl-who"><a href="{href('faculty-' + t['slug'])}">{e(t['name'])}老師實驗室</a></p>{paras}
 <p class="hl-skill-h">在這個實驗室你會學到</p><ul class="tags">{skills}</ul>
-<p class="hl-cite"><a href="https://doi.org/{e(pp['doi'])}" target="_blank" rel="noopener">{e(pp['title'])}</a>　<em>{e(pp['journal'])}</em> {e(pp['year'])}</p></div></article>"""
+<p class="hl-cite"><a href="https://doi.org/{e(pp['doi'])}" target="_blank" rel="noopener">{rich(pp['title'])}</a>　<em>{e(pp['journal'])}</em> {e(pp['year'])}</p></div></article>"""
         groups += f'<div class="hl-group"><h3 class="hl-gh hl-gh-{e(g["id"])}">{e(g["name"])}</h3><div class="hl-grid">{cards}</div></div>'
     n_labs = len({x["teacher"] for x in H["items"]})
     ctrl = (f'<div class="pub-ctrl hl-ctrl"><button type="button" class="hl-next">換一批</button>'
@@ -624,7 +628,7 @@ def page_news_detail(item):
 
 def pub_li(i, who=None):
     doi = i.get("doi")
-    t = (f'<a href="https://doi.org/{e(doi)}" target="_blank" rel="noopener">{e(i["title"])}</a>' if doi else e(i["title"]))
+    t = (f'<a href="https://doi.org/{e(doi)}" target="_blank" rel="noopener">{rich(i["title"])}</a>' if doi else rich(i["title"]))
     w = f'<span class="p-who">{who}</span>' if who else ""
     return f'<li class="pub">{w}<span class="p-title">{t}</span><span class="p-meta"><em>{e(i.get("journal", ""))}</em> {e(i.get("year", ""))}</span></li>'
 
@@ -648,7 +652,7 @@ def latest_pubs_html(n=6, recent_years=3):
     first.sort(key=lambda x: x[0], reverse=True)
 
     def li(r):
-        t = (f'<a href="https://doi.org/{e(r["d"])}" target="_blank" rel="noopener">{e(r["t"])}</a>' if r["d"] else e(r["t"]))
+        t = (f'<a href="https://doi.org/{e(r["d"])}" target="_blank" rel="noopener">{rich(r["t"])}</a>' if r["d"] else rich(r["t"]))
         return (f'<li class="pub"><span class="p-who"><a href="{e(r["u"])}">{e(r["n"])}</a>'
                 f'<span class="p-group">｜{e(r["g"])}</span></span><span class="p-title">{t}</span>'
                 f'<span class="p-meta"><em>{e(r["j"])}</em> {e(r["y"])}</span></li>')
@@ -768,7 +772,7 @@ def jsonld_for(pid, title):
                     "jobTitle": f["title"], "email": f["email"],
                     **({"image": (photo_url(f) if photo_url(f).startswith("http") else SITE["site_url"] + photo_url(f))} if photo_url(f) else {}), "url": page_url(pid), "knowsAbout": f["expertise"],
                     "worksFor": {"@id": SITE["site_url"] + "#org"}, "sameAs": same,
-                    "subjectOf": [{"@type": "ScholarlyArticle", "headline": i["title"], "datePublished": i.get("date") or str(i.get("year")),
+                    "subjectOf": [{"@type": "ScholarlyArticle", "headline": re.sub(r"</?(i|em|sub|sup)>", "", i["title"], flags=re.I), "datePublished": i.get("date") or str(i.get("year")),
                                    **({"sameAs": "https://doi.org/" + i["doi"]} if i.get("doi") else {})} for i in PUBS.get(f["slug"], [])]})
     if pid == "news":
         for i in NEWS["items"]:

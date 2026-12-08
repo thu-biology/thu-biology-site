@@ -47,6 +47,8 @@
     var paused = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches, hover = false, last = [];
     if (paused && pauseBtn) { pauseBtn.setAttribute("aria-pressed", "true"); pauseBtn.textContent = "繼續輪播"; }
     function esc(s) { return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;"); }
+    // 論文標題中的學名斜體：跳脫後只放回 <i> <em> <sub> <sup>
+    function rich(s) { return esc(s).replace(/&lt;(\/?)(i|em|sub|sup)&gt;/gi, function (m, sl, tg) { return "<" + sl + tg.toLowerCase() + ">"; }); }
     function shuffle(a) { for (var i = a.length - 1; i > 0; i--) { var k = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[k]; a[k] = t; } return a; }
     function pick() {
       // 依實驗室分組，隨機選實驗室，再從每個實驗室隨機挑一篇；盡量避開上一輪出現過的論文
@@ -63,7 +65,7 @@
       list.classList.add("fading");
       setTimeout(function () {
         list.innerHTML = picks.map(function (p) {
-          var t = p.d ? '<a href="https://doi.org/' + esc(p.d) + '" target="_blank" rel="noopener">' + esc(p.t) + "</a>" : esc(p.t);
+          var t = p.d ? '<a href="https://doi.org/' + esc(p.d) + '" target="_blank" rel="noopener">' + rich(p.t) + "</a>" : rich(p.t);
           return '<li class="pub"><span class="p-who"><a href="' + esc(p.u) + '">' + esc(p.n) + '</a><span class="p-group">｜' + esc(p.g) +
             '</span></span><span class="p-title">' + t + '</span><span class="p-meta"><em>' + esc(p.j) + "</em> " + esc(p.y) + "</span></li>";
         }).join("");
