@@ -879,6 +879,16 @@ def theme_script():
     return f"<script>window.SITE_THEMES={data};{js}</script>"
 
 
+def analytics_script(preview=False):
+    """Google Analytics 4：site.json 的 analytics.ga4_id 有填才載入；測試站與單檔預覽不載入。"""
+    gid = (SITE.get("analytics") or {}).get("ga4_id", "").strip()
+    if preview or STAGING or not re.fullmatch(r"G-[A-Z0-9]+", gid):
+        return ""
+    return (f'<script async src="https://www.googletagmanager.com/gtag/js?id={gid}"></script>'
+            "<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}"
+            f"gtag('js',new Date());gtag('config','{gid}');</script>")
+
+
 def head(title, css, pid="index", preview=False):
     t = SITE["seo"]["home_title"] if pid == "index" else f"{title}｜{SITE['name']}"
     desc = description_for(pid)
@@ -897,7 +907,7 @@ def head(title, css, pid="index", preview=False):
 <meta name="description" content="{e(desc)}">{'<meta name="robots" content="noindex, nofollow">' if STAGING else ''}{seo}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
-{css}{theme_script()}</head>"""
+{css}{theme_script()}{analytics_script(preview)}</head>"""
 
 
 # 舊站網址 → 新頁面（給 404.html 與 .htaccess 用）

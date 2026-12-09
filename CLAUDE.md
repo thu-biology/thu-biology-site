@@ -23,6 +23,7 @@
 | 師長過世 | 從 `retired` 移到 `memorial`（id 改為 memorial-NN），可填 `years`、`tribute` |
 | 新老師到職 | `people.json` 新增一筆（含 `name_en`、`slug`、`scholar.orcid`），個人頁會自動產生 |
 | 搜尋結果摘要文字、首頁標題 | `data/site.json` 的 `seo` |
+| 流量統計（訪客國家、縣市、頁面瀏覽） | `data/site.json` → `analytics.ga4_id` 填 Google Analytics 4 評估 ID（G- 開頭）；測試站與 `preview.html` 不載入 |
 | 課程地圖（各學期課程、學分結構、畢業出路） | `data/courses.json` |
 | 課程與修業子頁（學生手冊、必修科目表、碩博士班規定、學程、網路資源） | `data/academic_pages.json`；附件放 `files`、圖片放 `images`，`_核對` 只給系辦看 |
 | 獎學金、捐款、年度報告、高中生專區、系學會、研究成果清單、實習辦法等子頁 | `data/subpages.json`（parent 決定所屬主頁，網址為 `<parent>-<id>.html`） |

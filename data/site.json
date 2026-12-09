@@ -451,5 +451,9 @@
         "banner": "{year} 新年快樂！"
       }
     ]
+  },
+  "analytics": {
+    "ga4_id": "",
+    "_說明": "填入 Google Analytics 4 的評估 ID（G- 開頭），重新建置後每一頁都會載入統計碼；留空則不追蹤。測試站（SITE_STAGING=1）不會載入，避免測試流量混進正式數據。"
   }
 }
