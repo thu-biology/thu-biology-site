@@ -239,7 +239,14 @@ def photo_url(p):
 
 def gallery_files():
     d = ROOT / "assets/img/gallery"
-    return sorted((x for x in d.iterdir() if x.suffix.lower() in IMG_EXT), reverse=True) if d.exists() else []
+    return sorted(x for x in d.iterdir() if x.suffix.lower() in IMG_EXT) if d.exists() else []
+
+
+def gallery_caption(stem):
+    """檔名格式：NN-說明｜攝影者；NN 只用來排序，不顯示"""
+    t = re.sub(r"^\d+-", "", stem)
+    cap, _, credit = t.partition("｜")
+    return cap, credit
 
 
 def avatar(p, cls=""):
@@ -281,8 +288,11 @@ def gallery_html():
     files = gallery_files()
     if not files:
         return ""
-    figs = "".join(f'<figure><img src="assets/img/gallery/{e(f.name)}" alt="{e(f.stem)}" loading="lazy"><figcaption>{e(f.stem)}</figcaption></figure>'
-                   for f in files[:12])
+    figs = ""
+    for f in files[:12]:
+        cap, credit = gallery_caption(f.stem)
+        figs += (f'<figure><img src="assets/img/gallery/{e(f.name)}" alt="{e(cap)}" loading="lazy"><figcaption>{e(cap)}'
+                 + (f'<span class="g-credit">{e(credit)}</span>' if credit else "") + "</figcaption></figure>")
     return f'<section class="wrap gallery-sec"><h2 class="section-title">系上風采</h2><div class="gallery">{figs}</div></section>'
 
 
@@ -520,7 +530,9 @@ def page_index():
 
     chair = PAGES["about"]["chair"]
     divs = "".join(
-        f'<article class="div-card div-{d["group"]}"><p class="eyebrow">{e(GROUPS[d["group"]]["name_en"])}</p><h3>{e(d["name"])}</h3>'
+        f'<article class="div-card div-{d["group"]}">'
+        + (f'<img class="div-photo" src="{e(img_src("div-" + d["group"]))}" alt="{e(d.get("photo_alt", ""))}" loading="lazy">' if img_src("div-" + d["group"]) else "")
+        + f'<p class="eyebrow">{e(GROUPS[d["group"]]["name_en"])}</p><h3>{e(d["name"])}</h3>'
         + (f'<p class="div-slogan">{e(d["slogan"])}</p>' if d.get("slogan") else "")
         + (('<dl class="div-facts">' + "".join(f'<div><dt>{e(k)}</dt><dd>{e(d["facts"][k])}</dd></div>' for k in d["facts"]) + "</dl>")
            if d.get("facts") else f'<p>{e(d["text"])}</p>')

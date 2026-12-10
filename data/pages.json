@@ -29,7 +29,9 @@
           "page": "admissions-highschool",
           "anchor": "biomed-apply"
         },
-        "slogan": "在實驗室裡，找疾病的答案。"
+        "slogan": "在實驗室裡，找疾病的答案。",
+        "photo_alt": "行為神經科學實驗室以管餵方式進行小鼠實驗",
+        "_照片": "2023 系曆小圖：小鼠（行為神經科學實驗室）"
       },
       {
         "group": "ecology",
@@ -45,7 +47,9 @@
           "page": "admissions-highschool",
           "anchor": "ecology-apply"
         },
-        "slogan": "走到野外，找自然的答案。"
+        "slogan": "走到野外，找自然的答案。",
+        "photo_alt": "田野技術課程在東大溪調查溪床植物",
+        "_照片": "2023 系曆：東大溪地被植物調查（梁沛惠 攝）"
       }
     ],
     "giving": {

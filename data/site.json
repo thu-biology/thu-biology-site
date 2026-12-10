@@ -41,7 +41,8 @@
       "label": "線上參觀系館",
       "url": "https://www.youtube.com/watch?v=Bw2QEaj1qu4",
       "desc": "生科系線上導覽影片",
-      "image_source": "https://biology.thu.edu.tw/files/banner_pic/7bf3675010c3b7f28b7b35a657111ec4.jpg"
+      "image_source": "https://biology.thu.edu.tw/files/banner_pic/7bf3675010c3b7f28b7b35a657111ec4.jpg",
+      "_照片": "2027 系曆：生命科學系館（卓承亞 攝）"
     },
     {
       "id": "ql-biomed",
@@ -65,7 +66,8 @@
       "page": "admissions",
       "anchor": "international",
       "desc": "雙聯學位與國際學生",
-      "image_source": "https://biology.thu.edu.tw/files/banner_pic/92e75bfbe9c70a739fc80c2aa7495c36.jpg"
+      "image_source": "https://biology.thu.edu.tw/files/banner_pic/92e75bfbe9c70a739fc80c2aa7495c36.jpg",
+      "_照片": "2024 系曆：泰國國際田野課程（林宜靜 攝）"
     },
     {
       "id": "ql-student",
@@ -117,14 +119,28 @@
       "image_source": "https://biology.thu.edu.tw/files/banner_pic/2f011000d503598228075059a137cf99.jpg"
     },
     {
-      "id": "slide-ecology",
-      "caption": "生態組學生在潮間帶進行野外調查",
-      "position": "70% 80%"
+      "id": "slide-greenisland",
+      "caption": "田野技術課程在綠島潮間帶實地調查（賴巧芳 攝，2021 系曆）",
+      "position": "50% 85%"
     },
     {
       "id": "slide-lab",
       "caption": "完整細胞及分子生物實驗操作訓練",
       "image_source": "https://biology.thu.edu.tw/files/banner_pic/ec025d486c2387271f5cda3102c43150.jpg"
+    },
+    {
+      "id": "slide-fishsurvey",
+      "caption": "田野技術課程在筏子溪學習魚類調查方法（唐光祐 攝，2023 系曆）"
+    },
+    {
+      "id": "slide-ecology",
+      "caption": "生態組學生在潮間帶進行野外調查",
+      "position": "70% 80%"
+    },
+    {
+      "id": "slide-church",
+      "caption": "晨光中的路思義教堂（賴淑霞 攝，2023 系曆）",
+      "position": "70% 50%"
     },
     {
       "id": "slide-ecology-forest",
