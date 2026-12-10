@@ -32,7 +32,15 @@
         ],
         "tunghai_only": true,
         "exclude_doi": [],
-        "extra": []
+        "extra": [
+          {
+            "year": 2022,
+            "date": "2022-05-06",
+            "title": "WAKE-mediated modulation of cVA perception via a hierarchical neuro-endocrine axis in Drosophila male-male courtship behaviour",
+            "journal": "Nature Communications",
+            "doi": "10.1038/s41467-022-30165-2"
+          }
+        ]
       },
       "photo_source": "https://biology.thu.edu.tw/en/files/member/cache.fda7c76ad1a5528ba53367bbb6c470e8.jpg.w500_h462.jpg"
     },

@@ -964,7 +964,8 @@ def write_seo_files(page_ids):
 if(/member/i.test(p))t="faculty.html";else if(/coursemap/i.test(p))t="academics.html#map";else if(/contact/i.test(p))t="contact.html";
 else if(id){{for(var i=0;i<m.length;i++){{if(id===m[i][0]||id.indexOf(m[i][0])===0){{t=m[i][1];break;}}}}}}
 var sn=q.get("Sn");var known={json.dumps([i["id"] for i in NEWS["items"]])};var alias={{"1309":"60th","1726":"field-course","1303":"coral-workshop"}};
-if(sn){{if(alias[sn])t="news-"+alias[sn]+".html";else if(known.indexOf(sn)>=0)t="news-"+sn+".html";}}
+var snpage={{"1595":"research.html#hl-tsai-3"}};
+if(sn){{if(snpage[sn])t=snpage[sn];else if(alias[sn])t="news-"+alias[sn]+".html";else if(known.indexOf(sn)>=0)t="news-"+sn+".html";}}
 if(!t&&/member5/i.test(p))t="faculty.html#assistants";
 if(t)location.replace("{BASE_PATH}"+t);}})();</script></body></html>""", encoding="utf-8")
     # .htaccess：若放在學校 Apache 主機，提供真正的 301 轉址（對 Google 排名最好）
