@@ -465,3 +465,6 @@ ul.plain{list-style:none;padding:0;margin:0}
 .lab-photos img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#f2efe9}
 .lab-photos figcaption{padding:10px 14px;font-size:1rem;line-height:1.6}
 .lab-photos .g-credit{display:block;font-size:.9rem;color:var(--muted);margin-top:4px}
+.story-sec{margin-top:2.2em}
+.story-sec h2{font-size:1.45rem}
+.story-figs{margin-top:14px}
