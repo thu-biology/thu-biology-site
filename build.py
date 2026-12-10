@@ -334,7 +334,7 @@ def highlights_html(home=True):
     ctrl = (f'<div class="pub-ctrl hl-ctrl"><button type="button" class="hl-next">換一批</button>'
             f'<button type="button" class="hl-pause" aria-pressed="false">暫停輪播</button>'
             f'<a class="more" href="{href("research", "highlights")}">看全部 {len(H["items"])} 篇</a></div>'
-            f'<p class="pub-note">從 {n_labs} 個實驗室、{len(H["items"])} 篇論文中隨機挑選，每組 {show} 篇，每 15 秒自動更換。</p>') if home else ""
+            f'<p class="pub-note">從 {len(H["items"])} 篇研究亮點中隨機挑選，每組 {show} 篇，每 15 秒自動更換。</p>') if home else ""
     lead = H["lead"] if home else "各實驗室近年的代表性研究，依師資順序排列。"
     rot = f' data-rotate="{show}"' if home else ""
     return f"""<section class="wrap highlights" id="highlights"{rot}><p class="eyebrow">Research Highlights</p><h2>{e(H['title'])}</h2>
@@ -513,7 +513,7 @@ def page_index():
         if not st:
             return ""
         cells = "".join(
-            f'<div class="hs-item"><a href="{href(x["page"], x.get("anchor", ""))}"><strong>{e(x["value"])}</strong><span>{e(x["label"])}</span></a></div>'
+            f'<div class="hs-item"><a href="{href(x["page"], x.get("anchor", ""))}"><strong>{e(x["value"].replace("{n_fac}", str(len(PEOPLE["faculty"]))))}</strong><span>{e(x["label"])}</span></a></div>'
             for x in st["items"])
         return (f'<section class="home-stats"><div class="wrap"><h2 class="section-title">{e(st["title"])}</h2>'
                 f'<div class="hs-grid">{cells}</div><p class="hs-note">{e(st["note"])}</p></div></section>')
