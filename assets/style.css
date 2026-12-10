@@ -109,7 +109,7 @@ ul.plain{list-style:none;padding:0;margin:0}
 .div-ecology{border-color:var(--ecology)}
 .div-card .eyebrow{color:var(--muted)}
 .div-facts{margin:14px 0 18px;display:grid;gap:12px}
-.div-facts div{display:grid;grid-template-columns:4.5em 1fr;gap:10px;align-items:baseline}
+.div-facts div{display:grid;grid-template-columns:5.6em 1fr;gap:10px;align-items:baseline}
 .div-facts dt{font-weight:700;color:var(--green-dark);font-size:1.02em}
 .div-biomed .div-facts dt{color:var(--biomed)}
 .div-ecology .div-facts dt{color:var(--ecology)}
@@ -452,3 +452,6 @@ ul.plain{list-style:none;padding:0;margin:0}
 .nc-list h3 a{color:var(--ink);text-decoration:none}
 .nc-list h3 a:hover{text-decoration:underline}
 .nc-list .speaker{display:block;font-size:.9rem;color:var(--muted);font-weight:500}
+.div-slogan{font-family:var(--serif);font-size:1.3rem;font-weight:700;margin:-4px 0 14px;color:var(--ink)}
+.div-note{margin:22px 0 0;padding:14px 18px;background:var(--card);border-left:5px solid var(--ochre);border-radius:10px;font-weight:500}
+@media (max-width:560px){.div-facts div{grid-template-columns:1fr;gap:2px}}

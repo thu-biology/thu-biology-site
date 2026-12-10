@@ -521,6 +521,7 @@ def page_index():
     chair = PAGES["about"]["chair"]
     divs = "".join(
         f'<article class="div-card div-{d["group"]}"><p class="eyebrow">{e(GROUPS[d["group"]]["name_en"])}</p><h3>{e(d["name"])}</h3>'
+        + (f'<p class="div-slogan">{e(d["slogan"])}</p>' if d.get("slogan") else "")
         + (('<dl class="div-facts">' + "".join(f'<div><dt>{e(k)}</dt><dd>{e(d["facts"][k])}</dd></div>' for k in d["facts"]) + "</dl>")
            if d.get("facts") else f'<p>{e(d["text"])}</p>')
         + '<p class="div-links">'
@@ -538,7 +539,7 @@ def page_index():
 <section class="wrap"><h2 class="sr">快速入口</h2><ul class="quick-grid">{quick}</ul></section>
 {stat_band()}
 <section class="band"><div class="wrap">
-  <h2 class="section-title">兩組專業，一個生命科學</h2><div class="div-grid">{divs}</div></div></section>
+  <h2 class="section-title">兩組專業，一個生命科學</h2><div class="div-grid">{divs}</div>{('<p class="div-note">' + e(PAGES["about"]["divisions_note"]) + "</p>") if PAGES["about"].get("divisions_note") else ""}</div></section>
 <section class="wrap money-home"><div class="box-head"><h2>{e(PAGES['admissions']['money']['title'])}</h2>
 <a class="more" href="{href('admissions', 'scholarship')}">所有獎學金與資格</a></div>
 <p class="money-lead">{e(PAGES['admissions']['money']['lead'])}{(' <strong>' + e(PAGES['admissions']['money']['proof']) + '</strong>') if PAGES['admissions']['money'].get('proof') else ''}</p>{money_html(compact=True)}</section>
