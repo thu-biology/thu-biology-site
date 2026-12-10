@@ -1190,6 +1190,32 @@
         "figure": "assets/figures/hl-liu-3-art.svg"
       },
       {
+        "id": "hl-liu-4",
+        "group": "ecology",
+        "teacher": "shao-lun-liu",
+        "topic": "藻礁生態",
+        "headline": "泥沙多的桃園藻礁，由耐埋的殼狀珊瑚藻當家",
+        "summary": [
+          "殼狀珊瑚藻是藻礁的造礁生物，外形相似，肉眼很難分辨種類。研究團隊比較泥沙沉積多的桃園藻礁（全球最大的亞熱帶潮間帶藻礁之一）和沉積少的新北市珊瑚礁，用 DNA 條碼鑑定 632 個標本，並整理台灣周邊 1,736 筆出現紀錄，再做埋沙實驗。",
+          "桃園藻礁的高覆蓋率主要來自 <i>Harveylithon</i> sp. 和 <i>Sporolithon</i> sp. 兩個優勢種；新北珊瑚礁的覆蓋率較低，但種類較多。埋沙實驗顯示這兩種比 <i>H. catarinense</i> 和 <i>Lithophyllum</i> sp. 更能忍受長時間被泥沙掩埋，而在桃園缺席的種類其實分布很廣，並不是到不了。泥沙就像篩子，只留下耐埋的種類，也影響藻礁的形成與韌性。"
+        ],
+        "skills": [
+          "潮間帶調查",
+          "DNA 條碼鑑定",
+          "埋沙實驗",
+          "群聚生態"
+        ],
+        "paper": {
+          "title": "Sedimentation-driven environmental filtering shapes community assembly of cryptic coralline algae",
+          "journal": "Ecosphere",
+          "year": 2026,
+          "doi": "10.1002/ecs2.70686"
+        },
+        "role": "本系主導",
+        "figure": "assets/figures/hl-liu-4-art.svg",
+        "alt": "插畫示意圖。泥沙多的桃園藻礁由兩個耐埋的優勢種大面積覆蓋；泥沙少的新北珊瑚礁覆蓋率較低但種類較多。埋沙實驗顯示兩個優勢種最能忍受長期掩埋。"
+      },
+      {
         "id": "hl-linhc-1",
         "group": "ecology",
         "teacher": "hui-chen-lin",
