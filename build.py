@@ -634,10 +634,13 @@ def money_html(compact=False):
     if not m:
         return ""
     cards = "".join(
-        f'<li class="money-card"><a href="{href(c["link"])}"><span class="m-amt">{e(c["amount"])}</span>'
+        f'<li class="money-card"><a href="{href(c["link"])}">'
+        + (f'<span class="m-stage"><span class="m-step" aria-hidden="true">{i}</span>{e(c["stage"])}</span>' if c.get("stage") else "")
+        + f'<span class="m-amt">{e(c["amount"])}</span>'
         f'<span class="m-label">{e(c["label"])}</span><span class="m-who">{e(c["who"])}</span></a></li>'
-        for c in m["cards"])
-    out = f'<ul class="money-grid">{cards}</ul>'
+        for i, c in enumerate(m["cards"], 1))
+    tag = "ol" if any(c.get("stage") for c in m["cards"]) else "ul"  # 有年級就是時間軸
+    out = f'<{tag} class="money-grid{" money-steps" if tag == "ol" else ""}">{cards}</{tag}>'
     if compact:
         return out
     r = m.get("record")

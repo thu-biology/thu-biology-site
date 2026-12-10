@@ -468,3 +468,11 @@ ul.plain{list-style:none;padding:0;margin:0}
 .story-sec{margin-top:2.2em}
 .story-sec h2{font-size:1.45rem}
 .story-figs{margin-top:14px}
+/* 四年獎學金地圖：年級標籤＋編號，不只靠顏色 */
+.money-steps{grid-template-columns:repeat(4,1fr);counter-reset:none;position:relative}
+.money-steps .money-card a{padding-top:18px}
+.m-stage{display:flex;align-items:center;gap:8px;font-size:1.05rem;font-weight:700;color:var(--ink)}
+.m-step{display:inline-grid;place-items:center;width:1.9em;height:1.9em;border-radius:50%;background:var(--green-dark);color:#fff;font-size:.95rem}
+.money-steps .m-amt{font-size:1.75rem}
+@media (max-width:1000px){.money-steps{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:760px){.money-steps{grid-template-columns:1fr}}
