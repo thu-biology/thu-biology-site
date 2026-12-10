@@ -429,7 +429,7 @@ def page_sub(pid, a):
     for b in a.get("blocks", []):
         h = f'<h2>{e(b["h"])}</h2>' if b.get("h") else ""
         paras = "".join(f"<p>{e(x)}</p>" for x in b.get("paragraphs", []))
-        lst = ('<ul class="rule-list">' + "".join(f"<li>{e(x)}</li>" for x in b["list"]) + "</ul>") if b.get("list") else ""
+        lst = ('<ul class="rule-list">' + "".join(f"<li>{rich(x)}</li>" for x in b["list"]) + "</ul>") if b.get("list") else ""
         vids = ""
         if b.get("videos"):  # YouTube 影片：使用 youtube-nocookie，延遲載入
             vids = '<div class="video-grid">' + "".join(
