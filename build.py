@@ -306,7 +306,7 @@ def highlights_html(home=True):
         for k, it in enumerate(gi):
             t = fac[it["teacher"]]
             hidden = " hl-off" if home and k >= show else ""
-            paras = "".join(f"<p>{e(p)}</p>" for p in it["summary"])
+            paras = "".join(f"<p>{rich(p)}</p>" for p in it["summary"])
             skills = "".join(f"<li>{e(k)}</li>" for k in it["skills"])
             pp = it["paper"]
             cards += f"""<article class="hl-card hl-{e(g['id'])}{hidden}" id="{e(it['id'])}" data-lab="{e(it['teacher'])}">

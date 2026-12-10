@@ -567,6 +567,33 @@
         "figure": "assets/figures/hl-tsai-2-art.svg"
       },
       {
+        "id": "hl-tsai-3",
+        "group": "biomed",
+        "teacher": "yu-chen-tsai",
+        "topic": "神經與行為",
+        "headline": "為什麼有些雄果蠅會追求雄果蠅？",
+        "summary": [
+          "雄果蠅帶有一種叫 cVA 的氣味分子，其他雄果蠅聞到後就不會向牠求偶。蔡玉真老師實驗室的研究生發現一株雄果蠅彼此求偶的品系，大學部專題生和碩士生接手追查，確認原因是 <i>wake</i> 基因缺失。",
+          "本系和暨南大學傅在峰、曾惠芬老師團隊合作六年多，找出背後的機制。<i>wake</i> 缺失會打亂果蠅腦中分泌胰島素類胜肽的細胞，使蛻皮激素降低，負責偵測 cVA 的 Or67d 嗅覺神經因此變得遲鈍，雄果蠅就認不出對方也是雄性。研究團隊指出，這是首次發現胰島素內分泌系統會調控嗅覺神經、進而影響求偶行為。"
+        ],
+        "skills": [
+          "果蠅遺傳學",
+          "行為實驗",
+          "神經內分泌",
+          "嗅覺神經"
+        ],
+        "paper": {
+          "title": "WAKE-mediated modulation of cVA perception via a hierarchical neuro-endocrine axis in <i>Drosophila</i> male-male courtship behaviour",
+          "journal": "Nature Communications",
+          "year": 2022,
+          "doi": "10.1038/s41467-022-30165-2"
+        },
+        "role": "跨院校合作",
+        "figure": "assets/figures/hl-tsai-3-art.svg",
+        "alt": "插畫示意圖。左：正常雄果蠅聞到另一隻雄果蠅的 cVA 氣味，不會求偶。右：wake 基因缺失後，胰島素分泌失調、蛻皮激素下降、Or67d 嗅覺神經對 cVA 變遲鈍，結果向雄果蠅求偶。",
+        "_待確認": "請蔡玉真老師確認內容與插圖；學生姓名依舊站公告未列出。"
+      },
+      {
         "id": "hl-hsieh-2",
         "group": "biomed",
         "teacher": "mingli-hsieh",
