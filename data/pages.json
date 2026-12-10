@@ -254,9 +254,9 @@
           "link": "admissions-sch-newstudent"
         },
         {
-          "amount": "6 萬元",
-          "label": "東海優秀新生獎學金",
-          "who": "申請入學各組前兩名，共 4 名",
+          "amount": "每學期 1.5 萬元",
+          "label": "大一就能拿",
+          "who": "班級第一名免申請，另有第 2、3 名各 6,000 元",
           "link": "admissions-scholarships"
         },
         {
@@ -269,10 +269,6 @@
       "after": {
         "title": "入學後還有",
         "items": [
-          [
-            "班級第一名",
-            "每學期 1.5 萬元"
-          ],
           [
             "全方位優秀（大一至大三）",
             "4 萬元"
