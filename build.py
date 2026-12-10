@@ -641,6 +641,8 @@ def money_html(compact=False):
         for i, c in enumerate(m["cards"], 1))
     tag = "ol" if any(c.get("stage") for c in m["cards"]) else "ul"  # 有年級就是時間軸
     out = f'<{tag} class="money-grid{" money-steps" if tag == "ol" else ""}">{cards}</{tag}>'
+    if m.get("steps_note"):  # 給不是前幾名的同學：成績進步也有獎學金
+        out += f'<p class="m-steps-note"><a href="{href("admissions-scholarships")}">{e(m["steps_note"])}</a></p>'
     if compact:
         return out
     r = m.get("record")
