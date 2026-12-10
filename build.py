@@ -789,12 +789,19 @@ def page_faculty_detail(p):
     links.append({"label": "Google Scholar 搜尋", "url": "https://scholar.google.com/scholar?q=" + p["name_en"].replace(" ", "+") + "+Tunghai"})
     tags = "".join(f"<li>{e(t)}</li>" for t in p.get("expertise", []))
     photo = avatar(p, "avatar-lg")
+    lab = ""
+    if p.get("lab_photos"):  # 照片取自系上各年度月曆
+        figs = "".join(
+            f'<figure><img src="assets/img/lab/{e(x["file"])}" alt="{e(x["caption"])}" loading="lazy">'
+            f'<figcaption>{e(x["caption"])}<span class="g-credit">{e(x["credit"])}｜{e(x["year"])} 系曆</span></figcaption></figure>'
+            for x in p["lab_photos"])
+        lab = f'<section id="lab-photos"><h2>實驗室剪影</h2><div class="lab-photos">{figs}</div></section>'
     return f"""<div class="page-head"><div class="wrap"><p class="crumb"><a href="{href('faculty')}">師資陣容</a> ／ {e(g['name'])}</p>
 <h1>{e(p['name'])} <span class="h1-en" lang="en">{e(p['name_en'])}</span></h1><p class="lead">{e(p['title'])}｜東海大學生命科學系 {e(g['name'])}</p></div></div>
 <div class="wrap content narrow">
 <section class="prof">{photo}<div><h2>研究專長</h2><ul class="tags">{tags}</ul>
 <p>Email <a href="mailto:{e(p['email'])}">{e(p['email'])}</a>　分機 {e(p['ext'])}</p></div></section>
-<section id="publications"><h2>近期論文</h2>{plist}
+{lab}<section id="publications"><h2>近期論文</h2>{plist}
 <p class="note">資料來源：ORCID／OpenAlex，每週自動更新（最近更新 {e(load('publications').get('updated', ''))}）。</p></section>
 <section><h2>相關連結</h2>{link_list(links)}</section>
 <p><a href="{href('faculty', p['group'])}">← 回到{e(g['name'])}師資</a></p></div>"""
