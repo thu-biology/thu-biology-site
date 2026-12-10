@@ -239,7 +239,14 @@ def photo_url(p):
 
 def gallery_files():
     d = ROOT / "assets/img/gallery"
-    return sorted((x for x in d.iterdir() if x.suffix.lower() in IMG_EXT), reverse=True) if d.exists() else []
+    return sorted(x for x in d.iterdir() if x.suffix.lower() in IMG_EXT) if d.exists() else []
+
+
+def gallery_caption(stem):
+    """檔名格式：NN-說明｜攝影者；NN 只用來排序，不顯示"""
+    t = re.sub(r"^\d+-", "", stem)
+    cap, _, credit = t.partition("｜")
+    return cap, credit
 
 
 def avatar(p, cls=""):
@@ -281,8 +288,11 @@ def gallery_html():
     files = gallery_files()
     if not files:
         return ""
-    figs = "".join(f'<figure><img src="assets/img/gallery/{e(f.name)}" alt="{e(f.stem)}" loading="lazy"><figcaption>{e(f.stem)}</figcaption></figure>'
-                   for f in files[:12])
+    figs = ""
+    for f in files[:12]:
+        cap, credit = gallery_caption(f.stem)
+        figs += (f'<figure><img src="assets/img/gallery/{e(f.name)}" alt="{e(cap)}" loading="lazy"><figcaption>{e(cap)}'
+                 + (f'<span class="g-credit">{e(credit)}</span>' if credit else "") + "</figcaption></figure>")
     return f'<section class="wrap gallery-sec"><h2 class="section-title">系上風采</h2><div class="gallery">{figs}</div></section>'
 
 
@@ -520,7 +530,9 @@ def page_index():
 
     chair = PAGES["about"]["chair"]
     divs = "".join(
-        f'<article class="div-card div-{d["group"]}"><p class="eyebrow">{e(GROUPS[d["group"]]["name_en"])}</p><h3>{e(d["name"])}</h3>'
+        f'<article class="div-card div-{d["group"]}">'
+        + (f'<img class="div-photo" src="{e(img_src("div-" + d["group"]))}" alt="{e(d.get("photo_alt", ""))}" loading="lazy">' if img_src("div-" + d["group"]) else "")
+        + f'<p class="eyebrow">{e(GROUPS[d["group"]]["name_en"])}</p><h3>{e(d["name"])}</h3>'
         + (f'<p class="div-slogan">{e(d["slogan"])}</p>' if d.get("slogan") else "")
         + (('<dl class="div-facts">' + "".join(f'<div><dt>{e(k)}</dt><dd>{e(d["facts"][k])}</dd></div>' for k in d["facts"]) + "</dl>")
            if d.get("facts") else f'<p>{e(d["text"])}</p>')
@@ -777,12 +789,19 @@ def page_faculty_detail(p):
     links.append({"label": "Google Scholar 搜尋", "url": "https://scholar.google.com/scholar?q=" + p["name_en"].replace(" ", "+") + "+Tunghai"})
     tags = "".join(f"<li>{e(t)}</li>" for t in p.get("expertise", []))
     photo = avatar(p, "avatar-lg")
+    lab = ""
+    if p.get("lab_photos"):  # 照片取自系上各年度月曆
+        figs = "".join(
+            f'<figure><img src="assets/img/lab/{e(x["file"])}" alt="{e(x["caption"])}" loading="lazy">'
+            f'<figcaption>{e(x["caption"])}<span class="g-credit">{e(x["credit"])}｜{e(x["year"])} 系曆</span></figcaption></figure>'
+            for x in p["lab_photos"])
+        lab = f'<section id="lab-photos"><h2>實驗室剪影</h2><div class="lab-photos">{figs}</div></section>'
     return f"""<div class="page-head"><div class="wrap"><p class="crumb"><a href="{href('faculty')}">師資陣容</a> ／ {e(g['name'])}</p>
 <h1>{e(p['name'])} <span class="h1-en" lang="en">{e(p['name_en'])}</span></h1><p class="lead">{e(p['title'])}｜東海大學生命科學系 {e(g['name'])}</p></div></div>
 <div class="wrap content narrow">
 <section class="prof">{photo}<div><h2>研究專長</h2><ul class="tags">{tags}</ul>
 <p>Email <a href="mailto:{e(p['email'])}">{e(p['email'])}</a>　分機 {e(p['ext'])}</p></div></section>
-<section id="publications"><h2>近期論文</h2>{plist}
+{lab}<section id="publications"><h2>近期論文</h2>{plist}
 <p class="note">資料來源：ORCID／OpenAlex，每週自動更新（最近更新 {e(load('publications').get('updated', ''))}）。</p></section>
 <section><h2>相關連結</h2>{link_list(links)}</section>
 <p><a href="{href('faculty', p['group'])}">← 回到{e(g['name'])}師資</a></p></div>"""

@@ -42,7 +42,21 @@
           }
         ]
       },
-      "photo_source": "https://biology.thu.edu.tw/en/files/member/cache.fda7c76ad1a5528ba53367bbb6c470e8.jpg.w500_h462.jpg"
+      "photo_source": "https://biology.thu.edu.tw/en/files/member/cache.fda7c76ad1a5528ba53367bbb6c470e8.jpg.w500_h462.jpg",
+      "lab_photos": [
+        {
+          "file": "yu-chen-tsai-1.jpg",
+          "caption": "視神經退化的果蠅：野生型複眼的小眼排列整齊（A、C），Syt 1 突變果蠅的複眼變小、小眼發育缺失（B、D），用來研究人類 Syt 1 突變造成神經退化的機轉。",
+          "credit": "張宥翔、石卉文 攝，發育生物學實驗室",
+          "year": "2025"
+        },
+        {
+          "file": "yu-chen-tsai-2.jpg",
+          "caption": "表達微小 RNA miR-133 的果蠅成蟲複眼，掃描式電子顯微鏡影像顯示複眼中線發育缺陷。",
+          "credit": "李正賢 攝，發育生物學實驗室",
+          "year": "2027"
+        }
+      ]
     },
     {
       "name": "謝明麗",
@@ -67,7 +81,15 @@
         "exclude_doi": [],
         "extra": []
       },
-      "photo_source": "https://biology.thu.edu.tw/en/files/member/cache.cc6b6ca48f78cdc0ea6058560812daa0.jpg.w500_h451.jpg"
+      "photo_source": "https://biology.thu.edu.tw/en/files/member/cache.cc6b6ca48f78cdc0ea6058560812daa0.jpg.w500_h451.jpg",
+      "lab_photos": [
+        {
+          "file": "mingli-hsieh-1.jpg",
+          "caption": "小鼠小腸切片的免疫組織染色（IHC），可以看到碳酸酐酶 8（CA8）的特異性表達。",
+          "credit": "余佳祐 攝",
+          "year": "2026"
+        }
+      ]
     },
     {
       "name": "范聖興",
@@ -145,7 +167,27 @@
         "exclude_doi": [],
         "extra": []
       },
-      "photo_source": "https://biology.thu.edu.tw/en/files/member/cache.9d7804214df5fa34d0820849f4291166.jpg.w500_h334.jpg"
+      "photo_source": "https://biology.thu.edu.tw/en/files/member/cache.9d7804214df5fa34d0820849f4291166.jpg.w500_h334.jpg",
+      "lab_photos": [
+        {
+          "file": "wei-ting-chao-1.jpg",
+          "caption": "大腸癌細胞內的胞囊運送網：胞囊運送蛋白 Rab（綠色）沿著微管細胞骨架（紅色）把蛋白質送到特定區域，共軛焦螢光顯微鏡影像。",
+          "credit": "細胞生物學實驗室提供",
+          "year": "2025"
+        },
+        {
+          "file": "wei-ting-chao-2.jpg",
+          "caption": "人類大腸癌細胞異體移植到免疫缺陷小鼠後的組織切片，深藍色為細胞核（Hematoxylin），粉紅色為細胞質（Eosin），中央深色區域是生長中的腫瘤。",
+          "credit": "趙偉廷 攝",
+          "year": "2024"
+        },
+        {
+          "file": "wei-ting-chao-3.jpg",
+          "caption": "人類瀰漫性大 B 細胞淋巴瘤細胞形成的 Uropod 偽足結構，左為相位差顯微鏡影像，右為免疫螢光標定的 Rab11（綠色）。",
+          "credit": "侯湘凌 攝",
+          "year": "2027"
+        }
+      ]
     },
     {
       "name": "陳仁祥",
@@ -170,7 +212,15 @@
         "exclude_doi": [],
         "extra": []
       },
-      "photo_source": "https://biology.thu.edu.tw/en/files/member/cache.2377_ab501c58.jpg.w500_h500.jpg"
+      "photo_source": "https://biology.thu.edu.tw/en/files/member/cache.2377_ab501c58.jpg.w500_h500.jpg",
+      "lab_photos": [
+        {
+          "file": "ren-shiang-chen-1.jpg",
+          "caption": "LUCS9 核酸染色的大腸桿菌，螢光共軛焦顯微鏡影像。左為正常生長、長約 2 微米的菌體；右為頭孢子素處理後無法二元分裂、長成 100 到 150 微米的蛇狀菌絲。",
+          "credit": "電生理學實驗室",
+          "year": "2027"
+        }
+      ]
     },
     {
       "name": "張雅嵐",
@@ -217,7 +267,21 @@
         "exclude_doi": [],
         "extra": []
       },
-      "photo_source": "https://biology.thu.edu.tw/en/files/member/cache.8dfc4534cd1bfb26c63b72ece5ce4b40.jpeg.w334_h500.jpeg"
+      "photo_source": "https://biology.thu.edu.tw/en/files/member/cache.8dfc4534cd1bfb26c63b72ece5ce4b40.jpeg.w334_h500.jpeg",
+      "lab_photos": [
+        {
+          "file": "hui-chen-lin-1.jpg",
+          "caption": "臺灣特有種臺灣旱招潮，因棲地遭開發而瀕危，長期族群調查與保育策略讓族群得以延續，生活史仍有許多未解之謎。",
+          "credit": "洪昆瑨 攝",
+          "year": "2026"
+        },
+        {
+          "file": "hui-chen-lin-2.jpg",
+          "caption": "弧邊管招潮幼體體色變化豐富，成長後體色逐漸固定為黑紅色。",
+          "credit": "洪昆瑨 攝",
+          "year": "2027"
+        }
+      ]
     },
     {
       "name": "卓逸民",
@@ -242,7 +306,27 @@
         "exclude_doi": [],
         "extra": []
       },
-      "photo_source": "https://biology.thu.edu.tw/en/files/member/14_1782a909.jpg"
+      "photo_source": "https://biology.thu.edu.tw/en/files/member/14_1782a909.jpg",
+      "lab_photos": [
+        {
+          "file": "i-min-tso-1.jpg",
+          "caption": "以蜘蛛為材料的行為生態研究，探討視覺訊號在捕食者與獵物互動中扮演的角色。",
+          "credit": "卓逸民老師實驗室",
+          "year": "2026"
+        },
+        {
+          "file": "i-min-tso-2.jpg",
+          "caption": "在野外進行操控實驗，以夜視攝影機記錄蜘蛛與獵物、捕食者的行為互動。",
+          "credit": "行為生態學實驗室",
+          "year": "2027"
+        },
+        {
+          "file": "i-min-tso-3.jpg",
+          "caption": "各種類型的蜘蛛網：（a）圓網、（b）帳幕網、（c）糾結網、（d）片狀網。",
+          "credit": "行為生態學實驗室",
+          "year": "2025"
+        }
+      ]
     },
     {
       "name": "林宜靜",
@@ -268,7 +352,27 @@
         "exclude_doi": [],
         "extra": []
       },
-      "photo_source": "https://biology.thu.edu.tw/en/files/member/cache.8982b0b84eb639c282e0b6859a366335.jpg.w500_h375.jpg"
+      "photo_source": "https://biology.thu.edu.tw/en/files/member/cache.8982b0b84eb639c282e0b6859a366335.jpg.w500_h375.jpg",
+      "lab_photos": [
+        {
+          "file": "yi-ching-lin-1.jpg",
+          "caption": "紅外線自動相機在宜蘭山區拍到的藍腹鷳雄鳥，臺灣特有種，棲息於海拔 2300 公尺以下的森林。",
+          "credit": "林宜靜老師實驗室",
+          "year": "2026"
+        },
+        {
+          "file": "yi-ching-lin-2.jpg",
+          "caption": "紅外線自動相機在宜蘭拍到的食蟹獴，棲息於森林鄰近溪流處，偏好蝦蟹、螺類與昆蟲。",
+          "credit": "林宜靜",
+          "year": "2026"
+        },
+        {
+          "file": "yi-ching-lin-3.jpg",
+          "caption": "烏毛蕨的幼葉因花青素含量高而呈紅褐色，小葉仍保有新芽的捲曲。",
+          "credit": "吳衍翰 攝，森林動態實驗室",
+          "year": "2025"
+        }
+      ]
     },
     {
       "name": "江智民",
@@ -293,7 +397,21 @@
         "exclude_doi": [],
         "extra": []
       },
-      "photo_source": "https://biology.thu.edu.tw/en/files/member/cache.97e3210a47e7635331447c76349b7f22.jpg.w500_h494.jpg"
+      "photo_source": "https://biology.thu.edu.tw/en/files/member/cache.97e3210a47e7635331447c76349b7f22.jpg.w500_h494.jpg",
+      "lab_photos": [
+        {
+          "file": "jyh-min-chiang-1.jpg",
+          "caption": "江智民老師與四位大學部學生參加綠島「珊瑚礁生物多樣性與水下生態調查技術研習會」，照片是江老師通過水下中性浮力測驗的瞬間。",
+          "credit": "劉睿耘 水下攝影",
+          "year": "2024"
+        },
+        {
+          "file": "jyh-min-chiang-2.jpg",
+          "caption": "水質改善後的東大溪溪床植物調查。",
+          "credit": "陸域生態系實驗室",
+          "year": "2023"
+        }
+      ]
     },
     {
       "name": "劉少倫",
@@ -319,7 +437,27 @@
         "exclude_doi": [],
         "extra": []
       },
-      "photo_source": "https://biology.thu.edu.tw/en/files/member/cache.10ecab3a0a27e5d281fe840c16ba1c0f.jpg.w375_h500.jpg"
+      "photo_source": "https://biology.thu.edu.tw/en/files/member/cache.10ecab3a0a27e5d281fe840c16ba1c0f.jpg.w375_h500.jpg",
+      "lab_photos": [
+        {
+          "file": "shao-lun-liu-1.jpg",
+          "caption": "桃園大潭藻礁的寄居蟹，螺殼上長滿粉紅色的殼狀珊瑚藻，正是這些藻類打造出整片藻礁海岸。",
+          "credit": "劉少倫 攝",
+          "year": "2027"
+        },
+        {
+          "file": "shao-lun-liu-2.jpg",
+          "caption": "桃園藻礁切片，可以看到層層堆疊的殼狀珊瑚藻。",
+          "credit": "劉少倫 攝",
+          "year": "2023"
+        },
+        {
+          "file": "shao-lun-liu-3.jpg",
+          "caption": "陽明山地熱區生態調查。",
+          "credit": "植物基因體暨分子演化實驗室",
+          "year": "2025"
+        }
+      ]
     },
     {
       "name": "溫國彰",
@@ -344,7 +482,21 @@
         "exclude_doi": [],
         "extra": []
       },
-      "photo_source": "https://biology.thu.edu.tw/en/files/member/cache.0bf83fec6052d665a34661299b1d2f83.jpg.w500_h376.jpg"
+      "photo_source": "https://biology.thu.edu.tw/en/files/member/cache.0bf83fec6052d665a34661299b1d2f83.jpg.w500_h376.jpg",
+      "lab_photos": [
+        {
+          "file": "colin-kuo-chang-wen-1.jpg",
+          "caption": "水下推進器（DPV）逐漸應用在珊瑚礁調查，可以節省潛水員體力、擴大調查範圍並攜帶更多研究設備。",
+          "credit": "楊東陸 iDiving 攝",
+          "year": "2026"
+        },
+        {
+          "file": "colin-kuo-chang-wen-2.jpg",
+          "caption": "澎湖南方四島的調查發現，石斑魚與鸚哥魚幼魚多棲息在淺水的藻沙混合棲地，長大後遷移到活珊瑚與沙礁區，為國家公園的保育規劃提供依據（Wen et al., 2026）。",
+          "credit": "珊瑚礁魚類生態與保育實驗室",
+          "year": "2027"
+        }
+      ]
     },
     {
       "name": "張仲德",
@@ -371,7 +523,15 @@
         "exclude_doi": [],
         "extra": []
       },
-      "photo_source": "https://biology.thu.edu.tw/en/files/member/cache.9992024f1706b01278d3dff0b0d96a7f.jpg.w376_h500.jpg"
+      "photo_source": "https://biology.thu.edu.tw/en/files/member/cache.9992024f1706b01278d3dff0b0d96a7f.jpg.w376_h500.jpg",
+      "lab_photos": [
+        {
+          "file": "chung-te-chang-1.jpg",
+          "caption": "東北角南雅奇岩地質步道與濱岸植物，岩層抗侵蝕能力不同，形成奇特多變的地貌。",
+          "credit": "張仲德 攝，地景生態學實驗室",
+          "year": "2026"
+        }
+      ]
     },
     {
       "name": "吳立偉",
@@ -396,7 +556,21 @@
         "exclude_doi": [],
         "extra": []
       },
-      "photo_source": "https://biology.thu.edu.tw/en/files/member/cache.b23a3291cd089cedd8d743b096d195f5.jpg.w376_h500.jpg"
+      "photo_source": "https://biology.thu.edu.tw/en/files/member/cache.b23a3291cd089cedd8d743b096d195f5.jpg.w376_h500.jpg",
+      "lab_photos": [
+        {
+          "file": "li-wei-wu-1.jpg",
+          "caption": "津田氏大頭竹節蟲，分布於恆春、綠島與日本西表島，是珍貴稀有保育類動物，行專性孤雌生殖。",
+          "credit": "王柏澂 攝，系統分類暨演化實驗室",
+          "year": "2025"
+        },
+        {
+          "file": "li-wei-wu-2.jpg",
+          "caption": "臺灣擬食蝸步行蟲是臺灣體型最大的特有步行蟲之一，近年研究顯示可分為高海拔與低海拔生態群。",
+          "credit": "葉人偉 攝，系統分類暨演化實驗室",
+          "year": "2027"
+        }
+      ]
     },
     {
       "name": "徐斌彥",
@@ -421,7 +595,21 @@
         "exclude_doi": [],
         "extra": []
       },
-      "photo_source": "https://biology.thu.edu.tw/en/files/member/86b3c3b3cbe87f47f7c5ffd027f039b2.jpg"
+      "photo_source": "https://biology.thu.edu.tw/en/files/member/86b3c3b3cbe87f47f7c5ffd027f039b2.jpg",
+      "lab_photos": [
+        {
+          "file": "bin-yan-hsu-1.jpg",
+          "caption": "文理大道提供鳳頭蒼鷹良好的棲息環境，有穩定的出現與繁殖紀錄。",
+          "credit": "李涵潁 攝",
+          "year": "2026"
+        },
+        {
+          "file": "bin-yan-hsu-2.jpg",
+          "caption": "在文理大道拍到的鳳頭蒼鷹雄鳥，正銜著樟樹枝準備回巢築巢。",
+          "credit": "謝韻婷 攝，演化生理學實驗室",
+          "year": "2025"
+        }
+      ]
     }
   ],
   "staff": [

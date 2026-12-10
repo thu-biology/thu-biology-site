@@ -455,3 +455,13 @@ ul.plain{list-style:none;padding:0;margin:0}
 .div-slogan{font-family:var(--serif);font-size:1.3rem;font-weight:700;margin:-4px 0 14px;color:var(--ink)}
 .div-note{margin:22px 0 0;padding:14px 18px;background:var(--card);border-left:5px solid var(--ochre);border-radius:10px;font-weight:500}
 @media (max-width:560px){.div-facts div{grid-template-columns:1fr;gap:2px}}
+
+/* 月曆照片：系上風采攝影者、兩組介紹照片 */
+.gallery figcaption{font-size:1rem;color:var(--ink,#222);line-height:1.5}
+.gallery .g-credit{display:block;font-size:.9rem;color:var(--muted);margin-top:2px}
+.div-card .div-photo{display:block;max-width:none;width:calc(100% + 56px);margin:-26px -28px 18px;aspect-ratio:16/10;object-fit:cover}
+.lab-photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:16px}
+.lab-photos figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+.lab-photos img{display:block;width:100%;aspect-ratio:4/3;object-fit:contain;background:#f2efe9}
+.lab-photos figcaption{padding:10px 14px;font-size:1rem;line-height:1.6}
+.lab-photos .g-credit{display:block;font-size:.9rem;color:var(--muted);margin-top:4px}
