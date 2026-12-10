@@ -730,7 +730,17 @@ def doc_extras(a):
 
 
 def page_news_detail(item):
-    paras = "".join(f"<p>{e(x)}</p>" for x in item["body"])
+    paras = ""
+    for x in item["body"]:  # 字串為段落；dict 為專題小節（h 標題、p 段落、figs 照片）
+        if isinstance(x, str):
+            paras += f"<p>{e(x)}</p>"
+            continue
+        figs = "".join(
+            f'<figure><img src="{e(f["src"])}" alt="{e(f["caption"])}" loading="lazy"><figcaption>{e(f["caption"])}'
+            + (f'<span class="g-credit">{e(f["credit"])}</span>' if f.get("credit") else "") + "</figcaption></figure>"
+            for f in x.get("figs", []))
+        paras += (f'<section class="story-sec"><h2>{e(x["h"])}</h2>' + "".join(f"<p>{e(t)}</p>" for t in x.get("p", []))
+                  + (f'<div class="lab-photos story-figs">{figs}</div>' if figs else "") + "</section>")
     return page_head(item["title"], CATS[item["category"]]["name"]) + f"""
 <div class="wrap content narrow"><ul class="news-list">{news_row(item)}</ul>{paras}{doc_extras(item)}
 <p><a href="{href('news', item['category'])}">← 回到{e(CATS[item['category']]['name'])}</a></p></div>"""
