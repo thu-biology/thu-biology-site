@@ -309,6 +309,19 @@ def highlights_html(home=True):
             paras = "".join(f"<p>{rich(p)}</p>" for p in it["summary"])
             skills = "".join(f"<li>{e(k)}</li>" for k in it["skills"])
             pp = it["paper"]
+            if home:  # 首頁精簡卡：插圖、標題、一句話，點進研究成果頁看全文
+                first = ""
+                for sent in it["summary"][0].split("。"):  # 取開頭句子，至少約 40 字，讓一句話有內容
+                    if sent:
+                        first += sent + "。"
+                    if len(first) >= 40:
+                        break
+                cards += f"""<article class="hl-card hl-mini hl-{e(g['id'])}{hidden}" data-lab="{e(it['teacher'])}">
+<a class="hl-mini-link" href="{href('research', it['id'])}"><img src="{e(fig_path(it))}" alt="{e(it['alt'])}" loading="lazy" width="640" height="360">
+<span class="hl-body"><span class="hl-tags"><span class="tag">{e(it['topic'])}</span></span>
+<strong class="hl-mini-h">{e(it['headline'])}</strong>
+<span class="hl-who">{e(t['name'])}老師實驗室</span><span class="hl-mini-p">{rich(first)}</span><span class="hl-more">閱讀全文</span></span></a></article>"""
+                continue
             cards += f"""<article class="hl-card hl-{e(g['id'])}{hidden}" id="{e(it['id'])}" data-lab="{e(it['teacher'])}">
 <figure><a href="{e(fig_path(it))}" target="_blank" rel="noopener" title="開新視窗放大示意圖"><img src="{e(fig_path(it))}" alt="{e(it['alt'])}" loading="lazy" width="640" height="360"></a><figcaption>點圖可放大</figcaption></figure>
 <div class="hl-body"><p class="hl-tags"><span class="tag">{e(it['topic'])}</span><span class="tag tag-role">{e(it['role'])}</span></p>
@@ -477,15 +490,33 @@ def page_index():
         f'<article class="hl"><h3>{ext_link(h["url"], h["title"])}</h3><p>{e(h["text"])}</p></article>'
         for h in SITE["highlights"])
 
-    def box(cat, n):
-        its = items_of(cat)
-        if cat == "course":  # 全部輸出，由瀏覽器依當天日期重新排序後只顯示前 n 則
-            rows = "".join(news_row(i).replace("<li ", "<li hidden " if k >= n else "<li ", 1) for k, i in enumerate(its))
-            return f"""<section class="news-box"><div class="box-head"><h2>{e(CATS[cat]['name'])}</h2>
-<a class="more" href="{href('news', cat)}">更多{e(CATS[cat]['name'])}</a></div><ul class="news-list" data-sort="deadline" data-show="{n}">{rows}</ul></section>"""
-        rows = "".join(news_row(i) for i in its[:n])
-        return f"""<section class="news-box"><div class="box-head"><h2>{e(CATS[cat]['name'])}</h2>
-<a class="more" href="{href('news', cat)}">更多{e(CATS[cat]['name'])}</a></div><ul class="news-list">{rows}</ul></section>"""
+    def news_card(cat, n=2):
+        its = items_of(cat)[:n]
+        if not its:
+            return ""
+        c = CATS[cat]["name"]
+        src = img_src("news-" + its[0]["id"], its[0].get("image_source"))
+        top = (f'<img class="nc-img" src="{e(src)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">' if src and n == 1 else "")
+        rows = ""
+        for it in its:
+            when = it.get("event_date") or it.get("date")
+            meta = (f'<time class="when" datetime="{e(when)}"{f" data-event={e(when)}" if it.get("event_date") else ""}>{fmt_date(when)}</time>' if when else "")
+            if it.get("deadline"):
+                meta += f'<span class="deadline" data-deadline="{e(it["deadline"])}">截止 {fmt_date(it["deadline"])}</span>'
+            sp = f'<span class="speaker">{e(it["speaker"])}</span>' if it.get("speaker") else ""
+            rows += f'<li><div class="meta">{meta}</div><h3 class="news-title">{sp}{item_link(it)}</h3></li>'
+        return (f'<article class="news-card nc-{e(cat)}"><p class="nc-cat">{e(c)}</p>{top}<div class="nc-body"><ul class="nc-list">{rows}</ul>'
+                f'<a class="more" href="{href("news", cat)}">更多{e(c)}</a></div></article>')
+
+    def stat_band():
+        st = SITE.get("home_stats")
+        if not st:
+            return ""
+        cells = "".join(
+            f'<div class="hs-item"><a href="{href(x["page"], x.get("anchor", ""))}"><strong>{e(x["value"])}</strong><span>{e(x["label"])}</span></a></div>'
+            for x in st["items"])
+        return (f'<section class="home-stats"><div class="wrap"><h2 class="section-title">{e(st["title"])}</h2>'
+                f'<div class="hs-grid">{cells}</div><p class="hs-note">{e(st["note"])}</p></div></section>')
 
     chair = PAGES["about"]["chair"]
     divs = "".join(
@@ -503,18 +534,18 @@ def page_index():
   <h1>{e(SITE['hero_title'])}<span class="h1-sub">{e(SITE['tagline'])}</span></h1><p class="hero-text">{e(SITE['hero_intro'])}</p>
   <p class="hero-cta"><a class="btn" href="{href('admissions')}">招生資訊</a>
   <a class="btn btn-ghost" href="{e(SITE['quick_links'][1]['url'])}" target="_blank" rel="noopener">線上參觀系館</a></p></div>
-  <dl class="stats"><div><dt>專任教師</dt><dd>{n_fac}</dd></div><div><dt>專業分組</dt><dd>2</dd></div><div><dt>學制</dt><dd>學・碩・博</dd></div></dl>
 </div></section>
 <section class="wrap"><h2 class="sr">快速入口</h2><ul class="quick-grid">{quick}</ul></section>
+{stat_band()}
 <section class="band"><div class="wrap">
   <h2 class="section-title">兩組專業，一個生命科學</h2><div class="div-grid">{divs}</div></div></section>
 <section class="wrap money-home"><div class="box-head"><h2>{e(PAGES['admissions']['money']['title'])}</h2>
 <a class="more" href="{href('admissions', 'scholarship')}">所有獎學金與資格</a></div>
 <p class="money-lead">{e(PAGES['admissions']['money']['lead'])}{(' <strong>' + e(PAGES['admissions']['money']['proof']) + '</strong>') if PAGES['admissions']['money'].get('proof') else ''}</p>{money_html(compact=True)}</section>
-<section class="wrap news-grid">{box('announce', 6)}{box('course', 5)}{box('seminar', 5)}{box('feature', 3)}</section>
-{latest_pubs_html()}
-{gallery_html()}
 {highlights_html()}
+<section class="wrap news-home"><div class="box-head"><h2>最新消息</h2><a class="more" href="{href('news')}">全部消息</a></div>
+<div class="news-cards">{news_card('announce')}{news_card('course')}{news_card('seminar')}{news_card('feature', 1)}</div></section>
+{gallery_html()}
 <section class="wrap chair-teaser">
   <div><p class="eyebrow">系主任的話</p><h2>{e(chair['name'])} {e(chair['title'])}</h2>
   <p>{e(chair['paragraphs'][0])}</p><a href="{href('about', 'chair')}">閱讀全文</a></div>

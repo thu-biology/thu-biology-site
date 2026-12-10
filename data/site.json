@@ -455,5 +455,35 @@
   "analytics": {
     "ga4_id": "",
     "_說明": "填入 Google Analytics 4 的評估 ID（G- 開頭），重新建置後每一頁都會載入統計碼；留空則不追蹤。測試站（SITE_STAGING=1）不會載入，避免測試流量混進正式數據。"
+  },
+  "home_stats": {
+    "title": "東海生科的數字",
+    "items": [
+      {
+        "value": "4 位",
+        "label": "系友當選中研院院士",
+        "page": "news-1604"
+      },
+      {
+        "value": "302 萬元",
+        "label": "114 學年度系內專屬獎學金",
+        "page": "admissions",
+        "anchor": "scholarship"
+      },
+      {
+        "value": "約 30 人",
+        "label": "每年考取國內外研究所",
+        "page": "careers",
+        "anchor": "graduate-school"
+      },
+      {
+        "value": "14 個",
+        "label": "實驗室的研究亮點，帶你看懂系上在做什麼",
+        "page": "research",
+        "anchor": "highlights"
+      }
+    ],
+    "note": "資料來源：中央研究院院士名錄、本系 114 學年度獎學金發放紀錄、116 年度系所評鑑自我評鑑報告附件 3-23。",
+    "_說明": "首頁「東海生科的數字」。每年更新獎學金金額與考取研究所人數；page 為站內頁面 id，anchor 為頁內錨點。"
   }
 }
