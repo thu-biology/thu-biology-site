@@ -641,6 +641,33 @@
         "figure": "assets/figures/hl-hsieh-2-art.svg"
       },
       {
+        "id": "hl-hsieh-3",
+        "group": "biomed",
+        "teacher": "mingli-hsieh",
+        "topic": "癌症生物學",
+        "headline": "大腸癌如何讓身邊長出新血管？",
+        "summary": [
+          "腫瘤長大需要新血管供應養分。研究團隊發現碳酸酐酶 CAVIII 在大腸癌組織中表現較高，侵襲性較強的癌細胞也表現較多。提高 CAVIII 會讓癌細胞釋放更多血管內皮生長因子（VEGF），同時降低 miR-16-5p。",
+          "癌細胞的培養液能促進內皮前驅細胞形成管狀結構並遷移；在動物腫瘤模式中，降低 CAVIII 後腫瘤變小、腫瘤裡的血管也變少。研究團隊認為，針對 CAVIII／miR-16-5p 路徑，有機會成為阻斷大腸癌轉移的策略。"
+        ],
+        "skills": [
+          "細胞培養",
+          "基因表現調控",
+          "血管新生實驗",
+          "動物腫瘤模式"
+        ],
+        "paper": {
+          "title": "Carbonic Anhydrase VIII (CAVIII) Gene Mediated Colorectal Cancer Growth and Angiogenesis through Mediated miRNA 16-5p",
+          "journal": "Biomedicines",
+          "year": 2022,
+          "doi": "10.3390/biomedicines10051030"
+        },
+        "role": "本系主導",
+        "alt": "插畫示意圖。大腸癌細胞的 CAVIII 增加，使 miR-16-5p 減少、VEGF 增加，促進腫瘤周圍長出新血管。",
+        "_待確認": "請老師確認內容與插圖。",
+        "figure": "assets/figures/hl-hsieh-3-art.svg"
+      },
+      {
         "id": "hl-liuyw-1",
         "group": "biomed",
         "teacher": "yi-wen-liu",
@@ -729,6 +756,33 @@
         "figure": "assets/figures/hl-liuyw-2-art.svg"
       },
       {
+        "id": "hl-liuyw-3",
+        "group": "biomed",
+        "teacher": "yi-wen-liu",
+        "topic": "發育與遺傳疾病",
+        "headline": "一個基因突變，為什麼會讓手指連在一起？",
+        "summary": [
+          "LRP4 基因的突變和多種人類疾病有關，包括手指或腳趾相連的 Cenani-Lenz 併指症，以及骨骼、腎臟與神經肌肉疾病。研究團隊在斑馬魚胚胎中降低 <i>lrp4</i>，魚鰭出現囊泡、胸鰭變形，骨骼和腎臟發育也受影響，和人類的症狀部分相似。",
+          "進一步分析發現，缺少 Lrp4 時 Notch 與 Wnt 訊號都過度活化，Notch 的配體 <i>jagged1b</i> 在魚鰭大量表現。團隊也在哺乳類細胞中測試人類 LRP4 突變，包括一個新發現的突變，證實 LRP4 原本負責壓住這兩條訊號，突變會讓這個功能失效。"
+        ],
+        "skills": [
+          "斑馬魚模式",
+          "基因剔減",
+          "訊號路徑分析",
+          "人類突變功能測試"
+        ],
+        "paper": {
+          "title": "Deficiency of <i>lrp4</i> in zebrafish and human <i>LRP4</i> mutation induce aberrant activation of Jagged-Notch signaling in fin and limb development",
+          "journal": "Cellular and Molecular Life Sciences",
+          "year": 2019,
+          "doi": "10.1007/s00018-018-2928-3"
+        },
+        "role": "本系主導",
+        "alt": "插畫示意圖。正常 LRP4 壓住 Notch 與 Wnt 訊號，魚鰭正常；LRP4 缺失或突變時訊號過度活化，魚鰭出現囊泡並變形。",
+        "_待確認": "請老師確認內容與插圖。",
+        "figure": "assets/figures/hl-liuyw-3-art.svg"
+      },
+      {
         "id": "hl-chao-2",
         "group": "biomed",
         "teacher": "wei-ting-chao",
@@ -775,6 +829,33 @@
         },
         "alt": "插畫示意圖。Rab11 協助回收 FAK 建立焦點黏附，缺少 Rab11 時肉瘤細胞移動受抑制。",
         "figure": "assets/figures/hl-chao-2-art.svg"
+      },
+      {
+        "id": "hl-chao-3",
+        "group": "biomed",
+        "teacher": "wei-ting-chao",
+        "topic": "癌症藥物",
+        "headline": "肝癌標靶藥失效時，加一種藥能補救嗎？",
+        "summary": [
+          "Sorafenib 是晚期肝癌常用的標靶藥，但癌細胞常會產生抗藥性，可能和 Src 蛋白引發的細胞遷移與血管新生有關。研究團隊測試把 sorafenib 和抑制 Src 的 dasatinib 合併使用。",
+          "兩種藥一起用時，抑制肝癌細胞存活的效果比單用更好；dasatinib 也能壓下 sorafenib 引發的 Src／FAK 活化、癌幹細胞活化與細胞遷移，並減少癌細胞釋放 VEGF、抑制血管新生。這是和彰濱秀傳醫院等單位的合作研究，趙偉廷老師為共同作者。"
+        ],
+        "skills": [
+          "細胞培養",
+          "藥物組合測試",
+          "細胞遷移實驗",
+          "血管新生實驗"
+        ],
+        "paper": {
+          "title": "Sorafenib combined with dasatinib therapy inhibits cell viability, migration, and angiogenesis synergistically in hepatocellular carcinoma",
+          "journal": "Cancer Chemotherapy and Pharmacology",
+          "year": 2021,
+          "doi": "10.1007/s00280-021-04272-8"
+        },
+        "role": "跨院校合作",
+        "alt": "插畫示意圖。單用 sorafenib 時肝癌細胞仍會遷移並促進血管新生；加上 dasatinib 後癌細胞存活下降，遷移與血管新生都被抑制。",
+        "_待確認": "請老師確認內容與插圖。",
+        "figure": "assets/figures/hl-chao-3-art.svg"
       },
       {
         "id": "hl-chen-1",
@@ -869,6 +950,33 @@
         "figure": "assets/figures/hl-chen-2-art.svg"
       },
       {
+        "id": "hl-chen-3",
+        "group": "biomed",
+        "teacher": "ren-shiang-chen",
+        "topic": "機能性食品",
+        "headline": "台灣紅藜做成的點心，能保護糖尿病的心臟嗎？",
+        "summary": [
+          "台灣紅藜（<i>Chenopodium formosanum</i>）是台灣原生的穀物。研究團隊把紅藜擠壓加工成點心，分析它的理化性質，發現抗氧化能力很高。",
+          "在糖尿病心肌病變的動物模式中，紅藜點心能調節血糖，效果隨劑量增加，也能減輕糖尿病造成的氧化壓力與心臟損傷，有機會成為控制糖尿病的飲食選項。陳仁祥老師是共同通訊作者，和靜宜大學等單位合作。"
+        ],
+        "skills": [
+          "動物疾病模式",
+          "心臟功能分析",
+          "抗氧化分析",
+          "跨領域合作"
+        ],
+        "paper": {
+          "title": "Effect of extruded djulis (<i>Chenopodium formosanum</i>) snacks on the ameliorative potential against diabetic cardiomyopathy",
+          "journal": "Journal of Functional Foods",
+          "year": 2024,
+          "doi": "10.1016/j.jff.2024.106154"
+        },
+        "role": "跨院校合作",
+        "alt": "插畫示意圖。台灣紅藜擠壓成點心，抗氧化能力高；在糖尿病動物模式中能調節血糖、減輕氧化壓力與心臟損傷。",
+        "_待確認": "請老師確認內容與插圖。",
+        "figure": "assets/figures/hl-chen-3-art.svg"
+      },
+      {
         "id": "hl-wen-2",
         "group": "ecology",
         "teacher": "colin-kuo-chang-wen",
@@ -911,6 +1019,33 @@
         },
         "alt": "插畫示意圖。珊瑚少的礁區與珊瑚多的礁區上方漁船一樣多，珊瑚少的一側魚很少，珊瑚多的一側魚仍然很多。",
         "figure": "assets/figures/hl-wen-2-art.svg"
+      },
+      {
+        "id": "hl-wen-3",
+        "group": "ecology",
+        "teacher": "colin-kuo-chang-wen",
+        "topic": "海洋保育",
+        "headline": "台灣的海馬還好嗎？第一次全面健檢",
+        "summary": [
+          "海馬是受威脅的海洋魚類，但台灣過去缺少完整的評估。這項研究首次整合多種資料，評估台灣海馬的族群現況、棲地利用，以及不同漁具帶來的影響。",
+          "研究結合公民科學紀錄、拖網混獲與基因連結等資訊，提出針對不同漁具的保育建議。溫國彰老師是第一作者與通訊作者，作者也包括本系成員與海洋大學、師範大學、美國加州科學院等單位的學者。"
+        ],
+        "skills": [
+          "海洋生物調查",
+          "公民科學",
+          "族群遺傳",
+          "漁業管理"
+        ],
+        "paper": {
+          "title": "Status, habitat use, and gear-specific conservation of threatened seahorses: The first integrated assessment in Taiwan",
+          "journal": "Biological Conservation",
+          "year": 2026,
+          "doi": "10.1016/j.biocon.2026.111933"
+        },
+        "role": "本系主導",
+        "alt": "插畫示意圖。整合公民科學、拖網混獲與基因資料，評估台灣海馬的族群現況與棲地，提出依漁具區分的保育建議。",
+        "_待確認": "撰寫時讀不到摘要，依題目與關鍵字保守撰寫，請老師確認內容與插圖。",
+        "figure": "assets/figures/hl-wen-3-art.svg"
       },
       {
         "id": "hl-tso-2",
@@ -957,6 +1092,33 @@
         "figure": "assets/figures/hl-tso-2-art.svg"
       },
       {
+        "id": "hl-tso-3",
+        "group": "ecology",
+        "teacher": "i-min-tso",
+        "topic": "害蟲防治",
+        "headline": "噴鹼性水，就能讓校園的小黑蚊變少？",
+        "summary": [
+          "小黑蚊（台灣鋏蠓）的雌蟲會叮人吸血，幼蟲則以土壤表面的微細藻類為食。研究團隊先在實驗室測試，發現雌蟲比較不會在噴過鹼性水的表面產卵，蟋蟀選擇產卵地點和蚯蚓的分布則不受影響。",
+          "團隊接著在東海校園長期噴灑鹼性水，土壤中的微細藻類和小黑蚊密度都明顯下降，地面節肢動物的多樣性卻沒有改變，是對環境友善的防治方法。研究和東海環安衛中心合作，第一作者是本系的印尼籍博士生。"
+        ],
+        "skills": [
+          "野外操作實驗",
+          "昆蟲行為實驗",
+          "土壤微藻分析",
+          "害蟲防治"
+        ],
+        "paper": {
+          "title": "Alkaline water as a potential agent for biting midge control: Managing effectiveness and non-target organism impact evaluation",
+          "journal": "PLOS ONE",
+          "year": 2023,
+          "doi": "10.1371/journal.pone.0290262"
+        },
+        "role": "本系主導",
+        "alt": "插畫示意圖。噴灑鹼性水使土壤微細藻類減少，小黑蚊跟著減少；蜘蛛、昆蟲與蚯蚓不受影響。",
+        "_待確認": "請老師確認內容與插圖。",
+        "figure": "assets/figures/hl-tso-3-art.svg"
+      },
+      {
         "id": "hl-liu-2",
         "group": "ecology",
         "teacher": "shao-lun-liu",
@@ -999,6 +1161,33 @@
         },
         "alt": "插畫示意圖。海膽與綠蠵龜都偏好龍鬚菜，很少吃會傷害珊瑚的乳節藻。",
         "figure": "assets/figures/hl-liu-2-art.svg"
+      },
+      {
+        "id": "hl-liu-3",
+        "group": "ecology",
+        "teacher": "shao-lun-liu",
+        "topic": "極端環境生物",
+        "headline": "極端環境紅藻家族，多了一個不耐熱的新屬",
+        "summary": [
+          "深藍紅藻綱（Cyanidiophyceae）是能生活在酸性溫泉、地熱區和弱光洞穴等極端環境的單細胞紅藻。研究團隊結合多基因座種系發生分析與形態、生理特徵，檢視約 20 株培養株和一份環境樣本。",
+          "物種界定分析顯示這個綱至少有 21 種，但親緣相近的物種光看形態和生理很難分辨。團隊並發表新屬新種 <i>Cyanidiofrigus pintoensis</i>，它是高度分歧的譜系，耐熱程度明顯比已知物種低。這是和韓國、日本、印尼、菲律賓等地學者的合作，劉少倫老師為通訊作者。"
+        ],
+        "skills": [
+          "藻類培養",
+          "種系發生分析",
+          "物種界定",
+          "生理實驗"
+        ],
+        "paper": {
+          "title": "Diversity in Cyanidiophyceae: <i>Cyanidiofrigus pintoensis</i> gen. et sp. nov. within polyextremophilic red algae",
+          "journal": "Phycologia",
+          "year": 2024,
+          "doi": "10.1080/00318884.2024.2324424"
+        },
+        "role": "本系主導",
+        "alt": "插畫示意圖。深藍紅藻綱分成兩個演化支，至少 21 種；新屬 Cyanidiofrigus 是高度分歧的譜系，耐熱程度比已知物種低。",
+        "_待確認": "請老師確認內容與插圖。",
+        "figure": "assets/figures/hl-liu-3-art.svg"
       },
       {
         "id": "hl-linhc-1",
@@ -1093,6 +1282,33 @@
         "figure": "assets/figures/hl-linhc-2-art.svg"
       },
       {
+        "id": "hl-linhc-3",
+        "group": "ecology",
+        "teacher": "hui-chen-lin",
+        "topic": "濕地生態",
+        "headline": "高美濕地的木棧道，改變了植物的分布嗎？",
+        "summary": [
+          "雲林莞草是高美濕地的代表植物。研究團隊累積十年的野外調查，結合機器學習模型（LSTM）和可解釋分析（SHAP），追蹤雲林莞草分布的變化，以及人工構造物、地形、土壤和螃蟹組成之間的關係。",
+          "結果顯示人工構造物和植物共同改變了濕地的地形與土壤；原本長雲林莞草的地方逐漸被其他植物取代，靠近木棧道的區域出現機率下降，植物之間可能彼此競爭。不同植物底下的螃蟹組成也不一樣。全部作者都來自本系。"
+        ],
+        "skills": [
+          "長期野外調查",
+          "機器學習",
+          "底質分析",
+          "螃蟹群聚調查"
+        ],
+        "paper": {
+          "title": "Machine learning prediction on wetland succession and the impact of artificial structures from a decade of field data",
+          "journal": "Science of the Total Environment",
+          "year": 2024,
+          "doi": "10.1016/j.scitotenv.2024.173426"
+        },
+        "role": "本系主導",
+        "alt": "插畫示意圖。高美濕地十年調查加上機器學習分析，顯示靠近木棧道的雲林莞草減少，被其他植物取代，螃蟹組成也隨植物改變。",
+        "_待確認": "請老師確認內容與插圖。",
+        "figure": "assets/figures/hl-linhc-3-art.svg"
+      },
+      {
         "id": "hl-linyc-1",
         "group": "ecology",
         "teacher": "yi-ching-lin",
@@ -1185,6 +1401,33 @@
         "figure": "assets/figures/hl-linyc-2-art.svg"
       },
       {
+        "id": "hl-linyc-3",
+        "group": "ecology",
+        "teacher": "yi-ching-lin",
+        "topic": "森林動態",
+        "headline": "全世界的熱帶森林，樹木都遵守同樣的生存取捨嗎？",
+        "summary": [
+          "樹木沒辦法同時長得快、活得久、又長得高。這項國際合作研究整合 13 個大型長期熱帶與亞熱帶森林樣區的資料，分析樹木在生長、存活、新苗加入與樹高之間的取捨。",
+          "結果發現不同森林的主要取捨模式相當一致。一種是從「長得快但死得也快」到「長得慢但活得久」的連續變化，另一種是樹高和新苗加入之間的取捨。這有助於更準確預測全球熱帶森林的變化。林宜靜老師是 37 位共同作者之一。"
+        ],
+        "skills": [
+          "森林動態樣區",
+          "族群統計",
+          "大數據整合",
+          "國際合作"
+        ],
+        "paper": {
+          "title": "Consistency of demographic trade-offs across 13 (sub)tropical forests",
+          "journal": "Journal of Ecology",
+          "year": 2022,
+          "doi": "10.1111/1365-2745.13901"
+        },
+        "role": "跨國合作",
+        "alt": "插畫示意圖。13 個熱帶與亞熱帶森林樣區都呈現相同的兩種取捨：長得快與活得久之間，以及樹高與新苗加入之間。",
+        "_待確認": "請老師確認內容與插圖。",
+        "figure": "assets/figures/hl-linyc-3-art.svg"
+      },
+      {
         "id": "hl-chiang-1",
         "group": "ecology",
         "teacher": "jyh-min-chiang",
@@ -1275,6 +1518,33 @@
         "figure": "assets/figures/hl-chiang-2-art.svg"
       },
       {
+        "id": "hl-chiang-3",
+        "group": "ecology",
+        "teacher": "jyh-min-chiang",
+        "topic": "森林碳循環",
+        "headline": "森林的落葉和細根，能用衛星監測嗎？",
+        "summary": [
+          "落葉和細根是森林把碳與養分送回土壤的兩條重要途徑。這項研究分析亞熱帶濕潤森林中，樹冠落葉量和細根生產量在不同地點、不同時間的變化。",
+          "研究也檢討了用衛星遙測做區域監測時會遇到的困難。這是和臺灣大學地理環境資源學系團隊的合作研究，江智民老師為合作作者。"
+        ],
+        "skills": [
+          "落葉收集",
+          "細根調查",
+          "遙測分析",
+          "碳循環"
+        ],
+        "paper": {
+          "title": "Spatiotemporal dynamics of canopy litterfall and fine-root production in subtropical humid forests and challenges for remote sensing-based regional monitoring",
+          "journal": "Forest Ecology and Management",
+          "year": 2026,
+          "doi": "10.1016/j.foreco.2026.124447"
+        },
+        "role": "跨院校合作",
+        "alt": "插畫示意圖。森林的樹冠落葉與地下細根把碳送回土壤，研究比較地面調查與衛星遙測監測的差異。",
+        "_待確認": "撰寫時讀不到摘要，依題目與關鍵字保守撰寫，請老師確認內容與插圖。",
+        "figure": "assets/figures/hl-chiang-3-art.svg"
+      },
+      {
         "id": "hl-chang-1",
         "group": "ecology",
         "teacher": "chung-te-chang",
@@ -1361,6 +1631,33 @@
         },
         "alt": "插畫示意圖。分析 52 個樣點的 PhenoCam 影像，發現溫度最能決定生長季開始的時間。",
         "figure": "assets/figures/hl-chang-2-art.svg"
+      },
+      {
+        "id": "hl-chang-3",
+        "group": "ecology",
+        "teacher": "chung-te-chang",
+        "topic": "森林水文",
+        "headline": "春雨下得多，森林就提早開始生長？",
+        "summary": [
+          "上游的森林集水區提供乾淨的淡水。研究團隊分析台灣中部一處森林集水區 46 年（1975–2020）的水文氣象紀錄，發現 2001 年後降雨、逕流的異常和乾旱事件更加明顯。",
+          "衛星植生指數（EVI）顯示植物生長和氣溫同步變化，和降雨則有約 2 個月的落後。2 到 3 月春雨較多時，生長季會提早開始、拉長，降雨扣掉逕流的差額也跟著變大。了解植物怎麼回應氣候，有助於預測氣候變遷下的水資源。"
+        ],
+        "skills": [
+          "長期水文資料",
+          "衛星遙測",
+          "結構方程模型",
+          "物候分析"
+        ],
+        "paper": {
+          "title": "Characterizing the climate-phenology-hydrology associations in a subtropical forested watershed, central Taiwan",
+          "journal": "Ecological Indicators",
+          "year": 2022,
+          "doi": "10.1016/j.ecolind.2022.109650"
+        },
+        "role": "本系主導",
+        "alt": "插畫示意圖。2 到 3 月春雨較多，森林生長季提早開始並拉長，降雨扣掉逕流的差額變大。資料來自台灣中部森林集水區 46 年紀錄。",
+        "_待確認": "請老師確認內容與插圖。",
+        "figure": "assets/figures/hl-chang-3-art.svg"
       },
       {
         "id": "hl-wu-1",
@@ -1455,6 +1752,33 @@
         "figure": "assets/figures/hl-wu-2-art.svg"
       },
       {
+        "id": "hl-wu-3",
+        "group": "ecology",
+        "teacher": "li-wei-wu",
+        "topic": "昆蟲系統分類",
+        "headline": "用基因體重新整理台灣竹節蟲的家譜",
+        "summary": [
+          "竹節蟲擅長偽裝，外形相似的種類很難分辨，分類一直不容易。研究團隊用基因體略讀（genome skimming）取得粒線體基因體等資料，重建台灣竹節蟲的種系發生關係，也參考了模式標本。",
+          "結果顯示部分現行的分類群並不是單系群，需要修訂分類。第一作者來自本系，並和國立自然科學博物館合作，吳立偉老師為通訊作者。"
+        ],
+        "skills": [
+          "標本研究",
+          "基因體略讀",
+          "種系發生分析",
+          "分類修訂"
+        ],
+        "paper": {
+          "title": "Genome skimming for improved phylogenetics of Taiwanese phasmids (Insecta: Phasmatodea)",
+          "journal": "Molecular Phylogenetics and Evolution",
+          "year": 2025,
+          "doi": "10.1016/j.ympev.2025.108292"
+        },
+        "role": "本系主導",
+        "alt": "插畫示意圖。從竹節蟲標本取得基因體資料，重建親緣樹，發現部分分類群不是單系群，需要修訂分類。",
+        "_待確認": "撰寫時讀不到摘要，依題目與關鍵字保守撰寫，請老師確認內容與插圖。",
+        "figure": "assets/figures/hl-wu-3-art.svg"
+      },
+      {
         "id": "hl-hsu-1",
         "group": "ecology",
         "teacher": "bin-yan-hsu",
@@ -1541,6 +1865,33 @@
         },
         "alt": "插畫示意圖。低碘飼料讓母鴿血液與蛋黃中的碘下降，產卵數減少。",
         "figure": "assets/figures/hl-hsu-2-art.svg"
+      },
+      {
+        "id": "hl-hsu-3",
+        "group": "ecology",
+        "teacher": "bin-yan-hsu",
+        "topic": "鳥類演化",
+        "headline": "腦比較大的燕子，冬天比較不下山？",
+        "summary": [
+          "台灣的東方毛腳燕有些個體整年留在高山，有些在冬天遷往低海拔。研究團隊比較這兩群個體，檢驗體型、抵達時間、優勢地位與行為彈性四個假說。",
+          "結果支持行為彈性假說，留在山上的個體腦比較大，可能更能想出新的覓食方法度過嚴冬；但腦很耗能，也可能讓牠們較不利於遷徙，兩者形成正向循環。留居個體的喙也比較小，可能有助於減少熱量散失。這是和中央研究院生物多樣性研究中心的合作研究。"
+        ],
+        "skills": [
+          "野外鳥類調查",
+          "形態測量",
+          "演化假說檢驗",
+          "高海拔生態"
+        ],
+        "paper": {
+          "title": "Relative brain size explains migratory/resident tendency in birds: Partial altitudinal migration in Asian house martins",
+          "journal": "Journal of Animal Ecology",
+          "year": 2025,
+          "doi": "10.1111/1365-2656.70134"
+        },
+        "role": "跨院校合作",
+        "alt": "插畫示意圖。東方毛腳燕冬天留在高山的個體腦較大、喙較小；遷往低海拔的個體腦較小。",
+        "_待確認": "請老師確認內容與插圖。",
+        "figure": "assets/figures/hl-hsu-3-art.svg"
       }
     ]
   },
