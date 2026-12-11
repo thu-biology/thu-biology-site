@@ -651,6 +651,8 @@ def money_html(compact=False):
                 + "".join(f'<li><span class="m-amt">{e(f["value"])}</span><span class="m-label">{e(f["label"])}</span>'
                           f'<span class="m-who">{e(f["sub"])}</span></li>' for f in r["figures"])
                 + f'</ul><p class="m-source">{e(r["source"])}</p>')
+    if m.get("growth"):
+        out += bar_chart(m["growth"])
     more = ""
     for key in ("after", "grad"):
         g = m.get(key)
@@ -664,6 +666,42 @@ def money_html(compact=False):
     return out
 
 
+def bar_chart(c):
+    """長條圖（SVG）：大字、每根長條直接標數值，不靠顏色辨識；對老花與色盲友善"""
+    bars = c["bars"]
+    n = len(bars)
+    W, H, top, bottom, left = 720, 330, 50, 64, 20
+    bw = (W - left * 2) / n
+    vmax = max(b[1] for b in bars) * 1.12
+    g = ""
+    for i, (lab, val, disp) in enumerate(bars):
+        h = (H - top - bottom) * val / vmax
+        x = left + i * bw + bw * 0.16
+        w = bw * 0.68
+        y = H - bottom - h
+        g += (f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="4" class="bc-bar"/>'
+              f'<text x="{x + w / 2:.1f}" y="{y - 10:.1f}" class="bc-val" text-anchor="middle">{e(disp)}</text>'
+              f'<text x="{x + w / 2:.1f}" y="{H - bottom + 30:.1f}" class="bc-lab" text-anchor="middle">{e(lab)}</text>')
+    axis = f'<line x1="{left}" y1="{H - bottom}" x2="{W - left}" y2="{H - bottom}" class="bc-axis"/>'
+    xl = (f'<text x="{W / 2}" y="{H - 8}" class="bc-lab" text-anchor="middle">{e(c["xlabel"])}</text>' if c.get("xlabel") else "")
+    desc = "、".join(f"{b[0]} {b[2]}{'' if b[2].endswith(c['unit']) else c['unit']}" for b in bars)
+    # 手機版改成橫條圖，字才夠大
+    rh, lw, mw = 46, 150, 420
+    mh = rh * n + 10
+    mg = ""
+    for i, (lab, val, disp) in enumerate(bars):
+        y = 6 + i * rh
+        w = (mw - lw - 130) * val / vmax * 1.12
+        lab2 = lab + (" " + c["xlabel"] if c.get("xlabel") else "")
+        mg += (f'<text x="{lw - 10}" y="{y + 28}" class="bc-lab" text-anchor="end">{e(lab2)}</text>'
+               f'<rect x="{lw}" y="{y + 6}" width="{w:.1f}" height="{rh - 14}" rx="4" class="bc-bar"/>'
+               f'<text x="{lw + w + 8:.1f}" y="{y + 29}" class="bc-val">{e(disp)}</text>')
+    return (f'<figure class="bar-chart"><figcaption class="bc-title">{e(c["title"])}</figcaption>'
+            f'<svg class="bc-wide" viewBox="0 0 {W} {H}" role="img" aria-label="{e(c["title"] + "：" + desc)}">{axis}{g}{xl}</svg>'
+            f'<svg class="bc-narrow" viewBox="0 0 {mw} {mh}" aria-hidden="true">{mg}</svg>'
+            + (f'<p class="m-source">{e(c["note"])}</p>' if c.get("note") else "") + "</figure>")
+
+
 def outcomes_html():
     """畢業生考取研究所人數（只放人數與學校，不放姓名）"""
     o = PAGES.get("outcomes")
@@ -671,7 +709,8 @@ def outcomes_html():
         return ""
     figs = "".join(f'<li><span class="m-amt">{e(f["value"])}</span><span class="m-label">{e(f["label"])}</span></li>' for f in o["figures"])
     return (f'<p>{e(o["lead"])}</p><ul class="money-record outcome-record">{figs}</ul>'
-            f'<p>{e(o["schools"])}</p><p class="m-source">{e(o["source"])}</p>')
+            f'<p>{e(o["schools"])}</p><p class="m-source">{e(o["source"])}</p>'
+            + (bar_chart(o["trend"]) if o.get("trend") else ""))
 
 
 def page_sections(key):
