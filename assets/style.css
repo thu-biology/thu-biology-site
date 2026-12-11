@@ -420,7 +420,8 @@ ul.plain{list-style:none;padding:0;margin:0}
 .hs-item a{display:block;height:100%;text-decoration:none;color:var(--ink);border-left:5px solid var(--ochre);padding:6px 0 6px 16px}
 .hs-item strong{display:block;font-family:var(--serif);font-size:2.4rem;line-height:1.15;color:var(--ink)}
 .hs-item span{display:block;font-size:1rem;color:var(--muted);line-height:1.5}
-.hs-item a:hover strong{text-decoration:underline}
+@media (hover:hover){.hs-item a:hover strong{text-decoration:underline}}
+.hs-item a:focus-visible strong{text-decoration:underline}
 .hs-note{font-size:.85rem;color:var(--muted);margin:18px 0 0}
 .news-home{margin-top:56px}
 .news-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
