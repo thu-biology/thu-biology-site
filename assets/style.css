@@ -477,3 +477,13 @@ ul.plain{list-style:none;padding:0;margin:0}
 @media (max-width:1000px){.money-steps{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:760px){.money-steps{grid-template-columns:1fr}}
 .m-steps-note{margin:4px 0 0;font-size:1.1rem;font-weight:600}
+/* 長條圖：單一顏色＋數值標籤，字級大 */
+.bar-chart{margin:22px 0;padding:18px 18px 8px;background:var(--card);border:1px solid var(--line);border-radius:var(--radius)}
+.bar-chart svg{width:100%;height:auto;display:block}
+.bc-title{font-size:1.2rem;font-weight:700;margin-bottom:6px}
+.bc-bar{fill:var(--green-dark)}
+.bc-val{font-size:22px;font-weight:700;fill:var(--ink,#222)}
+.bc-lab{font-size:19px;fill:var(--ink,#222)}
+.bc-axis{stroke:#888;stroke-width:1.5}
+.bar-chart .bc-narrow{display:none}
+@media (max-width:600px){.bar-chart .bc-wide{display:none}.bar-chart .bc-narrow{display:block}.bar-chart .m-source{font-size:.95rem}}
