@@ -488,3 +488,4 @@ ul.plain{list-style:none;padding:0;margin:0}
 .bc-axis{stroke:#888;stroke-width:1.5}
 .bar-chart .bc-narrow{display:none}
 @media (max-width:600px){.bar-chart .bc-wide{display:none}.bar-chart .bc-narrow{display:block}.bar-chart .m-source{font-size:.95rem}}
+#admission-criteria th:first-child,#admission-criteria td:first-child{white-space:nowrap;font-weight:700}
