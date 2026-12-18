@@ -52,7 +52,7 @@ for f in people:
             txt = t + " || " + a
             snips = [txt[max(0, x.start()-120): x.end()+120] for x in PAT.finditer(txt)][:3]
             auths = w.get("authorships") or []
-            pos = next((i+1 for i, au in enumerate(auths) if (au.get("author") or {}).get("id","").split("/")[-1] in ids
+            pos = next((i+1 for i, au in enumerate(auths) if ((au.get("author") or {}).get("id") or "").split("/")[-1] in ids
                         or (s.get("orcid") and s["orcid"] in ((au.get("author") or {}).get("orcid") or ""))), None)
             src = ((w.get("primary_location") or {}).get("source") or {}) or {}
             cands.append({"y": w.get("publication_year"), "t": t, "doi": norm_doi(w.get("doi")), "j": src.get("display_name",""),
