@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>生命科學系系網｜資料更新</title>
+<style>
+:root{--ink:#1d2b24;--muted:#4b5a52;--line:#c9d3cd;--bg:#f5f7f6;--card:#fff;--brand:#1f6b4f;--brand-ink:#fff;--warn:#8a4b00;--warn-bg:#fff3e0;--ok:#1f6b4f;--ok-bg:#e6f4ec;--bad:#a12a2a;--bad-bg:#fdeaea}
+*{box-sizing:border-box}
+body{margin:0;font:18px/1.7 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg)}
+header{background:var(--brand);color:var(--brand-ink);padding:14px 18px}
+header h1{margin:0;font-size:21px;font-weight:600}
+header p{margin:2px 0 0;font-size:15px}
+main{max-width:760px;margin:0 auto;padding:16px}
+.demo{background:var(--warn-bg);color:var(--warn);border:2px solid #e0a650;border-radius:10px;padding:12px 14px;margin:0 0 16px}
+.demo select{margin-top:6px}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+nav button{flex:1 1 auto}
+nav button[aria-current=page]{background:var(--brand);color:var(--brand-ink);border-color:var(--brand)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:0 0 16px}
+.card h2{margin:0 0 10px;font-size:20px}
+.hint{color:var(--muted);font-size:16px;margin:4px 0 10px}
+button{font:inherit;font-size:17px;min-height:48px;padding:8px 16px;border-radius:10px;border:2px solid var(--brand);background:#fff;color:var(--brand);cursor:pointer}
+button:hover{background:var(--ok-bg)}
+button.primary{background:var(--brand);color:#fff}
+button.primary:hover{background:#17533d}
+button.danger{border-color:var(--bad);color:var(--bad)}
+button.danger:hover{background:var(--bad-bg)}
+button.small{min-height:40px;font-size:16px;padding:4px 12px}
+button.big{width:100%;min-height:60px;font-size:20px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #f0a500;outline-offset:2px}
+label{display:block;font-weight:600;margin:12px 0 4px}
+input,select,textarea{font:inherit;font-size:18px;width:100%;min-height:48px;padding:8px 12px;border:2px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
+textarea{min-height:160px}
+input[type=checkbox]{width:26px;min-height:26px;vertical-align:middle;margin-right:8px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.row>*{flex:1 1 160px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 10px}
+.chip{display:inline-flex;align-items:center;gap:6px;background:var(--ok-bg);color:var(--ok);border:1px solid #9cc9b1;border-radius:999px;padding:4px 6px 4px 14px}
+.chip button{min-height:34px;padding:0 10px;border-radius:999px;font-size:15px}
+.avatar{width:120px;height:150px;object-fit:cover;border-radius:10px;border:1px solid var(--line);background:#e8ece9}
+.pub{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line)}
+.pub .t{flex:1;font-size:16px}
+.pub .t small{display:block;color:var(--muted)}
+.pub.off .t{text-decoration:line-through;color:var(--muted)}
+.tag{display:inline-block;font-size:14px;padding:0 8px;border-radius:6px;margin-right:6px}
+.tag.add{background:var(--ok-bg);color:var(--ok)}
+.tag.del{background:var(--bad-bg);color:var(--bad)}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.thumbs figure{margin:0;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff}
+.thumbs img{width:100%;height:120px;object-fit:cover;border-radius:6px}
+.thumbs figcaption{font-size:15px;margin:4px 0}
+.off img{opacity:.35}
+.msg{border-radius:10px;padding:12px 14px;margin:0 0 16px}
+.msg.ok{background:var(--ok-bg);color:var(--ok);border:2px solid #9cc9b1}
+.msg.bad{background:var(--bad-bg);color:var(--bad);border:2px solid #e3a3a3}
+.person{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.person img{width:56px;height:56px;border-radius:50%;object-fit:cover;background:#e8ece9}
+.person .who{flex:1 1 180px}
+.person .who small{display:block;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+ul.sum{margin:6px 0 12px;padding-left:22px}
+.sr{position:absolute;left:-9999px}
+.loading{color:var(--muted);padding:24px 0;text-align:center}
+</style>
+<!--DEMO-DATA-->
+</head>
+<body>
+<header><h1>生命科學系系網｜資料更新</h1><p id="who">正在確認您的學校帳號…</p></header>
+<main>
+<div id="demo"></div>
+<nav id="nav" aria-label="功能"></nav>
+<div id="flash" aria-live="polite"></div>
+<div id="view"><p class="loading">載入中…</p></div>
+</main>
+<script>
+(function () {
+  'use strict';
+  var DEMO = window.DEMO_DATA || null;
+
+  // ---------------------------------------------------------------- 小工具
+  function h(tag, attrs) {
+    var el = document.createElement(tag);
+    for (var k in (attrs || {})) {
+      var v = attrs[k];
+      if (v == null || v === false) continue;
+      if (k === 'on') { for (var ev in v) el.addEventListener(ev, v[ev]); }
+      else if (k === 'text') el.textContent = v;
+      else if (k === 'class') el.className = v;
+      else el.setAttribute(k, v === true ? '' : v);
+    }
+    for (var i = 2; i < arguments.length; i++) add(el, arguments[i]);
+    return el;
+  }
+  function add(el, c) {
+    if (arguments.length > 2) { for (var j = 1; j < arguments.length; j++) add(el, arguments[j]); return; }
+    if (c == null || c === false) return;
+    if (Array.isArray(c)) { c.forEach(function (x) { add(el, x); }); return; }
+    el.appendChild(typeof c === 'string' || typeof c === 'number' ? document.createTextNode(String(c)) : c);
+  }
+  function btn(text, onclick, cls, extra) { return h('button', Object.assign({ type: 'button', class: cls || '', on: { click: onclick } }, extra || {}), text); }
+  function field(lab, input) { var id = 'f' + Math.random().toString(36).slice(2); input.id = id; return [h('label', { for: id }, lab), input]; }
+  function show(node) { var v = document.getElementById('view'); v.textContent = ''; add(v, node); window.scrollTo(0, 0); }
+  function flash(text, bad) {
+    var f = document.getElementById('flash'); f.textContent = '';
+    if (text) add(f, h('div', { class: 'msg ' + (bad ? 'bad' : 'ok') }, text));
+    if (text) window.scrollTo(0, 0);
+  }
+  function loading(t) { show(h('p', { class: 'loading' }, t || '處理中，請稍候…')); }
+  function today() { var d = new Date(Date.now() + 8 * 3600e3); return d.toISOString().slice(0, 10); }
+
+  /** 選照片：手機可直接拍照；自動縮到長邊 1600 像素的 JPEG */
+  function pickImage(cb) {
+    var inp = h('input', { type: 'file', accept: 'image/*', class: 'sr' });
+    inp.addEventListener('change', function () {
+      var file = inp.files && inp.files[0];
+      if (!file) return;
+      var img = new Image(), url = URL.createObjectURL(file);
+      img.onload = function () {
+        var s = Math.min(1, 1600 / Math.max(img.width, img.height));
+        var c = document.createElement('canvas');
+        c.width = Math.round(img.width * s); c.height = Math.round(img.height * s);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        cb(c.toDataURL('image/jpeg', 0.85));
+      };
+      img.onerror = function () { flash('這個檔案打不開，請換一張照片（JPG 或 PNG）。', true); };
+      img.src = url;
+    });
+    document.body.appendChild(inp);
+    inp.click();
+    setTimeout(function () { inp.remove(); }, 60000);
+  }
+
+  // ---------------------------------------------------------------- 後端呼叫
+  function api(name) {
+    var args = Array.prototype.slice.call(arguments, 1);
+    if (DEMO) return new Promise(function (ok, no) { setTimeout(function () { try { ok(MOCK[name].apply(null, args)); } catch (e) { no(e); } }, 250); });
+    return new Promise(function (ok, no) {
+      var r = google.script.run.withSuccessHandler(ok).withFailureHandler(no);
+      r[name].apply(r, args);
+    });
+  }
+  function fail(e) { flash((e && e.message ? e.message : String(e)).replace(/^Exception: /, ''), true); }
+
+  // ---------------------------------------------------------------- 主畫面
+  var ME = null, TAB = '';
+  function start() {
+    api('getMe').then(function (me) {
+      ME = me;
+      document.getElementById('who').textContent = me.email
+        ? (me.name ? me.name + ' 老師，您好' : '已登入：' + me.email) + (me.admin ? '（系辦管理員）' : '')
+        : '尚未登入';
+      if (!me.email) return show(h('div', { class: 'card' }, h('h2', null, '請用學校帳號登入'), h('p', null, '請用學校的 Google 帳號（go.thu.edu.tw）登入後，再重新打開這個網頁。')));
+      if (!me.configured) {
+        if (me.owner) return setupView();
+        return show(h('div', { class: 'card' }, h('h2', null, '還沒設定完成'), h('p', null, '系網編輯頁還沒設定好，請通知系辦。')));
+      }
+      buildNav();
+      go(me.slug ? 'mine' : (me.admin ? 'pending' : 'none'));
+    }).catch(fail);
+  }
+
+  function buildNav() {
+    var n = document.getElementById('nav'); n.textContent = '';
+    var tabs = [];
+    if (ME.slug) tabs.push(['mine', '我的資料']);
+    if (ME.admin) tabs.push(['pending', '待核可'], ['teachers', '老師名單'], ['news', '發公告'], ['home', '首頁圖片'], ['admins', '管理員']);
+    if (tabs.length < 2) return;
+    tabs.forEach(function (t) { add(n, btn(t[1], function () { go(t[0]); }, '', { 'data-tab': t[0], 'aria-current': TAB === t[0] ? 'page' : null })); });
+  }
+
+  function go(tab, arg) {
+    TAB = tab; flash('');
+    Array.prototype.forEach.call(document.querySelectorAll('nav button'), function (b) {
+      if (b.getAttribute('data-tab') === tab) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current');
+    });
+    ({ mine: teacherView, pending: pendingView, teachers: teachersView, news: newsView, home: homeView, admins: adminsView, none: noneView })[tab](arg);
+  }
+
+  function noneView() {
+    show(h('div', { class: 'card' }, h('h2', null, '找不到您的資料'),
+      h('p', null, '系網上沒有和您的帳號（' + ME.email + '）對應的老師資料。如果您是本系老師，請請系辦在「老師名單」幫您設定登入帳號。')));
+  }
+
+  // ---------------------------------------------------------------- 老師編輯頁
+  function teacherView(slug) {
+    loading('正在讀取資料…');
+    api('getTeacher', slug || '').then(function (t) { teacherForm(t); }).catch(fail);
+  }
+
+  function teacherForm(t) {
+    var st = { titleBase: t.titleBase, titleExtra: t.titleExtra, expertise: t.expertise.slice(), ext: t.ext, website: t.website,
+      orcid: t.orcid, google_scholar: t.google_scholar, confirm: false, exclude: {}, extra: [], photo: '', labAdd: [], labRemove: {} };
+    var onBehalf = ME.slug !== t.slug;
+    var root = h('div');
+
+    // 大頭照
+    var avatar = h('img', { class: 'avatar', alt: t.name + ' 老師的照片', src: t.photo || null });
+    var photoNote = h('p', { class: 'hint' }, t.photo ? '' : '目前沒有照片，網站上會顯示姓氏圓章。');
+    add(root, h('section', { class: 'card' }, h('h2', null, (onBehalf ? '代為修改：' : '') + t.name + ' 老師'),
+      h('div', { class: 'row' }, h('div', { style: 'flex:0 0 130px' }, avatar),
+        h('div', null, photoNote, btn('換大頭照', function () {
+          pickImage(function (d) { st.photo = d; avatar.src = d; photoNote.textContent = '新照片，送出後才會換上。'; });
+        }, 'big'), h('p', { class: 'hint' }, '建議直式、臉在上方三分之一。手機可以直接拍。')))));
+
+    // 職稱
+    var sel = h('select', { on: { change: function () { st.titleBase = sel.value; } } },
+      t.titles.map(function (x) { return h('option', { value: x, selected: x === t.titleBase }, x); }));
+    if (t.titles.indexOf(t.titleBase) < 0) { add(sel, h('option', { value: t.titleBase, selected: true }, t.titleBase)); }
+    var extra = h('input', { value: t.titleExtra, placeholder: '例如：系主任', on: { input: function () { st.titleExtra = extra.value; } } });
+    add(root, h('section', { class: 'card' }, h('h2', null, '職稱'), field('職稱', sel), field('兼任職務（沒有就空著）', extra)));
+
+    // 專長
+    var chips = h('div', { class: 'chips' });
+    function drawChips() {
+      chips.textContent = '';
+      st.expertise.forEach(function (x, i) {
+        add(chips, h('span', { class: 'chip' }, x, btn('×', function () { st.expertise.splice(i, 1); drawChips(); }, 'small', { 'aria-label': '刪除專長：' + x })));
+      });
+      if (!st.expertise.length) add(chips, h('span', { class: 'hint' }, '目前沒有專長，請按「新增專長」。'));
+    }
+    drawChips();
+    var newExp = h('input', { placeholder: '輸入一項專長，例如：藻類學' });
+    var expBox = h('div', { hidden: true }, field('新的專長', newExp), h('div', { class: 'row', style: 'margin-top:8px' },
+      btn('加入', function () { var v = newExp.value.trim(); if (v) { st.expertise.push(v); newExp.value = ''; drawChips(); } expBox.hidden = true; }, 'primary'),
+      btn('取消', function () { expBox.hidden = true; })));
+    newExp.addEventListener('keydown', function (ev) { if (ev.key === 'Enter') { ev.preventDefault(); expBox.querySelector('button').click(); } });
+    add(root, h('section', { class: 'card' }, h('h2', null, '專長'), h('p', { class: 'hint' }, '按 × 刪除；按「新增專長」加一項。學名會自動變斜體。'),
+      chips, btn('＋ 新增專長', function () { expBox.hidden = false; newExp.focus(); }), expBox));
+
+    // 聯絡與連結
+    function inp(key, ph) { var i = h('input', { value: st[key] || '', placeholder: ph || '', on: { input: function () { st[key] = i.value; } } }); return i; }
+    add(root, h('section', { class: 'card' }, h('h2', null, '聯絡與連結'), h('p', { class: 'hint' }, '沒有的話空著就好。'),
+      field('分機', inp('ext', '例如：32434')), field('實驗室網站', inp('website', 'https://')),
+      field('ORCID', inp('orcid', '0000-0000-0000-0000')), field('Google Scholar 個人頁', inp('google_scholar', 'https://scholar.google.com/citations?user=…'))));
+
+    // 論文
+    var pubBox = h('div');
+    function drawPubs() {
+      pubBox.textContent = '';
+      t.pubs.forEach(function (p) {
+        var off = !!st.exclude[p.doi];
+        add(pubBox, h('div', { class: 'pub' + (off ? ' off' : '') },
+          h('div', { class: 't' }, off ? h('span', { class: 'tag del' }, '將移除') : null, p.year + '　' + p.title, h('small', null, p.journal)),
+          p.doi ? btn(off ? '復原' : '不是我的', function () { if (off) delete st.exclude[p.doi]; else st.exclude[p.doi] = true; drawPubs(); }, off ? 'small' : 'small danger') : null));
+      });
+      st.extra.forEach(function (p, i) {
+        add(pubBox, h('div', { class: 'pub' }, h('div', { class: 't' }, h('span', { class: 'tag add' }, '將補上'), p.year + '　' + p.title, h('small', null, p.journal)),
+          btn('取消', function () { st.extra.splice(i, 1); drawPubs(); }, 'small')));
+      });
+      if (!t.pubs.length && !st.extra.length) add(pubBox, h('p', { class: 'hint' }, '網站上目前沒有您近 5 年的論文。'));
+    }
+    drawPubs();
+    var doiIn = h('input', { placeholder: '貼上 DOI，例如 10.1038/s41467-022-30165-2' });
+    var found = h('div');
+    var addBox = h('div', { hidden: true }, field('少了哪一篇？貼上 DOI', doiIn), found, h('div', { class: 'row', style: 'margin-top:8px' },
+      btn('查詢', function () {
+        found.textContent = '查詢中…';
+        api('lookupDoi', doiIn.value).then(function (p) {
+          found.textContent = '';
+          add(found, h('div', { class: 'msg ok' }, p.year + '　' + p.title, h('br'), p.journal), btn('就是這篇，加入', function () {
+            st.extra.push(p); drawPubs(); doiIn.value = ''; found.textContent = ''; addBox.hidden = true;
+          }, 'primary'));
+        }).catch(function (e) { found.textContent = ''; add(found, h('div', { class: 'msg bad' }, String(e.message || e).replace(/^Exception: /, ''))); });
+      }, 'primary'), btn('取消', function () { addBox.hidden = true; found.textContent = ''; })));
+    var confirmBtn = t.orcid ? btn('這是我的 ORCID，論文清單正確', function () {
+      st.confirm = !st.confirm;
+      confirmBtn.textContent = st.confirm ? '✓ 已確認（再按一次取消）' : '這是我的 ORCID，論文清單正確';
+      confirmBtn.className = st.confirm ? 'primary' : '';
+    }) : null;
+    add(root, h('section', { class: 'card' }, h('h2', null, '網站上的論文'),
+      h('p', { class: 'hint' }, '論文每週一自動從 ORCID 更新。' + (t.orcid ? '您的 ORCID：' + t.orcid + (t.confirmed ? '（' + t.confirmed + ' 確認過）' : '') : '還沒有 ORCID，可以在上面「聯絡與連結」填。')),
+      pubBox, h('div', { class: 'row', style: 'margin-top:12px' }, confirmBtn, btn('＋ 少了一篇', function () { addBox.hidden = false; doiIn.focus(); })), addBox));
+
+    // 實驗室照片
+    var labBox = h('div', { class: 'thumbs' });
+    function drawLab() {
+      labBox.textContent = '';
+      t.lab_photos.forEach(function (x) {
+        var off = !!st.labRemove[x.file];
+        add(labBox, h('figure', { class: off ? 'off' : '' }, h('img', { src: x.url, alt: x.caption }), h('figcaption', null, off ? h('span', { class: 'tag del' }, '將刪除') : null, x.caption),
+          btn(off ? '復原' : '刪除', function () { if (off) delete st.labRemove[x.file]; else st.labRemove[x.file] = true; drawLab(); }, off ? 'small' : 'small danger')));
+      });
+      st.labAdd.forEach(function (x, i) {
+        var cap = h('input', { value: x.caption, placeholder: '照片說明（一句話）', on: { input: function () { x.caption = cap.value; } } });
+        var cr = h('input', { value: x.credit, placeholder: '拍攝者（選填）', on: { input: function () { x.credit = cr.value; } } });
+        add(labBox, h('figure', null, h('img', { src: x.image, alt: '新照片' }), h('span', { class: 'tag add' }, '將新增'), cap, cr,
+          btn('不要這張', function () { st.labAdd.splice(i, 1); drawLab(); }, 'small')));
+      });
+    }
+    drawLab();
+    add(root, h('section', { class: 'card' }, h('h2', null, '實驗室照片'), h('p', { class: 'hint' }, '新增的照片請寫一句說明；學名會自動變斜體。'),
+      labBox, h('div', { style: 'margin-top:12px' }, btn('＋ 新增實驗室照片', function () {
+        pickImage(function (d) { st.labAdd.push({ image: d, caption: '', credit: '', year: today().slice(0, 4) }); drawLab(); });
+      }))));
+
+    // 送出
+    add(root, btn(ME.admin ? '直接更新網站' : '送出，請系辦更新', function (ev) {
+      var payload = { titleBase: st.titleBase, titleExtra: st.titleExtra, expertise: st.expertise, ext: st.ext, website: st.website,
+        orcid: st.orcid, google_scholar: st.google_scholar, confirm: st.confirm, exclude: Object.keys(st.exclude), extra: st.extra,
+        photo: st.photo, labAdd: st.labAdd, labRemove: Object.keys(st.labRemove) };
+      for (var i = 0; i < st.labAdd.length; i++) if (!st.labAdd[i].caption.trim()) { flash('新的實驗室照片請寫一句說明。', true); return; }
+      ev.target.disabled = true; ev.target.textContent = '送出中…';
+      api('submitTeacherEdit', t.slug, payload).then(function (r) {
+        show(h('div', { class: 'card' }, h('h2', null, r.done ? '已經更新網站' : '已送出，謝謝！'),
+          h('p', null, r.done ? '幾分鐘後網站就會換成新的內容。' : '系辦核可後，幾分鐘內就會出現在網站上，核可時會寄信通知您。'),
+          h('ul', { class: 'sum' }, r.summary.map(function (s) { return h('li', null, s); })),
+          btn(onBehalf ? '回到老師名單' : '回到我的資料', function () { go(onBehalf ? 'teachers' : 'mine'); }, 'primary')));
+      }).catch(function (e) { ev.target.disabled = false; ev.target.textContent = ME.admin ? '直接更新網站' : '送出，請系辦更新'; fail(e); });
+    }, 'primary big'));
+    add(root, h('p', { class: 'hint', style: 'text-align:center;margin-top:10px' }, '送出前網站不會有任何變化。'));
+    show(root);
+  }
+
+  // ---------------------------------------------------------------- 系辦：待核可
+  function pendingView() {
+    loading('正在讀取待核可的修改…');
+    api('listPending').then(drawPending).catch(fail);
+  }
+  function drawPending(list) {
+    var root = h('div');
+    if (!list.length) add(root, h('div', { class: 'card' }, h('h2', null, '目前沒有待核可的修改'), h('p', { class: 'hint' }, '老師送出修改時，系統會寄信通知您。')));
+    list.forEach(function (x) {
+      var reason = h('input', { placeholder: '退回原因（會寄給老師，可空著）' });
+      var rejBox = h('div', { hidden: true }, field('退回原因', reason), h('div', { class: 'row', style: 'margin-top:8px' },
+        btn('確定退回', function () { loading(); api('reject', x.id, reason.value).then(function (l) { flash('已退回，並寄信給 ' + x.name + ' 老師。'); drawPending(l); }).catch(fail); }, 'danger'),
+        btn('取消', function () { rejBox.hidden = true; })));
+      add(root, h('section', { class: 'card' }, h('h2', null, x.name + ' 老師的修改'),
+        h('p', { class: 'hint' }, new Date(x.at).toLocaleString('zh-TW', { timeZone: 'Asia/Taipei' }) + '　由 ' + x.by + ' 送出'),
+        x.photo ? h('img', { class: 'avatar', src: x.photo, alt: '新的大頭照' }) : null,
+        h('ul', { class: 'sum' }, x.summary.map(function (s) { return h('li', null, s); })),
+        h('div', { class: 'row' },
+          btn('核可上線', function () { loading('正在更新網站…'); api('approve', x.id).then(function (l) { flash('已核可，' + x.name + ' 老師的資料幾分鐘後會更新。'); drawPending(l); }).catch(fail); }, 'primary'),
+          btn('退回', function () { rejBox.hidden = false; reason.focus(); }, 'danger')), rejBox));
+    });
+    show(root);
+  }
+
+  // ---------------------------------------------------------------- 系辦：老師名單
+  function teachersView() {
+    loading('正在讀取老師名單…');
+    api('listTeachers').then(drawTeachers).catch(fail);
+  }
+  function drawTeachers(d) {
+    var root = h('div');
+    var addBox = newTeacherForm(d);
+    add(root, h('div', { class: 'row', style: 'margin-bottom:16px' }, btn('＋ 新增老師', function () { addBox.hidden = false; }, 'primary')), addBox);
+    d.groups.forEach(function (g) {
+      var sec = h('section', { class: 'card' }, h('h2', null, g.name));
+      d.faculty.filter(function (f) { return f.group === g.id; }).forEach(function (f) {
+        var login = h('input', { value: f.logins.join(', '), placeholder: '學校 Google 帳號，例如 abc@go.thu.edu.tw' });
+        var loginBox = h('div', { hidden: true, style: 'flex-basis:100%' },
+          h('p', { class: 'hint' }, '沒有設定時，系統會用系網 Email（' + (f.email || '無') + '）@ 前面的帳號比對。'), field('登入帳號（多個用逗號分開）', login),
+          h('div', { class: 'row', style: 'margin-top:8px' }, btn('儲存', function () { loading(); api('setLogin', f.slug, login.value).then(function (r) { flash('已設定 ' + f.name + ' 老師的登入帳號。'); drawTeachers(r); }).catch(fail); }, 'primary'),
+            btn('取消', function () { loginBox.hidden = true; })));
+        add(sec, h('div', { class: 'person', style: 'flex-wrap:wrap' },
+          h('img', { src: f.photo || null, alt: '' }), h('div', { class: 'who' }, f.name, h('small', null, f.title + (f.logins.length ? '｜登入：' + f.logins.join(', ') : ''))),
+          h('div', { class: 'actions' },
+            btn('代為修改', function () { go('mine', f.slug); }, 'small'),
+            btn('登入帳號', function () { loginBox.hidden = !loginBox.hidden; }, 'small'),
+            btn('寄登入連結', function (ev) { ev.target.disabled = true; api('sendLoginLink', f.slug).then(function (m) { flash(m); ev.target.disabled = false; }).catch(function (e) { ev.target.disabled = false; fail(e); }); }, 'small'),
+            btn('改為退休', function () {
+              if (!confirm('確定把 ' + f.name + ' 老師改列「退休教師」嗎？個人頁會從專任師資移除。')) return;
+              loading(); api('retireTeacher', f.slug).then(function (r) { flash(f.name + ' 老師已改列退休教師。'); drawTeachers(r); }).catch(fail);
+            }, 'small danger')), loginBox));
+      });
+      add(root, sec);
+    });
+    var rsec = h('section', { class: 'card' }, h('h2', null, '退休教師'), h('p', { class: 'hint' }, '師長過世時，按「移到懷念師長」。'));
+    d.retired.forEach(function (r) {
+      var yrs = h('input', { placeholder: '生卒年，例如 1930–2020（選填）' });
+      var tri = h('textarea', { placeholder: '紀念文字（選填）', style: 'min-height:100px' });
+      var box = h('div', { hidden: true, style: 'flex-basis:100%' }, field('生卒年', yrs), field('紀念文字', tri), h('div', { class: 'row', style: 'margin-top:8px' },
+        btn('確定移到懷念師長', function () { loading(); api('memorialize', r.id, yrs.value, tri.value).then(function (x) { flash('已把 ' + r.name + ' 老師移到懷念師長。'); drawTeachers(x); }).catch(fail); }, 'primary'),
+        btn('取消', function () { box.hidden = true; })));
+      add(rsec, h('div', { class: 'person', style: 'flex-wrap:wrap' }, h('div', { class: 'who' }, r.name, h('small', null, r.title)),
+        btn('移到懷念師長', function () { box.hidden = !box.hidden; }, 'small'), box));
+    });
+    add(root, rsec);
+    show(root);
+  }
+  function newTeacherForm(d) {
+    var f = { name: h('input'), name_en: h('input', { placeholder: '例如 Mei-Ling Wang' }), email: h('input', { type: 'email', placeholder: '系網上顯示的 Email' }),
+      ext: h('input'), exp: h('input', { placeholder: '用頓號分開，例如：生態學、鳥類學' }),
+      title: h('select', null, d.titles.map(function (x) { return h('option', { value: x }, x); })),
+      group: h('select', null, d.groups.map(function (g) { return h('option', { value: g.id }, g.name); })) };
+    var box = h('section', { class: 'card', hidden: true }, h('h2', null, '新增老師'),
+      field('中文姓名', f.name), field('英文姓名', f.name_en), field('職稱', f.title), field('組別', f.group), field('Email', f.email), field('分機（選填）', f.ext), field('專長（選填）', f.exp),
+      h('p', { class: 'hint' }, '新增後會自動產生個人頁；照片、ORCID 可以請老師自己登入補上。'),
+      h('div', { class: 'row' }, btn('新增', function () {
+        loading();
+        api('addTeacher', { name: f.name.value, name_en: f.name_en.value, title: f.title.value, group: f.group.value, email: f.email.value, ext: f.ext.value,
+          expertise: f.exp.value.split(/[、,，;；]/).map(function (s) { return s.trim(); }).filter(String) })
+          .then(function (r) { flash('已新增 ' + f.name.value + ' 老師，幾分鐘後網站會出現個人頁。'); drawTeachers(r); }).catch(function (e) { fail(e); drawTeachers(d); });
+      }, 'primary'), btn('取消', function () { box.hidden = true; })));
+    return box;
+  }
+
+  // ---------------------------------------------------------------- 系辦：發公告
+  function newsView() {
+    loading();
+    api('newsCategories').then(function (cats) {
+      var f = {
+        category: h('select', null, cats.map(function (c) { return h('option', { value: c.id }, c.name); })),
+        title: h('input', { placeholder: '例如：115 學年度碩士班甄試放榜' }), date: h('input', { type: 'date', value: today() }),
+        deadline: h('input', { type: 'date' }), event_date: h('input', { type: 'date' }), speaker: h('input', { placeholder: '例如：王小明 教授（台大生科系）' }),
+        body: h('textarea', { placeholder: '每一段換一行' }), pinned: h('input', { type: 'checkbox' }),
+        linkLabel: h('input', { placeholder: '例如：報名表單' }), linkUrl: h('input', { placeholder: 'https://' })
+      };
+      var images = [];
+      var seminarOnly = h('div', null, field('演講日期', f.event_date), field('演講者', f.speaker));
+      function syncCat() { seminarOnly.hidden = f.category.value !== 'seminar'; }
+      f.category.addEventListener('change', syncCat); syncCat();
+      var imgBox = h('div', { class: 'thumbs' });
+      function drawImgs() {
+        imgBox.textContent = '';
+        images.forEach(function (x, i) {
+          var alt = h('input', { value: x.alt, placeholder: '圖片說明', on: { input: function () { x.alt = alt.value; } } });
+          add(imgBox, h('figure', null, h('img', { src: x.image, alt: '' }), alt, btn('不要這張', function () { images.splice(i, 1); drawImgs(); }, 'small')));
+        });
+      }
+      show(h('section', { class: 'card' }, h('h2', null, '發一則公告'),
+        field('類別', f.category), field('標題', f.title), field('公告日期', f.date), field('截止日（選填，過期會自動標示「已截止」）', f.deadline), seminarOnly,
+        field('內文', f.body), h('label', null, f.pinned, '置頂'),
+        field('附上連結的文字（選填）', f.linkLabel), field('連結網址（選填）', f.linkUrl),
+        h('label', null, '照片（最多 4 張）'), imgBox, btn('＋ 加照片', function () { if (images.length >= 4) return flash('最多 4 張照片。', true); pickImage(function (d) { images.push({ image: d, alt: '' }); drawImgs(); }); }),
+        h('div', { style: 'margin-top:16px' }, btn('發布到網站', function (ev) {
+          ev.target.disabled = true; ev.target.textContent = '發布中…';
+          api('postNews', { category: f.category.value, title: f.title.value, date: f.date.value, deadline: f.deadline.value,
+            event_date: f.category.value === 'seminar' ? f.event_date.value : '', speaker: f.category.value === 'seminar' ? f.speaker.value : '',
+            body: f.body.value, pinned: f.pinned.checked, linkLabel: f.linkLabel.value, linkUrl: f.linkUrl.value, images: images })
+            .then(function (r) {
+              show(h('div', { class: 'card' }, h('h2', null, '公告已發布'), h('p', null, '幾分鐘後會出現在網站上：'), h('p', null, h('a', { href: r.url, target: '_blank', rel: 'noopener' }, r.url)),
+                btn('再發一則', function () { go('news'); }, 'primary')));
+            }).catch(function (e) { ev.target.disabled = false; ev.target.textContent = '發布到網站'; fail(e); });
+        }, 'primary big'))));
+    }).catch(fail);
+  }
+
+  // ---------------------------------------------------------------- 系辦：首頁圖片
+  function homeView() {
+    loading();
+    api('listHomeImages').then(drawHome).catch(fail);
+  }
+  function drawHome(list) {
+    var box = h('div', { class: 'thumbs' });
+    list.forEach(function (x) {
+      add(box, h('figure', null, h('img', { src: x.url || null, alt: x.label }), h('figcaption', null, h('span', { class: 'tag add' }, x.kind), x.label),
+        btn('換這張', function () { pickImage(function (d) { loading('正在換圖…'); api('replaceHomeImage', x.id, d).then(function (l) { flash('已換好「' + x.label + '」，幾分鐘後網站會更新。'); drawHome(l); }).catch(fail); }); }, 'small')));
+    });
+    show(h('section', { class: 'card' }, h('h2', null, '首頁圖片'), h('p', { class: 'hint' }, '按「換這張」選新照片；橫式照片效果最好。'), box));
+  }
+
+  // ---------------------------------------------------------------- 管理員
+  function adminsView() {
+    loading();
+    api('listAdmins').then(drawAdmins).catch(fail);
+  }
+  function drawAdmins(d) {
+    var sec = h('section', { class: 'card' }, h('h2', null, '系辦管理員'),
+      h('p', { class: 'hint' }, '管理員可以核可修改、發公告、管理老師名單，按下去就會直接改到網站。' + (d.canEdit ? '' : '只有網站擁有者能新增或移除管理員。')),
+      h('div', { class: 'person' }, h('div', { class: 'who' }, d.owner, h('small', null, '網站擁有者（一定是管理員）'))));
+    d.admins.forEach(function (a) {
+      add(sec, h('div', { class: 'person' }, h('div', { class: 'who' }, a),
+        d.canEdit ? btn('移除', function () { if (confirm('確定移除 ' + a + ' 的管理員權限？')) api('removeAdmin', a).then(drawAdmins).catch(fail); }, 'small danger') : null));
+    });
+    if (d.canEdit) {
+      var inp = h('input', { type: 'email', placeholder: 'abc@go.thu.edu.tw' });
+      add(sec, field('新增管理員的學校帳號', inp), h('div', { style: 'margin-top:8px' }, btn('新增管理員', function () { api('addAdmin', inp.value).then(function (r) { flash('已新增管理員。'); drawAdmins(r); }).catch(fail); }, 'primary')));
+    }
+    show(sec);
+  }
+
+  // ---------------------------------------------------------------- 擁有者第一次設定
+  function setupView() {
+    var f = { repo: h('input', { placeholder: 'HILOm0318/thu-biology-site' }), branch: h('input', { value: 'main' }),
+      siteBase: h('input', { placeholder: 'https://hilom0318.github.io/thu-biology-site/' }), token: h('input', { type: 'password', autocomplete: 'off' }),
+      domains: h('input', { value: 'go.thu.edu.tw,thu.edu.tw' }) };
+    show(h('section', { class: 'card' }, h('h2', null, '第一次設定（只有您看得到）'),
+      h('p', { class: 'hint' }, '照 editor/README.md 的步驟取得 GitHub 金鑰後填在這裡。金鑰只存在這個 Apps Script 裡。'),
+      field('GitHub 專案（帳號/專案名稱）', f.repo), field('分支', f.branch), field('網站網址', f.siteBase), field('GitHub 金鑰', f.token), field('允許登入的網域', f.domains),
+      h('div', { style: 'margin-top:16px' }, btn('儲存並測試', function () {
+        api('saveSetup', { repo: f.repo.value, branch: f.branch.value, siteBase: f.siteBase.value, token: f.token.value, domains: f.domains.value })
+          .then(function () { flash('設定完成，連線成功。'); start(); }).catch(fail);
+      }, 'primary big'))));
+  }
+
+  // ---------------------------------------------------------------- 示範版（測試站用，資料只存在這個瀏覽器分頁）
+  var MOCK = null;
+  if (DEMO) {
+    var P = JSON.parse(JSON.stringify(DEMO.people)), PUB = DEMO.publications.by_teacher, base = DEMO.base || '/';
+    var TITLES = ['教授', '副教授', '助理教授', '講師', '特聘教授', '終身特聘教授', '講座教授'];
+    var pending = [], admins = ['office@go.thu.edu.tw'], who = { slug: P.faculty[0].slug, admin: false };
+    var photo = function (key, src) {
+      var ex = ['.jpg', '.jpeg', '.png', '.webp', '.gif'].filter(function (x) { return DEMO.local_img.indexOf(key + x) >= 0; })[0];
+      return ex ? base + 'assets/img/' + key + ex : (/^https?:/.test(src || '') ? src : '');
+    };
+    var fac = function (s) { return P.faculty.filter(function (f) { return f.slug === s; })[0]; };
+    var view = function (f) {
+      var sch = f.scholar || {}, i = f.title.indexOf('兼'), ex = (sch.exclude_doi || []).map(function (d) { return d.toLowerCase(); });
+      var pubs = (PUB[f.slug] || []).filter(function (p) { return !p.doi || ex.indexOf(p.doi.toLowerCase()) < 0; });
+      return { slug: f.slug, name: f.name, title: f.title, titleBase: i > 0 ? f.title.slice(0, i) : f.title, titleExtra: i > 0 ? f.title.slice(i + 1) : '', titles: TITLES,
+        expertise: f.expertise || [], ext: f.ext || '', website: f.website || '', orcid: sch.orcid || '', google_scholar: sch.google_scholar || '', confirmed: sch.confirmed || '',
+        photo: photo(f.slug, f.photo || f.photo_source),
+        lab_photos: (f.lab_photos || []).map(function (x) { return { file: x.file, caption: x.caption, url: base + 'assets/img/lab/' + x.file }; }),
+        pubs: pubs.slice(0, 30) };
+    };
+    var summarize = function (f, e) {
+      var v = view(f), s = [], t = e.titleBase + (e.titleExtra ? '兼' + e.titleExtra.replace(/^兼/, '') : '');
+      if (t !== f.title) s.push('職稱：' + f.title + ' → ' + t);
+      if (e.expertise.join('、') !== (f.expertise || []).join('、')) s.push('專長：' + (f.expertise || []).join('、') + ' → ' + e.expertise.join('、'));
+      if (e.ext !== v.ext) s.push('分機：' + (v.ext || '（空白）') + ' → ' + (e.ext || '（空白）'));
+      if (e.website !== v.website) s.push('實驗室網站：' + (e.website || '（空白）'));
+      if (e.orcid !== v.orcid) s.push('ORCID：' + (e.orcid || '（空白）'));
+      if (e.google_scholar !== v.google_scholar) s.push('Google Scholar：' + (e.google_scholar || '（移除）'));
+      if (e.confirm) s.push('確認 ORCID 與論文清單正確');
+      e.exclude.forEach(function (d) { var p = v.pubs.filter(function (x) { return x.doi === d; })[0]; s.push('移除不是自己的論文：' + (p ? p.year + ' ' + p.title : d)); });
+      e.extra.forEach(function (x) { s.push('補上論文：' + x.year + ' ' + x.title); });
+      if (e.photo) s.push('換大頭照');
+      e.labRemove.forEach(function (x) { s.push('刪除實驗室照片：' + x); });
+      e.labAdd.forEach(function (x) { s.push('新增實驗室照片：' + x.caption); });
+      if (!s.length) throw new Error('沒有偵測到任何修改。');
+      return s;
+    };
+    MOCK = {
+      getMe: function () { var f = who.slug && fac(who.slug); return { email: who.admin ? 'office@go.thu.edu.tw' : (f ? f.email.replace('@thu.edu.tw', '@go.thu.edu.tw') : ''), owner: false, admin: who.admin, slug: who.admin ? '' : who.slug, name: f && !who.admin ? f.name : '', configured: true }; },
+      getTeacher: function (s) { return view(fac(s || who.slug)); },
+      lookupDoi: function (doi) {
+        doi = String(doi).trim().replace(/^https?:\/\/(dx\.)?doi\.org\//i, '');
+        if (!/^10\.\d{4,9}\/\S+$/.test(doi)) throw new Error('DOI 看起來不對，應該像 10.1038/s41467-022-30165-2。');
+        return { doi: doi, year: 2026, date: '2026-01-01', title: '（示範版不會真的查詢）' + doi + ' 的論文標題', journal: '期刊名稱' };
+      },
+      submitTeacherEdit: function (s, e) {
+        var f = fac(s), sum = summarize(f, e);
+        if (who.admin) return { done: true, summary: sum };
+        pending.push({ id: String(Date.now()), at: new Date().toISOString(), by: MOCK.getMe().email, name: f.name, slug: s, summary: sum, photo: e.photo });
+        return { done: false, summary: sum };
+      },
+      listPending: function () { return pending.slice(); },
+      approve: function (id) { pending = pending.filter(function (x) { return x.id !== id; }); return pending.slice(); },
+      reject: function (id) { return MOCK.approve(id); },
+      listTeachers: function () {
+        return { groups: P.groups, titles: TITLES, faculty: P.faculty.map(function (f) { return { slug: f.slug, name: f.name, title: f.title, group: f.group, email: f.email, logins: [], photo: photo(f.slug, f.photo || f.photo_source) }; }),
+          retired: (P.retired || []).map(function (r) { return { id: r.id, name: r.name, title: r.title }; }) };
+      },
+      addTeacher: function (x) { if (!x.name || !x.name_en) throw new Error('請填中文和英文姓名。'); P.faculty.push({ name: x.name, name_en: x.name_en, slug: x.name_en.toLowerCase().replace(/\W+/g, '-'), title: x.title, group: x.group, expertise: x.expertise, email: x.email, scholar: {} }); return MOCK.listTeachers(); },
+      retireTeacher: function (s) { var f = fac(s); P.faculty = P.faculty.filter(function (x) { return x.slug !== s; }); P.retired.push({ id: 'retired-new', name: f.name, title: f.title }); return MOCK.listTeachers(); },
+      memorialize: function (id) { P.retired = P.retired.filter(function (x) { return x.id !== id; }); return MOCK.listTeachers(); },
+      setLogin: function () { return MOCK.listTeachers(); },
+      sendLoginLink: function (s) { return '示範版：正式版會寄信給 ' + fac(s).name + ' 老師'; },
+      newsCategories: function () { return DEMO.news_categories; },
+      postNews: function (x) { if (!x.title) throw new Error('請填公告標題。'); if (!x.body.trim()) throw new Error('請填公告內文。'); return { id: 'demo', url: base + 'news.html' }; },
+      listHomeImages: function () {
+        return DEMO.site.hero_slides.map(function (x) { return { id: x.id, kind: '首頁輪播', label: x.caption || x.id, url: photo(x.id, x.image_source) }; })
+          .concat(DEMO.site.quick_links.map(function (x) { return { id: x.id, kind: '快捷入口', label: x.label || x.id, url: photo(x.id, x.image_source) }; }));
+      },
+      replaceHomeImage: function () { return MOCK.listHomeImages(); },
+      listAdmins: function () { return { owner: 'owner@go.thu.edu.tw', admins: admins.slice(), canEdit: true }; },
+      addAdmin: function (e) { if (!/^[^@\s]+@[^@\s]+$/.test(e)) throw new Error('Email 格式不對。'); admins.push(e); return MOCK.listAdmins(); },
+      removeAdmin: function (e) { admins = admins.filter(function (x) { return x !== e; }); return MOCK.listAdmins(); }
+    };
+    var pick = h('select', { on: { change: function () { var v = pick.value; who = v === '__admin' ? { slug: '', admin: true } : { slug: v, admin: false }; start(); } } },
+      h('option', { value: '__admin' }, '系辦管理員'), P.faculty.map(function (f) { return h('option', { value: f.slug, selected: f.slug === who.slug }, f.name + ' 老師'); }));
+    add(document.getElementById('demo'), h('div', { class: 'demo' }, h('strong', null, '示範版：'), '可以隨意按，修改只存在這個分頁，不會改到網站，也不會寄信。',
+      field('試用身分', pick)));
+  }
+
+  start();
+})();
+</script>
+</body>
+</html>

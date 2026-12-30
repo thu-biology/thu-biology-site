@@ -39,6 +39,29 @@ PROJECTS = load("projects") if (DATA / "projects.json").exists() else {}
 PUB_N = load("publications").get("counts", {})
 
 
+def _apply_scholar_edits():
+    """老師在編輯頁按「不是我的」或補上論文後，不必等每週論文更新：建置時直接套用 exclude_doi 與 extra"""
+    norm = lambda d: re.sub(r"^https?://(dx\.)?doi\.org/", "", str(d or "").strip().lower())
+    since = date.today().year - 5
+    for f in PEOPLE["faculty"]:
+        sch, slug = f.get("scholar", {}), f["slug"]
+        excl = {norm(d) for d in sch.get("exclude_doi", [])}
+        cur = PUBS.get(slug, [])
+        have = {norm(i.get("doi")) for i in cur if i.get("doi")}
+        add = [dict(x) for x in sch.get("extra", []) if norm(x.get("doi")) not in have and norm(x.get("doi")) not in excl
+               and int(x.get("year") or 0) >= since]
+        keep = [i for i in cur if not (i.get("doi") and norm(i["doi"]) in excl)]
+        if len(keep) == len(cur) and not add:
+            continue
+        removed = len(cur) - len(keep)
+        PUBS[slug] = sorted(keep + add, key=lambda i: (i.get("date") or str(i.get("year") or "")), reverse=True)
+        if slug in PUB_N:
+            PUB_N[slug] = max(0, PUB_N[slug] - removed + len(add))
+
+
+_apply_scholar_edits()
+
+
 def npubs(slug):
     """近五年論文總數"""
     return PUB_N[slug] if slug in PUB_N else len(PUBS.get(slug, []))
@@ -387,7 +410,8 @@ def highlights_html(home=True):
     show = H.get("show_per_group", 3)
     for g in PEOPLE["groups"]:
         cards = ""
-        gi = [x for x in H["items"] if x["group"] == g["id"]]
+        # 老師退休、改列懷念師長後，她／他的研究亮點不再顯示（系網編輯頁按「改為退休」時不會壞掉建置）
+        gi = [x for x in H["items"] if x["group"] == g["id"] and x["teacher"] in fac]
         if not home:  # 研究成果頁：依師資順序列出全部
             order = [f["slug"] for f in PEOPLE["faculty"]]
             gi.sort(key=lambda x: order.index(x["teacher"]) if x["teacher"] in order else 99)
@@ -418,7 +442,7 @@ def highlights_html(home=True):
 <p class="hl-skill-h">在這個實驗室你會學到</p><ul class="tags">{skills}</ul>
 <p class="hl-cite"><a href="https://doi.org/{e(pp['doi'])}" target="_blank" rel="noopener noreferrer">{rich(pp['title'])}</a>　<em>{e(pp['journal'])}</em> {e(pp['year'])}</p></div></article>"""
         groups += f'<div class="hl-group"><h3 class="hl-gh hl-gh-{e(g["id"])}">{e(g["name"])}</h3><div class="hl-grid">{cards}</div></div>'
-    n_labs = len({x["teacher"] for x in H["items"]})
+    n_labs = len({x["teacher"] for x in H["items"] if x["teacher"] in {f["slug"] for f in PEOPLE["faculty"]}})
     ctrl = (f'<div class="pub-ctrl hl-ctrl"><button type="button" class="hl-next">換一批</button>'
             f'<button type="button" class="hl-pause" aria-pressed="false">暫停輪播</button>'
             f'<a class="more" href="{href("research", "highlights")}">看全部 {len(H["items"])} 篇</a></div>'
@@ -1312,6 +1336,19 @@ if(t)location.replace("{BASE_PATH}"+t);}})();</script></body></html>""", encodin
                                     + "ErrorDocument 404 /404.html\n", encoding="utf-8")
 
 
+def write_editor_demo():
+    app = ROOT / "editor/App.html"
+    if not app.exists():
+        return
+    demo = {"people": PEOPLE, "publications": {"by_teacher": PUBS}, "site": {"hero_slides": SITE.get("hero_slides", []),
+            "quick_links": SITE.get("quick_links", [])}, "news_categories": NEWS.get("categories", []),
+            "local_img": sorted(x.name for x in (ROOT / "assets/img").iterdir() if x.is_file()) if (ROOT / "assets/img").exists() else [],
+            "base": BASE_PATH}
+    data = json.dumps(demo, ensure_ascii=False).replace("</", "<\\/")
+    html = app.read_text(encoding="utf-8").replace("<!--DEMO-DATA-->", f"<script>window.DEMO_DATA={data};</script>", 1)
+    (DIST / "editor-demo.html").write_text(html, encoding="utf-8")
+
+
 def build():
     css = (ROOT / "assets/style.css").read_text(encoding="utf-8")
     js = (ROOT / "assets/site.js").read_text(encoding="utf-8")
@@ -1351,6 +1388,8 @@ def build():
     html = (head("首頁", f"<style>{css}</style>", "index", preview=True)
             + f'<body class="preview">{secs}{footer()}<script>window.PREVIEW=true;{js}</script></body></html>')
     (DIST / "preview.html").write_text(html, encoding="utf-8")
+    if STAGING:  # 測試站才放「老師編輯頁」的示範版（資料只在瀏覽器裡改，不會送出）
+        write_editor_demo()
     print(f"完成：{len(pages)} 頁 → {DIST}/（另有 preview.html、sitemap.xml、robots.txt、404.html、.htaccess）")
 
 

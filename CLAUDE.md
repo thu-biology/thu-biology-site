@@ -30,6 +30,7 @@
 | 研究亮點（介紹文字、示意圖） | `data/pages.json` → `highlights.items`；插畫放 `assets/figures/<id>-art.svg`（`figure` 欄位指向它），沒有插畫時依 `figure_spec` 自動產生流程圖 |
 | 教學助教 | `data/people.json` → `assistants` |
 | 招生常見問題 | `data/pages.json` → `admissions.faq` |
+| 老師自己更新資料的網頁、系辦管理（核可、發公告、老師名單） | `editor/`（Google Apps Script，說明見 `editor/README.md`）；測試站另有示範版 `editor-demo.html` |
 | 學名斜體（論文標題、研究亮點、消息等出現新的學名） | `data/scinames.json`：完整學名加到 `names`，單獨出現的屬名加到 `genera`；顯示時自動斜體，每週重算論文也會維持 |
 
 ## 照片總覽
