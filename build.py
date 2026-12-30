@@ -1336,19 +1336,6 @@ if(t)location.replace("{BASE_PATH}"+t);}})();</script></body></html>""", encodin
                                     + "ErrorDocument 404 /404.html\n", encoding="utf-8")
 
 
-def write_editor_demo():
-    app = ROOT / "editor/App.html"
-    if not app.exists():
-        return
-    demo = {"people": PEOPLE, "publications": {"by_teacher": PUBS}, "site": {"hero_slides": SITE.get("hero_slides", []),
-            "quick_links": SITE.get("quick_links", [])}, "news_categories": NEWS.get("categories", []),
-            "local_img": sorted(x.name for x in (ROOT / "assets/img").iterdir() if x.is_file()) if (ROOT / "assets/img").exists() else [],
-            "base": BASE_PATH}
-    data = json.dumps(demo, ensure_ascii=False).replace("</", "<\\/")
-    html = app.read_text(encoding="utf-8").replace("<!--DEMO-DATA-->", f"<script>window.DEMO_DATA={data};</script>", 1)
-    (DIST / "editor-demo.html").write_text(html, encoding="utf-8")
-
-
 def build():
     css = (ROOT / "assets/style.css").read_text(encoding="utf-8")
     js = (ROOT / "assets/site.js").read_text(encoding="utf-8")
@@ -1388,8 +1375,6 @@ def build():
     html = (head("首頁", f"<style>{css}</style>", "index", preview=True)
             + f'<body class="preview">{secs}{footer()}<script>window.PREVIEW=true;{js}</script></body></html>')
     (DIST / "preview.html").write_text(html, encoding="utf-8")
-    if STAGING:  # 測試站才放「老師編輯頁」的示範版（資料只在瀏覽器裡改，不會送出）
-        write_editor_demo()
     print(f"完成：{len(pages)} 頁 → {DIST}/（另有 preview.html、sitemap.xml、robots.txt、404.html、.htaccess）")
 
 
