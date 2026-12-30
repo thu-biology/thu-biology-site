@@ -3,9 +3,11 @@
  *
  * 運作方式
  * - 老師用學校 Google 帳號登入（部署時設定「網域內的使用者」才能開），只能看到、改到自己的資料。
- * - 老師送出的修改先存在雲端硬碟的暫存資料夾，系辦按「核可」後才寫進 GitHub 的 data/*.json，
- *   GitHub Actions 再自動重建網站。
- * - 系辦管理員可以核可／退回、管理老師名單、發公告、換首頁圖片；管理員名單只有部署者（擁有者）能改。
+ * - 這個工具不放在系網上；系網只接收它寫進 GitHub 的資料。
+ * - 三種角色：老師（只能改自己）、系辦（可以準備公告、老師名單、首頁圖片等修改）、審核者。
+ *   老師和系辦送出的修改都先存在雲端硬碟的暫存資料夾，寄信通知審核者；審核者按「核可」後才寫進
+ *   GitHub 的 data/*.json，GitHub Actions 再自動重建網站；按「退回」會寄信通知送出的人。
+ * - 審核者預設只有部署者（擁有者）；審核者與系辦名單只有擁有者能改。審核者自己做的修改直接上線。
  *
  * 安裝步驟見 editor/README.md。所有資料檢查都在這裡（伺服器端）做，網頁上的按鈕只是介面。
  */
@@ -48,10 +50,18 @@ function ownerEmail_() { return String(Session.getEffectiveUser().getEmail() || 
 
 function isOwner_(email) { return !!email && email === ownerEmail_(); }
 
-function isAdmin_(email) {
-  if (!email) return false;
-  return isOwner_(email) || jsonProp_('ADMINS', []).indexOf(email) >= 0;
+/** 審核者：擁有者一定是，其他人由擁有者加入 */
+function reviewers_() {
+  var a = jsonProp_('REVIEWERS', []).slice();
+  var o = ownerEmail_();
+  if (o && a.indexOf(o) < 0) a.unshift(o);
+  return a;
 }
+
+function isReviewer_(email) { return !!email && reviewers_().indexOf(email) >= 0; }
+
+/** 系辦：可以打開管理區、送出修改，但要審核者核可才上線 */
+function isStaff_(email) { return !!email && (isReviewer_(email) || jsonProp_('STAFF', []).indexOf(email) >= 0); }
 
 function domainOk_(email) {
   var d = email.split('@')[1] || '';
@@ -81,9 +91,15 @@ function requireUser_() {
   return email;
 }
 
-function requireAdmin_() {
+function requireStaff_() {
   var email = requireUser_();
-  if (!isAdmin_(email)) throw new Error('這個功能只有系辦管理員能用。');
+  if (!isStaff_(email)) throw new Error('這個功能只有系辦能用。');
+  return email;
+}
+
+function requireReviewer_() {
+  var email = requireUser_();
+  if (!isReviewer_(email)) throw new Error('只有審核者能核可或退回。');
   return email;
 }
 
@@ -231,19 +247,13 @@ function notify_(to, subject, body) {
   } catch (e) { console.warn('寄信失敗：' + e); }
 }
 
-function adminEmails_() {
-  var a = jsonProp_('ADMINS', []).slice();
-  if (a.indexOf(ownerEmail_()) < 0) a.push(ownerEmail_());
-  return a;
-}
-
-function appUrl_() { try { return ScriptApp.getService().getUrl(); } catch (e) { return ''; } }
+function appUrl_(tab) { try { return ScriptApp.getService().getUrl() + (tab ? '?tab=' + tab : ''); } catch (e) { return ''; } }
 
 // ------------------------------------------------------------------ 給網頁用：我是誰
 function getMe() {
   var email = myEmail_();
   var c = cfg_();
-  var res = { email: email, owner: isOwner_(email), admin: isAdmin_(email), slug: '', name: '', configured: !!(c.token && c.repo) };
+  var res = { email: email, owner: isOwner_(email), staff: isStaff_(email), reviewer: isReviewer_(email), slug: '', name: '', configured: !!(c.token && c.repo) };
   if (!email) return res;
   if (!res.configured) return res;
   var people = readJson_('data/people.json').data;
@@ -302,7 +312,7 @@ function getTeacher(slug) {
   var people = readJson_('data/people.json').data;
   var mine = slugFor_(email, people);
   if (!slug) slug = mine;
-  if (slug !== mine && !isAdmin_(email)) throw new Error('只能修改自己的資料。');
+  if (slug !== mine && !isStaff_(email)) throw new Error('只能修改自己的資料。');
   var f = findFaculty_(people, slug);
   if (!f) throw new Error('系網上找不到您的資料。若您的學校帳號和系網上的 Email 不同，請請系辦在「老師名單」幫您設定登入帳號。');
   var pubs = readJson_('data/publications.json').data.by_teacher[slug] || [];
@@ -450,34 +460,59 @@ function submitTeacherEdit(slug, edit) {
   ready_();
   var people = readJson_('data/people.json').data;
   var mine = slugFor_(email, people);
-  var admin = isAdmin_(email);
-  if (slug !== mine && !admin) throw new Error('只能修改自己的資料。');
+  if (slug !== mine && !isStaff_(email)) throw new Error('只能修改自己的資料。');
   var f = findFaculty_(people, slug);
   if (!f) throw new Error('找不到這位老師。');
   var ed = cleanEdit_(edit || {});
   var before = teacherView_(f, readJson_('data/publications.json').data.by_teacher[slug] || [], [], '');
   var sum = summary_(ed, before);
   if (!sum.length) throw new Error('沒有偵測到任何修改。');
-  if (admin) {  // 系辦管理員代為修改：直接上線
+  if (isReviewer_(email)) {  // 審核者自己改：直接上線
     commit_('系網編輯頁：' + f.name + ' 資料更新（' + email + '）', function () { return applyEdit_(slug, ed).files; });
     return { done: true, summary: sum };
   }
-  var id = Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyyMMdd-HHmmss') + '-' + slug;
-  subFolder_('待核可').createFile(id + '.json', JSON.stringify({ id: id, at: new Date().toISOString(), by: email, slug: slug, name: f.name, edit: ed, summary: sum }), 'application/json');
-  notify_(adminEmails_(), '系網：' + f.name + ' 老師送出資料修改',
-    f.name + ' 老師送出了系網資料修改：\n\n- ' + sum.join('\n- ') + '\n\n請到系網編輯頁的「待核可」按核可或退回：\n' + appUrl_());
+  queue_('teacher', f.name + ' 老師的資料', { slug: slug, edit: ed }, sum, email, ed.photo);
   return { done: false, summary: sum };
 }
 
+/** 送出審核：存進雲端硬碟「待核可」，寄信給審核者（附一鍵進入核可畫面的連結） */
+function queue_(kind, title, payload, sum, by, preview) {
+  var id = Utilities.formatDate(new Date(), 'Asia/Taipei', 'yyyyMMdd-HHmmss') + '-' + kind + '-' + Math.random().toString(36).slice(2, 7);
+  subFolder_('待核可').createFile(id + '.json', JSON.stringify({ id: id, kind: kind, at: new Date().toISOString(), by: by, name: title, payload: payload, summary: sum, preview: preview || '' }), 'application/json');
+  notify_(reviewers_(), '系網待審核：' + title + '（' + by + '）',
+    by + ' 送出了系網修改，等您審核：\n\n' + title + '\n- ' + sum.join('\n- ') +
+    '\n\n按這個連結直接進入核可畫面：\n' + appUrl_('pending') + '\n\n核可後才會更新網站；退回會寄信通知送出的人。');
+  return { queued: true, message: '已送出審核，審核者核可後才會更新網站。' };
+}
+
+/** 依修改種類寫回系網（核可時，或審核者自己操作時） */
+function run_(kind, p, by, me) {
+  var who = '（' + by + (by !== me ? ' 送出，' + me + ' 核可' : '') + '）';
+  if (kind === 'teacher') return commit_('系網編輯頁：' + p.name + ' 資料更新' + who, function () { return applyEdit_(p.slug, p.edit).files; });
+  if (kind === 'addTeacher') return doAddTeacher_(p, who);
+  if (kind === 'retire') return doRetire_(p.slug, who);
+  if (kind === 'memorial') return doMemorial_(p.id, p.years, p.tribute, who);
+  if (kind === 'news') return doNews_(p, who);
+  if (kind === 'homeImage') return doHomeImage_(p.id, p.b64, who);
+  throw new Error('不認得的修改種類：' + kind);
+}
+
+/** 系辦的操作：審核者直接做，其他人送審 */
+function act_(kind, title, payload, sum, preview) {
+  var me = requireStaff_();
+  if (isReviewer_(me)) { run_(kind, payload, me, me); return { queued: false, message: '已更新網站，幾分鐘後就會看到。' }; }
+  return queue_(kind, title, payload, sum, me, preview);
+}
+
 function listPending() {
-  requireAdmin_();
+  requireReviewer_();
   var out = [];
   var it = subFolder_('待核可').getFiles();
   while (it.hasNext()) {
     var file = it.next();
     try {
       var x = JSON.parse(file.getBlob().getDataAsString('UTF-8'));
-      out.push({ id: x.id, at: x.at, by: x.by, name: x.name, slug: x.slug, summary: x.summary, photo: x.edit.photo ? 'data:image/jpeg;base64,' + x.edit.photo : '' });
+      out.push({ id: x.id, at: x.at, by: x.by, name: x.name, summary: x.summary, photo: x.preview ? 'data:image/jpeg;base64,' + x.preview : '' });
     } catch (e) { }
   }
   return out.sort(function (a, b) { return a.at < b.at ? -1 : 1; });
@@ -491,28 +526,30 @@ function takePending_(id) {
 }
 
 function approve(id) {
-  var me = requireAdmin_();
+  var me = requireReviewer_();
   var p = takePending_(id);
-  commit_('系網編輯頁：' + p.x.name + ' 資料更新（' + p.x.by + ' 送出，' + me + ' 核可）', function () { return applyEdit_(p.x.slug, p.x.edit).files; });
+  var pl = p.x.payload;
+  if (p.x.kind === 'teacher') pl = { slug: pl.slug, edit: pl.edit, name: p.x.name.replace(/ 老師的資料$/, '') };
+  run_(p.x.kind, pl, p.x.by, me);
   p.file.moveTo(subFolder_('已核可'));
-  notify_([p.x.by], '系網：您的資料修改已核可', '您送出的系網資料修改已經核可，幾分鐘後會出現在網站上：\n\n- ' + p.x.summary.join('\n- '));
+  notify_([p.x.by], '系網：您送出的修改已核可', '您送出的系網修改已經核可，幾分鐘後會出現在網站上：\n\n' + p.x.name + '\n- ' + p.x.summary.join('\n- '));
   return listPending();
 }
 
 function reject(id, reason) {
-  var me = requireAdmin_();
+  var me = requireReviewer_();
   var p = takePending_(id);
   reason = clip_(reason, 300);
   p.file.moveTo(subFolder_('已退回'));
-  notify_([p.x.by], '系網：您的資料修改需要調整',
-    '您送出的系網資料修改，系辦請您再看一下' + (reason ? '：\n' + reason : '。') + '\n\n您送出的內容：\n- ' + p.x.summary.join('\n- ') +
+  notify_([p.x.by], '系網：您送出的修改需要調整',
+    '您送出的系網修改，審核者請您再看一下' + (reason ? '：\n' + reason : '。') + '\n\n您送出的內容：\n' + p.x.name + '\n- ' + p.x.summary.join('\n- ') +
     '\n\n可以再從這裡修改送出：\n' + appUrl_());
   return listPending();
 }
 
 // ------------------------------------------------------------------ 老師名單
 function listTeachers() {
-  requireAdmin_();
+  requireStaff_();
   var people = readJson_('data/people.json').data;
   var logins = jsonProp_('LOGINS', {});
   var imgs = listImg_(), base = cfg_().siteBase;
@@ -531,22 +568,33 @@ function slugify_(en) {
 }
 
 function addTeacher(form) {
-  var me = requireAdmin_();
-  var name = clip_(form.name, 20), en = clip_(form.name_en, 60);
-  if (!name || !en) throw new Error('請填中文和英文姓名。');
-  if (TITLES.indexOf(form.title) < 0) throw new Error('職稱請從選單選。');
-  var email = clip_(form.email, 80).toLowerCase();
-  if (email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new Error('Email 格式不對。');
-  var slug = slugify_(en);
-  if (!slug) throw new Error('英文姓名請用英文字母。');
-  commit_('系網編輯頁：新增老師 ' + name + '（' + me + '）', function () {
+  requireStaff_();
+  var rec = {
+    name: clip_(form.name, 20), name_en: clip_(form.name_en, 60), title: form.title, group: form.group,
+    email: clip_(form.email, 80).toLowerCase(), ext: clip_(form.ext, 80),
+    expertise: (form.expertise || []).map(function (x) { return clip_(x, 40); }).filter(String).slice(0, 12)
+  };
+  if (!rec.name || !rec.name_en) throw new Error('請填中文和英文姓名。');
+  if (TITLES.indexOf(rec.title) < 0) throw new Error('職稱請從選單選。');
+  if (rec.email && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(rec.email)) throw new Error('Email 格式不對。');
+  rec.slug = slugify_(rec.name_en);
+  if (!rec.slug) throw new Error('英文姓名請用英文字母。');
+  var people = readJson_('data/people.json').data;
+  if (findFaculty_(people, rec.slug)) throw new Error('已經有這位老師了。');
+  var g = people.groups.filter(function (x) { return x.id === rec.group; })[0];
+  if (!g) throw new Error('請選組別。');
+  var r = act_('addTeacher', '新增老師：' + rec.name, rec, ['新增老師：' + rec.name + '（' + rec.title + '，' + g.name + '）' + (rec.email ? '，' + rec.email : '')]);
+  r.data = listTeachers();
+  return r;
+}
+
+function doAddTeacher_(p, who) {
+  return commit_('系網編輯頁：新增老師 ' + p.name + who, function () {
     var pj = readJson_('data/people.json');
-    if (findFaculty_(pj.data, slug)) throw new Error('已經有這位老師了。');
-    if (!pj.data.groups.some(function (g) { return g.id === form.group; })) throw new Error('請選組別。');
+    if (findFaculty_(pj.data, p.slug)) throw new Error('已經有這位老師了。');
     var rec = {
-      name: name, name_en: en, slug: slug, title: form.title, group: form.group,
-      expertise: (form.expertise || []).map(function (x) { return clip_(x, 40); }).filter(String),
-      email: email, ext: clip_(form.ext, 80), website: '',
+      name: p.name, name_en: p.name_en, slug: p.slug, title: p.title, group: p.group,
+      expertise: p.expertise || [], email: p.email || '', ext: p.ext || '', website: '',
       scholar: { orcid: '', openalex: [], tunghai_only: true, exclude_doi: [], extra: [] },
       photo_source: ''
     };
@@ -555,7 +603,6 @@ function addTeacher(form) {
     fac.splice(at, 0, rec);
     return [{ path: 'data/people.json', text: dumpJson_(pj.data, pj.nl) }];
   });
-  return listTeachers();
 }
 
 function nextId_(list, prefix) {
@@ -571,8 +618,16 @@ function localPhoto_(key) {
 }
 
 function retireTeacher(slug) {
-  var me = requireAdmin_();
-  commit_('系網編輯頁：' + slug + ' 改列退休教師（' + me + '）', function () {
+  requireStaff_();
+  var f = findFaculty_(readJson_('data/people.json').data, slug);
+  if (!f) throw new Error('找不到這位老師。');
+  var r = act_('retire', f.name + ' 老師改列退休', { slug: slug }, ['把 ' + f.name + ' 老師從專任師資改列退休教師']);
+  r.data = listTeachers();
+  return r;
+}
+
+function doRetire_(slug, who) {
+  return commit_('系網編輯頁：' + slug + ' 改列退休教師' + who, function () {
     var pj = readJson_('data/people.json');
     var f = findFaculty_(pj.data, slug);
     if (!f) throw new Error('找不到這位老師。');
@@ -585,12 +640,20 @@ function retireTeacher(slug) {
     if (ph) files.push({ path: 'assets/img/' + id + ph.slice(ph.lastIndexOf('.')), copyFrom: ph });
     return files;
   });
-  return listTeachers();
 }
 
 function memorialize(id, years, tribute) {
-  var me = requireAdmin_();
-  commit_('系網編輯頁：' + id + ' 移到懷念師長（' + me + '）', function () {
+  requireStaff_();
+  var r0 = (readJson_('data/people.json').data.retired || []).filter(function (x) { return x.id === id; })[0];
+  if (!r0) throw new Error('找不到這位退休老師。');
+  var p = { id: id, years: clip_(years, 20), tribute: clip_(tribute, 600) };
+  var r = act_('memorial', r0.name + ' 老師移到懷念師長', p, ['把 ' + r0.name + ' 老師移到懷念師長' + (p.years ? '（' + p.years + '）' : '')].concat(p.tribute ? ['紀念文字：' + p.tribute] : []));
+  r.data = listTeachers();
+  return r;
+}
+
+function doMemorial_(id, years, tribute, who) {
+  return commit_('系網編輯頁：' + id + ' 移到懷念師長' + who, function () {
     var pj = readJson_('data/people.json');
     var r = (pj.data.retired || []).filter(function (x) { return x.id === id; })[0];
     if (!r) throw new Error('找不到這位退休老師。');
@@ -598,18 +661,17 @@ function memorialize(id, years, tribute) {
     pj.data.retired = pj.data.retired.filter(function (x) { return x.id !== id; });
     pj.data.memorial = pj.data.memorial || [];
     var rec = JSON.parse(JSON.stringify(r));
-    rec.id = nid; rec.years = clip_(years, 20); rec.tribute = clip_(tribute, 600);
+    rec.id = nid; rec.years = years || ''; rec.tribute = tribute || '';
     pj.data.memorial.push(rec);
     var files = [{ path: 'data/people.json', text: dumpJson_(pj.data, pj.nl) }];
     var ph = localPhoto_(id);
     if (ph) files.push({ path: 'assets/img/' + nid + ph.slice(ph.lastIndexOf('.')), copyFrom: ph });
     return files;
   });
-  return listTeachers();
 }
 
 function setLogin(slug, emails) {
-  requireAdmin_();
+  requireStaff_();
   var list = String(emails || '').split(/[,\s，、]+/).map(function (x) { return x.trim().toLowerCase(); }).filter(function (x) { return /^[^@\s]+@[^@\s]+$/.test(x); });
   var logins = jsonProp_('LOGINS', {});
   if (list.length) logins[slug] = list; else delete logins[slug];
@@ -618,7 +680,7 @@ function setLogin(slug, emails) {
 }
 
 function sendLoginLink(slug) {
-  requireAdmin_();
+  requireStaff_();
   var people = readJson_('data/people.json').data;
   var f = findFaculty_(people, slug);
   if (!f) throw new Error('找不到這位老師。');
@@ -626,7 +688,7 @@ function sendLoginLink(slug) {
   if (!to) throw new Error('這位老師沒有 Email，請先設定登入帳號。');
   MailApp.sendEmail({
     to: to, name: '生命科學系系網', subject: '系網資料更新：請點連結確認您的個人頁',
-    body: f.name + ' 老師您好：\n\n系網新增了老師自己更新資料的網頁，點下面的連結、用學校的 Google 帳號登入，就能換照片、改專長、整理論文清單。送出後由系辦核可上線。\n\n' +
+    body: f.name + ' 老師您好：\n\n系上有一個更新系網資料的小工具，點下面的連結、用學校的 Google 帳號登入，就能換照片、改專長、整理論文清單。送出後經審核才會更新網站。\n\n' +
       appUrl_() + '\n\n東海大學生命科學系 系辦'
   });
   return '已寄給 ' + to;
@@ -634,57 +696,67 @@ function sendLoginLink(slug) {
 
 // ------------------------------------------------------------------ 公告
 function newsCategories() {
-  requireAdmin_();
+  requireStaff_();
   return readJson_('data/news.json').data.categories;
 }
 
 function postNews(form) {
-  var me = requireAdmin_();
-  var title = clip_(form.title, 120);
-  if (!title) throw new Error('請填公告標題。');
-  var body = String(form.body || '').split(/\n+/).map(function (x) { return clip_(x, 2000); }).filter(String).slice(0, 30);
-  if (!body.length) throw new Error('請填公告內文。');
+  requireStaff_();
   var dt = function (d) { return /^\d{4}-\d{2}-\d{2}$/.test(d || '') ? d : ''; };
-  var imgs = (form.images || []).slice(0, 4).map(function (x) { return { b64: imgB64_(x.image), alt: clip_(x.alt, 120) || title }; });
-  var link = clip_(form.linkUrl, 300) ? { label: clip_(form.linkLabel, 60) || '相關連結', url: okUrl_(form.linkUrl) } : null;
-  var newId = '';
-  commit_('系網編輯頁：新增消息「' + title + '」（' + me + '）', function () {
+  var cats = readJson_('data/news.json').data.categories;
+  var cat = cats.filter(function (c) { return c.id === form.category; })[0];
+  if (!cat) throw new Error('請選公告類別。');
+  var p = {
+    category: cat.id, title: clip_(form.title, 120), date: dt(form.date) || today_(), deadline: dt(form.deadline),
+    event_date: dt(form.event_date), speaker: clip_(form.speaker, 80), pinned: !!form.pinned,
+    body: String(form.body || '').split(/\n+/).map(function (x) { return clip_(x, 2000); }).filter(String).slice(0, 30),
+    images: (form.images || []).slice(0, 4).map(function (x) { return { b64: imgB64_(x.image), alt: clip_(x.alt, 120) }; }),
+    link: clip_(form.linkUrl, 300) ? { label: clip_(form.linkLabel, 60) || '相關連結', url: okUrl_(form.linkUrl) } : null
+  };
+  if (!p.title) throw new Error('請填公告標題。');
+  if (!p.body.length) throw new Error('請填公告內文。');
+  var sum = ['類別：' + cat.name, '標題：' + p.title, '日期：' + p.date]
+    .concat(p.deadline ? ['截止日：' + p.deadline] : []).concat(p.event_date ? ['演講日期：' + p.event_date] : [])
+    .concat(p.speaker ? ['演講者：' + p.speaker] : []).concat(p.pinned ? ['置頂'] : [])
+    .concat(['內文：' + p.body.join(' / ').slice(0, 300)]).concat(p.link ? ['連結：' + p.link.label + ' ' + p.link.url] : [])
+    .concat(p.images.length ? ['照片 ' + p.images.length + ' 張'] : []);
+  return act_('news', '新公告：' + p.title, p, sum, p.images.length ? p.images[0].b64 : '');
+}
+
+function doNews_(p, who) {
+  return commit_('系網編輯頁：新增消息「' + p.title + '」' + who, function () {
     var nj = readJson_('data/news.json');
-    var cats = nj.data.categories.map(function (c) { return c.id; });
-    if (cats.indexOf(form.category) < 0) throw new Error('請選公告類別。');
-    var date = dt(form.date) || today_();
-    var base = date.replace(/-/g, ''), k = 1;
+    var base = p.date.replace(/-/g, ''), k = 1;
     var ids = nj.data.items.map(function (x) { return x.id; });
     while (ids.indexOf(base + '-' + k) >= 0) k++;
-    newId = base + '-' + k;
-    var it = { id: newId, category: form.category, date: date, title: title };
-    if (dt(form.deadline)) it.deadline = dt(form.deadline);
-    if (dt(form.event_date)) it.event_date = dt(form.event_date);
-    if (clip_(form.speaker, 80)) it.speaker = clip_(form.speaker, 80);
-    if (form.pinned) it.pinned = true;
-    it.body = body;
+    var newId = base + '-' + k;
+    var it = { id: newId, category: p.category, date: p.date, title: p.title };
+    if (p.deadline) it.deadline = p.deadline;
+    if (p.category === 'seminar' && p.event_date) it.event_date = p.event_date;
+    if (p.category === 'seminar' && p.speaker) it.speaker = p.speaker;
+    if (p.pinned) it.pinned = true;
+    it.body = p.body;
     var files = [];
-    if (imgs.length) {
-      it.images = imgs.map(function (x, i) {
+    if (p.images.length) {
+      it.images = p.images.map(function (x, i) {
         var iid = 'news-' + newId + '-' + (i + 1);
         files.push({ path: 'assets/img/' + iid + '.jpg', b64: x.b64 });
-        return { id: iid, alt: x.alt };
+        return { id: iid, alt: x.alt || p.title };
       });
     }
-    if (link) it.links = [link];
-    it._核對 = '系網編輯頁由 ' + me + ' 於 ' + today_() + ' 發布。';
+    if (p.link) it.links = [p.link];
+    it._核對 = '系網編輯頁發布' + who + '，' + today_() + '。';
     var at = 0;
-    for (var i = 0; i < nj.data.items.length; i++) { if (nj.data.items[i].category === form.category) { at = i; break; } }
+    for (var i = 0; i < nj.data.items.length; i++) { if (nj.data.items[i].category === p.category) { at = i; break; } }
     nj.data.items.splice(at, 0, it);
     files.push({ path: 'data/news.json', text: dumpJson_(nj.data, nj.nl) });
     return files;
   });
-  return { id: newId, url: cfg_().siteBase + 'news-' + newId + '.html' };
 }
 
 // ------------------------------------------------------------------ 首頁圖片
 function listHomeImages() {
-  requireAdmin_();
+  requireStaff_();
   var site = readJson_('data/site.json').data;
   var imgs = listImg_(), base = cfg_().siteBase;
   var row = function (x, kind) { return { id: x.id, kind: kind, label: x.caption || x.label || x.id, url: photoUrl_(x.id, x.image_source, imgs, base) }; };
@@ -693,38 +765,44 @@ function listHomeImages() {
 }
 
 function replaceHomeImage(id, dataUrl) {
-  var me = requireAdmin_();
-  var site = readJson_('data/site.json').data;
-  var known = (site.hero_slides || []).concat(site.quick_links || []).some(function (x) { return x.id === id; });
-  if (!known) throw new Error('找不到這張圖。');
+  requireStaff_();
+  var hit = listHomeImages().filter(function (x) { return x.id === id; })[0];
+  if (!hit) throw new Error('找不到這張圖。');
   var b64 = imgB64_(dataUrl);
-  commit_('系網編輯頁：更換首頁圖片 ' + id + '（' + me + '）', function () {
+  var r = act_('homeImage', '更換' + hit.kind + '：' + hit.label, { id: id, b64: b64 }, ['把' + hit.kind + '「' + hit.label + '」換成新照片'], b64);
+  r.data = listHomeImages();
+  return r;
+}
+
+function doHomeImage_(id, b64, who) {
+  return commit_('系網編輯頁：更換首頁圖片 ' + id + who, function () {
     var imgs = listImg_();
     var files = ['.jpeg', '.png', '.webp', '.gif'].filter(function (x) { return imgs.indexOf(id + x) >= 0; }).map(function (x) { return { path: 'assets/img/' + id + x, remove: true }; });
     files.push({ path: 'assets/img/' + id + '.jpg', b64: b64 });
     return files;
   });
-  return listHomeImages();
 }
 
-// ------------------------------------------------------------------ 管理員（只有擁有者能改）
-function listAdmins() {
-  requireAdmin_();
-  return { owner: ownerEmail_(), admins: jsonProp_('ADMINS', []), canEdit: isOwner_(myEmail_()) };
+// ------------------------------------------------------------------ 權限（只有擁有者能改）
+function listRoles() {
+  requireStaff_();
+  return { owner: ownerEmail_(), reviewers: jsonProp_('REVIEWERS', []), staff: jsonProp_('STAFF', []), canEdit: isOwner_(myEmail_()) };
 }
 
-function addAdmin(email) {
+function addRole(kind, email) {
   requireOwner_();
+  var key = kind === 'reviewer' ? 'REVIEWERS' : 'STAFF';
   email = clip_(email, 80).toLowerCase();
   if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) throw new Error('Email 格式不對。');
-  var a = jsonProp_('ADMINS', []);
+  var a = jsonProp_(key, []);
   if (a.indexOf(email) < 0) a.push(email);
-  setJsonProp_('ADMINS', a);
-  return listAdmins();
+  setJsonProp_(key, a);
+  return listRoles();
 }
 
-function removeAdmin(email) {
+function removeRole(kind, email) {
   requireOwner_();
-  setJsonProp_('ADMINS', jsonProp_('ADMINS', []).filter(function (x) { return x !== email; }));
-  return listAdmins();
+  var key = kind === 'reviewer' ? 'REVIEWERS' : 'STAFF';
+  setJsonProp_(key, jsonProp_(key, []).filter(function (x) { return x !== email; }));
+  return listRoles();
 }
