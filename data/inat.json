@@ -3,7 +3,7 @@
  "updated": "2026-12-31",
  "week_from": "2026-12-25",
  "total": 16989,
- "species": 997,
+ "species": 996,
  "week_total": 442,
  "week_species": 125,
  "recent": [
@@ -2565,7 +2565,7 @@
    "url": "https://www.inaturalist.org/taxa/204490"
   },
   {
-   "count": 143,
+   "count": 144,
    "taxon": {
     "name": "Felis catus",
     "rank": "species",
