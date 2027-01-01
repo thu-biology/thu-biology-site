@@ -1,11 +1,11 @@
 {
  "place_id": 128110,
- "updated": "2026-12-31",
- "week_from": "2026-12-25",
- "total": 16992,
+ "updated": "2027-01-01",
+ "week_from": "2026-12-26",
+ "total": 16995,
  "species": 996,
- "week_total": 442,
- "week_species": 125,
+ "week_total": 437,
+ "week_species": 124,
  "recent": [
   {
    "id": 422793692,
@@ -40,23 +40,6 @@
     "license": "CC BY-NC"
    },
    "grade": "research"
-  },
-  {
-   "id": 422759788,
-   "url": "https://www.inaturalist.org/observations/422759788",
-   "date": "2026-12-31",
-   "taxon": {
-    "name": "Stapelia gigantea",
-    "rank": "species",
-    "zh": "大花犀角",
-    "group": "Plantae"
-   },
-   "observer": "yoxijuun",
-   "photo": {
-    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779760300/medium.jpg",
-    "license": "CC BY-NC"
-   },
-   "grade": "needs_id"
   },
   {
    "id": 422759432,
@@ -686,6 +669,23 @@
     "license": "CC BY-NC"
    },
    "grade": "research"
+  },
+  {
+   "id": 422752761,
+   "url": "https://www.inaturalist.org/observations/422752761",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Chloris barbata",
+    "rank": "species",
+    "zh": "虎尾草",
+    "group": "Plantae"
+   },
+   "observer": "姵",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779745225/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "research"
   }
  ],
  "week": [
@@ -722,23 +722,6 @@
     "license": "CC BY-NC"
    },
    "grade": "research"
-  },
-  {
-   "id": 422759788,
-   "url": "https://www.inaturalist.org/observations/422759788",
-   "date": "2026-12-31",
-   "taxon": {
-    "name": "Stapelia gigantea",
-    "rank": "species",
-    "zh": "大花犀角",
-    "group": "Plantae"
-   },
-   "observer": "yoxijuun",
-   "photo": {
-    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779760300/medium.jpg",
-    "license": "CC BY-NC"
-   },
-   "grade": "needs_id"
   },
   {
    "id": 422759432,
@@ -1826,7 +1809,7 @@
     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779735968/medium.jpg",
     "license": "CC BY-NC"
    },
-   "grade": "needs_id"
+   "grade": "research"
   },
   {
    "id": 422747706,
@@ -1911,7 +1894,7 @@
     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779735732/medium.jpg",
     "license": "CC BY-NC"
    },
-   "grade": "needs_id"
+   "grade": "research"
   },
   {
    "id": 422747536,
@@ -1986,9 +1969,9 @@
    "url": "https://www.inaturalist.org/observations/422747502",
    "date": "2026-12-31",
    "taxon": {
-    "name": "Polypodiales",
-    "rank": "order",
-    "zh": "水龍骨目",
+    "name": "Christella",
+    "rank": "genus",
+    "zh": "小毛蕨屬",
     "group": "Plantae"
    },
    "observer": "莊東穎",
@@ -2030,7 +2013,7 @@
     "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779735452/medium.jpg",
     "license": "CC BY-NC"
    },
-   "grade": "needs_id"
+   "grade": "research"
   },
   {
    "id": 422747414,
@@ -2371,6 +2354,23 @@
     "license": "CC BY-NC"
    },
    "grade": "research"
+  },
+  {
+   "id": 422711783,
+   "url": "https://www.inaturalist.org/observations/422711783",
+   "date": "2026-12-31",
+   "taxon": {
+    "name": "Alpinia zerumbet",
+    "rank": "species",
+    "zh": "月桃",
+    "group": "Plantae"
+   },
+   "observer": "姵",
+   "photo": {
+    "url": "https://inaturalist-open-data.s3.amazonaws.com/photos/779660143/medium.jpg",
+    "license": "CC BY-NC"
+   },
+   "grade": "research"
   }
  ],
  "top": [
@@ -2445,7 +2445,7 @@
    "url": "https://www.inaturalist.org/taxa/5043"
   },
   {
-   "count": 341,
+   "count": 342,
    "taxon": {
     "name": "Alocasia odora",
     "rank": "species",
